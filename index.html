@@ -3,9 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aryan Shukla — AI Engineering, Web Dev &amp; Instrumentation Portfolio</title>
+  <title>Aryan Shukla — Full-Stack Web Developer &amp; NIT Jalandhar Portfolio</title>
+  <meta name="description" content="Personal portfolio of Aryan Shukla — B.Tech Instrumentation &amp; Control Engineering student at NIT Jalandhar, full-stack web developer, AI engineering learner, Management Lead at Aarogya Club, and badminton player." />
+  <meta name="author" content="Aryan Shukla" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1B365D" />
+  <link rel="canonical" href="https://aryan-web.vercel.app/" />
+
+  <!-- Icons & Web App Manifest -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="Aryan Shukla Portfolio" />
+  <meta property="og:title" content="Aryan Shukla — Full-Stack Web Developer &amp; AI Learner" />
+  <meta property="og:description" content="NIT Jalandhar undergrad building full-stack web experiences and AI systems. Management Lead at Aarogya Club &amp; badminton player." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aryan-web.vercel.app/" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:image" content="https://aryan-web.vercel.app/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Aryan Shukla — Full-Stack Web Developer &amp; AI Learner, NIT Jalandhar" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aryan Shukla — Full-Stack Web Developer &amp; AI Learner" />
+  <meta name="twitter:description" content="NIT Jalandhar undergrad building full-stack web experiences and AI systems. Management Lead at Aarogya Club &amp; badminton player." />
+  <meta name="twitter:image" content="https://aryan-web.vercel.app/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Aryan Shukla — Full-Stack Web Developer &amp; AI Learner, NIT Jalandhar" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://aryan-web.vercel.app/#person",
+        "name": "Aryan Shukla",
+        "url": "https://aryan-web.vercel.app/",
+        "image": "https://aryan-web.vercel.app/assets/og-image.png",
+        "jobTitle": "Full-Stack Web Developer & Engineering Student",
+        "description": "B.Tech Instrumentation and Control Engineering student at NIT Jalandhar, Management Lead at Aarogya Club, badminton player, and web developer building toward full-stack AI engineering.",
+        "email": "mailto:aryan13082006@gmail.com",
+        "sameAs": [
+          "https://www.linkedin.com/in/aryan-shukla10/",
+          "https://github.com/AryanS1308"
+        ],
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Dr. B. R. Ambedkar National Institute of Technology Jalandhar",
+          "alternateName": "NIT Jalandhar",
+          "url": "https://www.nitj.ac.in/"
+        },
+        "alumniOf": {
+          "@type": "EducationalOrganization",
+          "name": "Kendriya Vidyalaya No. 1, Amritsar Cantt"
+        },
+        "memberOf": {
+          "@type": "Organization",
+          "name": "Aarogya Club, NIT Jalandhar"
+        },
+        "knowsAbout": [
+          "Web Development",
+          "JavaScript",
+          "Node.js",
+          "Express.js",
+          "SQLite",
+          "Python",
+          "AI Engineering",
+          "Instrumentation and Control Engineering"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://aryan-web.vercel.app/#website",
+        "url": "https://aryan-web.vercel.app/",
+        "name": "Aryan Shukla — Personal Portfolio",
+        "description": "Interactive full-stack portfolio of Aryan Shukla featuring web builds, AI & Python roadmap, campus leadership, and live contact inbox.",
+        "inLanguage": "en-IN",
+        "author": {
+          "@id": "https://aryan-web.vercel.app/#person"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Font Loading Optimization -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -308,9 +399,24 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #52525B;
     }
+
+    /* Respect reduced motion preferences for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body class="selection:bg-obsidian selection:text-cream">
+
+  <!-- Skip Navigation Link (Accessibility) -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-aryanMid focus:text-white focus:text-xs focus:font-bold focus:shadow-lg">
+    Skip to main content
+  </a>
 
   <!-- TOP NAVIGATION BAR -->
   <header id="main-nav" class="nav-light fixed top-0 left-0 right-0 z-50 backdrop-blur-md">
@@ -341,8 +447,8 @@
           <span class="opacity-40">•</span>
           <span id="live-date">Punjab, IN</span>
         </div>
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-lg border border-current/15 hover:bg-current/5 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden p-2 rounded-lg border border-current/15 hover:bg-current/5 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
@@ -350,7 +456,7 @@
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-drawer" class="hidden lg:hidden border-t border-current/10 px-6 py-4 space-y-3 text-sm font-medium">
+    <nav id="mobile-drawer" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-current/10 px-6 py-4 space-y-3 text-sm font-medium">
       <a href="#home" data-nav="home" class="block py-1">Home</a>
       <a href="#doors" data-nav="doors" class="block py-1">The Doors</a>
       <a href="#showcase" data-nav="web" class="block py-1">Web Development</a>
@@ -358,9 +464,10 @@
       <a href="#showcase" data-nav="electronics" class="block py-1">Electronics &amp; Clubs</a>
       <a href="#story" data-nav="story" class="block py-1">My Story</a>
       <a href="#contact" data-nav="contact" class="block py-1">Contact</a>
-    </div>
+    </nav>
   </header>
 
+  <main id="main-content">
   <!-- SECTION 1: HERO (WARM LIGHT MODE) -->
   <section id="home" class="bg-cream text-obsidian pt-28 pb-20 sm:pt-36 sm:pb-28 px-5 sm:px-8 min-h-screen flex items-center">
     <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -461,13 +568,13 @@
           <div class="relative z-10 my-8 flex items-center justify-center">
             <div class="relative w-52 h-52 sm:w-60 sm:h-60 flex items-center justify-center">
               <!-- Outer Orbit Ring -->
-              <svg class="orbit-ring absolute inset-0 w-full h-full text-obsidian/15" viewBox="0 0 240 240" fill="none">
+              <svg class="orbit-ring absolute inset-0 w-full h-full text-obsidian/15" viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false">
                 <circle cx="120" cy="120" r="112" stroke="currentColor" stroke-width="1" stroke-dasharray="6 8" />
                 <circle cx="120" cy="8" r="4.5" fill="#005A9C" />
                 <circle cx="232" cy="120" r="3.5" fill="#FF4D2A" />
               </svg>
               <!-- Inner Orbit Ring -->
-              <svg class="orbit-ring-reverse absolute inset-5 w-[calc(100%-2.5rem)] h-[calc(100%-2.5rem)] text-aryanMid/25" viewBox="0 0 200 200" fill="none">
+              <svg class="orbit-ring-reverse absolute inset-5 w-[calc(100%-2.5rem)] h-[calc(100%-2.5rem)] text-aryanMid/25" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
                 <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1.2" />
                 <circle cx="100" cy="190" r="4" fill="#60C1E5" />
               </svg>
@@ -829,29 +936,29 @@
           </div>
 
           <div id="electronics-projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
+            <article class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
               <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">CORE ENGINEERING</span>
               <h3 class="text-2xl font-extrabold">Analog, Digital &amp; Control</h3>
               <p class="text-sm text-neutral-400 leading-relaxed">
                 Hands-on coursework in circuit analysis, sensors &amp; elastic/optical transducers, BJTs, JFETs, MOSFETs, 555 timers, scaling amplifiers, multiplexers, and digital logic.
               </p>
-            </div>
+            </article>
 
-            <div class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
+            <article class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
               <span class="inline-block px-3 py-1 rounded-full bg-aryanSky/15 text-aryanSky text-xs font-semibold">LEADERSHIP</span>
               <h3 class="text-2xl font-extrabold">Aarogya Club Lead</h3>
               <p class="text-sm text-neutral-400 leading-relaxed">
                 Serving as Management Lead for the Aarogya Club at NIT Jalandhar — coordinating campus wellness initiatives, team logistics, and student events.
               </p>
-            </div>
+            </article>
 
-            <div class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
+            <article class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
               <span class="inline-block px-3 py-1 rounded-full bg-accentOrange/15 text-accentOrange text-xs font-semibold">BEYOND CODE</span>
               <h3 class="text-2xl font-extrabold">Badminton &amp; Film</h3>
               <p class="text-sm text-neutral-400 leading-relaxed">
                 Active member of the NIT Jalandhar badminton program and the Photography &amp; Movie Club — sharpening focus on court and framing behind the lens.
               </p>
-            </div>
+            </article>
           </div>
         </div>
 
@@ -874,34 +981,34 @@
 
           <div class="space-y-12">
             <!-- Milestone 1 -->
-            <div class="reveal relative">
-              <span class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-accentOrange ring-4 ring-obsidian"></span>
+            <article class="reveal relative">
+              <span class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-accentOrange ring-4 ring-obsidian" aria-hidden="true"></span>
               <p class="text-xs font-mono uppercase tracking-widest text-accentOrange mb-1">2026 — PRESENT</p>
               <h3 class="text-xl sm:text-2xl font-bold text-white">Full-Stack AI Engineering &amp; Web Builds</h3>
               <p class="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
                 Building interactive web applications in HTML/JS, exploring MERN stack architecture, and executing a daily hands-on AI Engineering curriculum focused on Python, LLMs, agents, and RAG.
               </p>
-            </div>
+            </article>
 
             <!-- Milestone 2 -->
-            <div class="reveal relative">
-              <span class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-aryanSky ring-4 ring-obsidian"></span>
+            <article class="reveal relative">
+              <span class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-aryanSky ring-4 ring-obsidian" aria-hidden="true"></span>
               <p class="text-xs font-mono uppercase tracking-widest text-aryanSky mb-1">2025 — 2029</p>
               <h3 class="text-xl sm:text-2xl font-bold text-white">Dr. B. R. Ambedkar National Institute of Technology (NIT), Jalandhar</h3>
               <p class="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
                 B.Tech in Instrumentation and Control Engineering. Management Lead at Aarogya Club, member of the NIT Jalandhar Badminton Program, and active in the Photography &amp; Movie Club.
               </p>
-            </div>
+            </article>
 
             <!-- Milestone 3 -->
-            <div class="reveal relative">
-              <span class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-white ring-4 ring-obsidian"></span>
+            <article class="reveal relative">
+              <span class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-white ring-4 ring-obsidian" aria-hidden="true"></span>
               <p class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1">ALUMNUS</p>
               <h3 class="text-xl sm:text-2xl font-bold text-white">Kendriya Vidyalaya No. 1, Amritsar Cantt</h3>
               <p class="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
                 Completed Senior Secondary schooling with Computer Science, Mathematics, Physics, and Chemistry — building the analytical foundation for engineering and software development.
               </p>
-            </div>
+            </article>
           </div>
         </div>
       </div>
@@ -946,19 +1053,23 @@
           </button>
         </div>
 
-        <div class="pt-14 mt-14 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
-          <p>© <span id="footer-year">2026</span> Aryan Shukla • Full-Stack Node.js + SQLite</p>
-          <div class="flex items-center gap-6">
-            <a href="https://github.com/AryanS1308" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
-            <a href="https://www.linkedin.com/in/aryan-shukla10/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a>
-            <a href="mailto:aryan13082006@gmail.com" class="hover:text-white transition">Email</a>
-            <a href="/admin" class="hover:text-aryanSky transition font-semibold">Admin Portal</a>
-          </div>
-        </div>
       </div>
     </section>
 
+    <footer class="px-5 sm:px-8 pb-12">
+      <div class="max-w-5xl mx-auto pt-10 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <p>© <span id="footer-year">2026</span> Aryan Shukla • Full-Stack Node.js + SQLite</p>
+        <nav aria-label="Footer Links" class="flex items-center gap-6">
+          <a href="https://github.com/AryanS1308" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+          <a href="https://www.linkedin.com/in/aryan-shukla10/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a>
+          <a href="mailto:aryan13082006@gmail.com" class="hover:text-white transition">Email</a>
+          <a href="/admin" class="hover:text-aryanSky transition font-semibold">Admin Portal</a>
+        </nav>
+      </div>
+    </footer>
+
   </div>
+  </main>
 
   <!-- FLOATING "← Back to the doors" PILL (REEL SIGNATURE) -->
   <a id="back-to-doors" href="#doors" class="hidden-pill fixed bottom-6 left-6 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold shadow-2xl">
@@ -973,21 +1084,21 @@
         ✕
       </button>
       <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-accentOrange mb-1">SAY HELLO</p>
-      <h3 id="modal-title" class="text-2xl font-extrabold tracking-tight mb-2">Start a project with Aryan</h3>
+      <h2 id="modal-title" class="text-2xl font-extrabold tracking-tight mb-2">Start a project with Aryan</h2>
       <p class="text-xs text-neutral-400 mb-5">Messages are saved directly to Aryan's live inbox database — no external mail client required.</p>
 
-      <div id="contact-error" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/35 text-xs text-red-200"></div>
+      <div id="contact-error" role="alert" aria-live="assertive" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/35 text-xs text-red-200"></div>
 
       <form id="contact-form" class="space-y-4">
         <!-- Honeypot anti-spam -->
         <input id="sender-website" type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <div>
           <label for="sender-name" class="block text-xs font-semibold text-neutral-300 mb-1.5">Your Name *</label>
-          <input id="sender-name" type="text" required minlength="2" maxlength="100" placeholder="Alex Rivera" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50" />
+          <input id="sender-name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Alex Rivera" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50" />
         </div>
         <div>
           <label for="sender-email" class="block text-xs font-semibold text-neutral-300 mb-1.5">Your Email <span class="text-neutral-500 font-normal">(for reply)</span></label>
-          <input id="sender-email" type="email" maxlength="160" placeholder="alex@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50" />
+          <input id="sender-email" type="email" maxlength="160" autocomplete="email" placeholder="alex@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50" />
         </div>
         <div>
           <label for="sender-topic" class="block text-xs font-semibold text-neutral-300 mb-1.5">Topic</label>
@@ -1013,7 +1124,7 @@
           ✓
         </div>
         <div>
-          <h4 class="text-lg font-bold text-white">Message delivered to inbox!</h4>
+          <h3 class="text-lg font-bold text-white">Message delivered to inbox!</h3>
           <p class="text-xs text-neutral-400 mt-1">Reference ID: <span id="contact-ref-code" class="font-mono text-aryanSky font-semibold">MSG-000000</span></p>
         </div>
         <div class="flex flex-col gap-2 pt-2">
@@ -1029,7 +1140,7 @@
   </div>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-white text-obsidian text-xs sm:text-sm font-semibold shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-white text-obsidian text-xs sm:text-sm font-semibold shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
     Copied to clipboard!
   </div>
 
@@ -1235,7 +1346,8 @@
       const mobileBtn = document.getElementById('mobile-menu-btn');
       if (mobileBtn && mobileDrawer) {
         mobileBtn.addEventListener('click', () => {
-          mobileDrawer.classList.toggle('hidden');
+          const isHidden = mobileDrawer.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
         });
       }
 
@@ -1540,7 +1652,7 @@
               );
             }
             return `
-              <div class="rounded-3xl bg-obsidianCard border border-white/10 p-6 sm:p-7 space-y-4 hover:border-white/25 transition flex flex-col justify-between">
+              <article class="rounded-3xl bg-obsidianCard border border-white/10 p-6 sm:p-7 space-y-4 hover:border-white/25 transition flex flex-col justify-between">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <span class="inline-block px-3 py-1 rounded-full ${pillClass} text-[11px] font-semibold uppercase tracking-wide">${escapeHtml(p.badge || p.discipline)}</span>
@@ -1553,7 +1665,7 @@
                   ${tagsHtml ? `<div class="flex flex-wrap gap-1.5">${tagsHtml}</div>` : ''}
                   ${links.length ? `<div class="flex items-center gap-4 pt-2 border-t border-white/10">${links.join('')}</div>` : ''}
                 </div>
-              </div>
+              </article>
             `;
           })
           .join('');
@@ -1569,7 +1681,7 @@
               const barColor = ph.status === 'DONE' ? 'bg-emerald-400' : 'bg-gradient-to-r from-accentOrange to-aryanSky';
               const pct = Math.max(0, Math.min(100, Number(ph.progress) || 0));
               return `
-                <div class="rounded-2xl bg-obsidianCard border border-white/10 p-6 hover:border-accentOrange/50 transition flex flex-col justify-between gap-4">
+                <article class="rounded-2xl bg-obsidianCard border border-white/10 p-6 hover:border-accentOrange/50 transition flex flex-col justify-between gap-4">
                   <div>
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-xs font-mono ${accent}">${escapeHtml(ph.phaseCode)} • ${escapeHtml(ph.status)}</span>
@@ -1578,10 +1690,10 @@
                     <h4 class="text-lg font-bold mt-2">${escapeHtml(ph.title)}</h4>
                     <p class="text-sm text-neutral-400 mt-2">${escapeHtml(ph.description)}</p>
                   </div>
-                  <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-1.5 rounded-full bg-white/10 overflow-hidden" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(ph.title)} progress">
                     <div class="h-full rounded-full ${barColor} transition-all duration-500" style="width:${pct}%"></div>
                   </div>
-                </div>
+                </article>
               `;
             })
             .join('');

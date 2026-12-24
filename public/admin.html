@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Portal — Aryan Shukla Portfolio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1B365D" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -49,8 +53,9 @@
     </div>
   </header>
 
+  <main id="admin-main">
   <!-- LOGIN VIEW -->
-  <main id="login-view" class="min-h-[calc(100vh-4rem)] flex items-center justify-center p-5">
+  <section id="login-view" class="min-h-[calc(100vh-4rem)] flex items-center justify-center p-5">
     <div class="w-full max-w-md rounded-3xl bg-obsidianCard border border-white/15 p-8 shadow-2xl space-y-6">
       <div>
         <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-accentOrange mb-2">PROTECTED ACCESS</p>
@@ -70,10 +75,10 @@
         </button>
       </form>
     </div>
-  </main>
+  </section>
 
   <!-- DASHBOARD VIEW -->
-  <main id="dashboard-view" class="hidden max-w-7xl mx-auto px-5 sm:px-8 py-8 space-y-8">
+  <section id="dashboard-view" class="hidden max-w-7xl mx-auto px-5 sm:px-8 py-8 space-y-8">
 
     <!-- Overview KPI Row -->
     <section class="grid grid-cols-2 lg:grid-cols-5 gap-4">
@@ -228,9 +233,10 @@
       <div id="admin-todos-list" class="space-y-2.5"></div>
     </section>
 
+  </section>
   </main>
 
-  <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-cream text-obsidian text-xs font-semibold shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300"></div>
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-cream text-obsidian text-xs font-semibold shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300"></div>
 
   <script>
     (function () {

@@ -126,13 +126,15 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-app.get('/api/portfolio', (req, res) => {
-  const stats = db.getStats();
-  const projects = db.listProjects();
-  const roadmap = db.listRoadmapPhases();
-  const studySummary = db.getStudySummary();
-  const recentLogs = db.listStudyLogs(5);
-  const todos = db.listTodos();
+app.get('/api/portfolio', async (req, res) => {
+  const [stats, projects, roadmap, studySummary, recentLogs, todos] = await Promise.all([
+    db.getStats(),
+    db.listProjects(),
+    db.listRoadmapPhases(),
+    db.getStudySummary(),
+    db.listStudyLogs(5),
+    db.listTodos(),
+  ]);
 
   res.json({
     stats,
@@ -153,44 +155,46 @@ app.get('/api/portfolio', (req, res) => {
   });
 });
 
-app.post('/api/views', (req, res) => {
+app.post('/api/views', async (req, res) => {
   const ipHash = auth.hashIp(req.ip || req.socket.remoteAddress);
   const now = Date.now();
   const last = recentViews.get(ipHash) || 0;
   if (now - last > 30 * 1000) {
     recentViews.set(ipHash, now);
-    const views = db.incrementStat('views');
+    const views = await db.incrementStat('views');
     return res.json({ views, counted: true });
   }
-  return res.json({ views: db.getStats().views, counted: false });
+  const stats = await db.getStats();
+  return res.json({ views: stats.views, counted: false });
 });
 
-app.post('/api/endorse', endorseLimiter, (req, res) => {
-  const endorsements = db.incrementStat('endorsements');
+app.post('/api/endorse', endorseLimiter, async (req, res) => {
+  const endorsements = await db.incrementStat('endorsements');
   res.json({ endorsements });
 });
 
 // --- Todos CRUD (Live Mini To-Do App) ---
-app.get('/api/todos', (req, res) => {
-  res.json({ todos: db.listTodos() });
+app.get('/api/todos', async (req, res) => {
+  res.json({ todos: await db.listTodos() });
 });
 
-app.post('/api/todos', (req, res) => {
+app.post('/api/todos', async (req, res) => {
   const title = cleanText(req.body?.title, 180);
   const category = cleanText(req.body?.category || 'General', 32) || 'General';
   if (!title) {
     return res.status(400).json({ error: 'Task title is required.' });
   }
-  const todo = db.createTodo({ title, category });
+  const todo = await db.createTodo({ title, category });
   return res.status(201).json({ todo });
 });
 
-app.delete('/api/todos/completed', (req, res) => {
-  const deleted = db.clearCompletedTodos();
-  res.json({ deleted, todos: db.listTodos() });
+app.delete('/api/todos/completed', async (req, res) => {
+  const deleted = await db.clearCompletedTodos();
+  const todos = await db.listTodos();
+  res.json({ deleted, todos });
 });
 
-app.patch('/api/todos/:id', (req, res) => {
+app.patch('/api/todos/:id', async (req, res) => {
   const id = parsePositiveId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid task ID.' });
 
@@ -207,30 +211,31 @@ app.patch('/api/todos/:id', (req, res) => {
     patch.done = Boolean(req.body.done);
   }
 
-  const todo = db.updateTodo(id, patch);
+  const todo = await db.updateTodo(id, patch);
   if (!todo) return res.status(404).json({ error: 'Task not found.' });
   return res.json({ todo });
 });
 
-app.delete('/api/todos/:id', (req, res) => {
+app.delete('/api/todos/:id', async (req, res) => {
   const id = parsePositiveId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid task ID.' });
-  const ok = db.deleteTodo(id);
+  const ok = await db.deleteTodo(id);
   if (!ok) return res.status(404).json({ error: 'Task not found.' });
   return res.json({ deleted: true, id });
 });
 
 // --- Study Logs (Public Read) ---
-app.get('/api/study-logs', (req, res) => {
+app.get('/api/study-logs', async (req, res) => {
   const limit = Number(req.query.limit) || 15;
-  res.json({
-    summary: db.getStudySummary(),
-    logs: db.listStudyLogs(limit),
-  });
+  const [summary, logs] = await Promise.all([
+    db.getStudySummary(),
+    db.listStudyLogs(limit),
+  ]);
+  res.json({ summary, logs });
 });
 
 // --- Contact Form Messages (Public Submit) ---
-app.post('/api/messages', contactLimiter, (req, res) => {
+app.post('/api/messages', contactLimiter, async (req, res) => {
   // Honeypot anti-spam trap: silently accept if filled
   if (req.body?.website) {
     return res.status(201).json({
@@ -262,7 +267,7 @@ app.post('/api/messages', contactLimiter, (req, res) => {
     return res.status(400).json({ error: 'Please write a short message (at least 5 characters).' });
   }
 
-  const saved = db.createMessage({
+  const saved = await db.createMessage({
     name,
     email,
     topic,
@@ -308,39 +313,39 @@ app.get('/api/admin/me', (req, res) => {
   res.json({ authenticated: Boolean(payload) });
 });
 
-app.get('/api/admin/overview', auth.requireAdmin, (req, res) => {
-  res.json({ overview: db.getAdminOverview() });
+app.get('/api/admin/overview', auth.requireAdmin, async (req, res) => {
+  res.json({ overview: await db.getAdminOverview() });
 });
 
 // Admin Messages
-app.get('/api/admin/messages', auth.requireAdmin, (req, res) => {
+app.get('/api/admin/messages', auth.requireAdmin, async (req, res) => {
   const status = typeof req.query.status === 'string' ? req.query.status : '';
-  res.json({ messages: db.listMessages(status) });
+  res.json({ messages: await db.listMessages(status) });
 });
 
-app.patch('/api/admin/messages/:id', auth.requireAdmin, (req, res) => {
+app.patch('/api/admin/messages/:id', auth.requireAdmin, async (req, res) => {
   const id = parsePositiveId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid message ID.' });
   const status = cleanText(req.body?.status, 20);
-  const updated = db.updateMessageStatus(id, status);
+  const updated = await db.updateMessageStatus(id, status);
   if (!updated) return res.status(404).json({ error: 'Message not found or invalid status.' });
   return res.json({ message: updated });
 });
 
-app.delete('/api/admin/messages/:id', auth.requireAdmin, (req, res) => {
+app.delete('/api/admin/messages/:id', auth.requireAdmin, async (req, res) => {
   const id = parsePositiveId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid message ID.' });
-  const ok = db.deleteMessage(id);
+  const ok = await db.deleteMessage(id);
   if (!ok) return res.status(404).json({ error: 'Message not found.' });
   return res.json({ deleted: true, id });
 });
 
 // Admin Projects
-app.get('/api/admin/projects', auth.requireAdmin, (req, res) => {
-  res.json({ projects: db.listProjects() });
+app.get('/api/admin/projects', auth.requireAdmin, async (req, res) => {
+  res.json({ projects: await db.listProjects() });
 });
 
-app.post('/api/admin/projects', auth.requireAdmin, (req, res) => {
+app.post('/api/admin/projects', auth.requireAdmin, async (req, res) => {
   const discipline = cleanText(req.body?.discipline, 20);
   if (!['web', 'ai', 'electronics'].includes(discipline)) {
     return res.status(400).json({ error: 'Discipline must be web, ai, or electronics.' });
@@ -350,7 +355,7 @@ app.post('/api/admin/projects', auth.requireAdmin, (req, res) => {
   if (!title || !description) {
     return res.status(400).json({ error: 'Title and description are required.' });
   }
-  const project = db.createProject({
+  const project = await db.createProject({
     discipline,
     title,
     subtitle: cleanText(req.body?.subtitle, 100),
@@ -364,7 +369,7 @@ app.post('/api/admin/projects', auth.requireAdmin, (req, res) => {
   return res.status(201).json({ project });
 });
 
-app.patch('/api/admin/projects/:id', auth.requireAdmin, (req, res) => {
+app.patch('/api/admin/projects/:id', auth.requireAdmin, async (req, res) => {
   const id = parsePositiveId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid project ID.' });
 
@@ -393,25 +398,25 @@ app.patch('/api/admin/projects/:id', auth.requireAdmin, (req, res) => {
   if (req.body?.badge !== undefined) patch.badge = cleanText(req.body.badge, 28).toUpperCase();
   if (req.body?.sortOrder !== undefined) patch.sortOrder = Number(req.body.sortOrder);
 
-  const project = db.updateProject(id, patch);
+  const project = await db.updateProject(id, patch);
   if (!project) return res.status(404).json({ error: 'Project not found.' });
   return res.json({ project });
 });
 
-app.delete('/api/admin/projects/:id', auth.requireAdmin, (req, res) => {
+app.delete('/api/admin/projects/:id', auth.requireAdmin, async (req, res) => {
   const id = parsePositiveId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid project ID.' });
-  const ok = db.deleteProject(id);
+  const ok = await db.deleteProject(id);
   if (!ok) return res.status(404).json({ error: 'Project not found.' });
   return res.json({ deleted: true, id });
 });
 
 // Admin Roadmap
-app.get('/api/admin/roadmap', auth.requireAdmin, (req, res) => {
-  res.json({ roadmap: db.listRoadmapPhases() });
+app.get('/api/admin/roadmap', auth.requireAdmin, async (req, res) => {
+  res.json({ roadmap: await db.listRoadmapPhases() });
 });
 
-app.patch('/api/admin/roadmap/:id', auth.requireAdmin, (req, res) => {
+app.patch('/api/admin/roadmap/:id', auth.requireAdmin, async (req, res) => {
   const id = parsePositiveId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid phase ID.' });
 
@@ -429,13 +434,13 @@ app.patch('/api/admin/roadmap/:id', auth.requireAdmin, (req, res) => {
     patch.progress = Number(req.body.progress);
   }
 
-  const phase = db.updateRoadmapPhase(id, patch);
+  const phase = await db.updateRoadmapPhase(id, patch);
   if (!phase) return res.status(404).json({ error: 'Roadmap phase not found.' });
   return res.json({ phase });
 });
 
 // Admin Study Logs
-app.post('/api/admin/study-logs', auth.requireAdmin, (req, res) => {
+app.post('/api/admin/study-logs', auth.requireAdmin, async (req, res) => {
   const topic = cleanText(req.body?.topic, 140);
   const notes = cleanText(req.body?.notes, 500);
   const minutes = Number(req.body?.minutes);
@@ -443,16 +448,18 @@ app.post('/api/admin/study-logs', auth.requireAdmin, (req, res) => {
   if (!Number.isFinite(minutes) || minutes < 1 || minutes > 720) {
     return res.status(400).json({ error: 'Minutes must be between 1 and 720.' });
   }
-  const log = db.createStudyLog({ minutes, topic, notes });
-  return res.status(201).json({ log, summary: db.getStudySummary() });
+  const log = await db.createStudyLog({ minutes, topic, notes });
+  const summary = await db.getStudySummary();
+  return res.status(201).json({ log, summary });
 });
 
-app.delete('/api/admin/study-logs/:id', auth.requireAdmin, (req, res) => {
+app.delete('/api/admin/study-logs/:id', auth.requireAdmin, async (req, res) => {
   const id = parsePositiveId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid study log ID.' });
-  const ok = db.deleteStudyLog(id);
+  const ok = await db.deleteStudyLog(id);
   if (!ok) return res.status(404).json({ error: 'Study log not found.' });
-  return res.json({ deleted: true, id, summary: db.getStudySummary() });
+  const summary = await db.getStudySummary();
+  return res.json({ deleted: true, id, summary });
 });
 
 // Unknown API routes -> JSON 404

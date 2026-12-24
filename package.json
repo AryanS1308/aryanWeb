@@ -1,7 +1,7 @@
 {
   "name": "aryan-portfolio-fullstack",
   "version": "1.0.0",
-  "description": "Full-stack personal portfolio website for Aryan Shukla with Express REST API, SQLite persistence, and Admin Dashboard.",
+  "description": "Full-stack personal portfolio website for Aryan Shukla with Express REST API, Supabase/SQLite persistence, and Admin Dashboard.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -13,6 +13,7 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
     "express": "^5.1.0"
   }
 }

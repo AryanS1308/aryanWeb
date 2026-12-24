@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | Aryan Shukla</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1B365D" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1B365D;
+      --accent: #005A9C;
+      --sky: #60C1E5;
+      --ice: #A0E0EF;
+      --obsidian: #0B0B0D;
+      --cream: #F5F3EE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 90, 156, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(96, 193, 229, 0.18), transparent 45%),
+        var(--obsidian);
+      text-align: center;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      padding: 3rem 2.25rem;
+      border-radius: 28px;
+      background: rgba(20, 20, 24, 0.9);
+      border: 1px solid rgba(160, 224, 239, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(27, 54, 93, 0.65);
+      border: 1px solid rgba(96, 193, 229, 0.35);
+      color: var(--ice);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--sky);
+    }
+    h1 {
+      font-size: clamp(3.5rem, 11vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+    }
+    h1 span { color: var(--sky); }
+    p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: rgba(245, 243, 238, 0.72);
+      margin-bottom: 2rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    a.primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    a.primary:hover {
+      background: var(--sky);
+      color: var(--obsidian);
+      transform: translateY(-1px);
+    }
+    a.secondary {
+      border: 1px solid rgba(160, 224, 239, 0.35);
+      color: var(--cream);
+    }
+    a.secondary:hover {
+      border-color: var(--sky);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: rgba(245, 243, 238, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge"><span class="dot" aria-hidden="true"></span><span>Route Not Found</span></div>
+    <h1>4<span>0</span>4</h1>
+    <p>That door doesn&rsquo;t exist yet. Head back to Aryan Shukla&rsquo;s portfolio or jump straight to the interactive discipline showcase.</p>
+    <div class="actions">
+      <a class="primary" href="/">Back to Home</a>
+      <a class="secondary" href="/#doors">Explore the Doors</a>
+    </div>
+  </main>
+  <footer>&copy; 2026 Aryan Shukla &bull; NIT Jalandhar</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "Aryan Shukla — Portfolio",
+  "short_name": "Aryan Shukla",
+  "description": "Personal portfolio of Aryan Shukla — NIT Jalandhar student, web developer, AI engineering learner, and Aarogya Club Management Lead.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0D",
+  "theme_color": "#1B365D",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
