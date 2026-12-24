@@ -306,10 +306,13 @@ function createSupabaseStore() {
 
         const statsCheck = await supabase.from('stats').select('key').limit(1);
         if (!statsCheck.error && statsCheck.data.length === 0) {
-          await supabase.from('stats').upsert([
-            { key: 'views', value: 0, updated_at: ts },
-            { key: 'endorsements', value: 0, updated_at: ts },
-          ]);
+          await supabase.from('stats').upsert(
+            [
+              { key: 'views', value: 0, updated_at: ts },
+              { key: 'endorsements', value: 0, updated_at: ts },
+            ],
+            { onConflict: 'key', ignoreDuplicates: true }
+          );
         }
 
         const [todosCount, projCount, roadCount, logCount] = await Promise.all([
@@ -332,7 +335,7 @@ function createSupabaseStore() {
         }
 
         if (!projCount.error && projCount.count === 0) {
-          await supabase.from('projects').insert(
+          await supabase.from('projects').upsert(
             seed.projects.map((p) => ({
               discipline: p.discipline,
               title: p.title,
@@ -344,12 +347,13 @@ function createSupabaseStore() {
               badge: p.badge,
               sort_order: p.sortOrder,
               created_at: p.createdAt,
-            }))
+            })),
+            { onConflict: 'discipline,title', ignoreDuplicates: true }
           );
         }
 
         if (!roadCount.error && roadCount.count === 0) {
-          await supabase.from('roadmap_phases').insert(
+          await supabase.from('roadmap_phases').upsert(
             seed.roadmap.map((ph) => ({
               phase_code: ph.phaseCode,
               status: ph.status,
@@ -358,7 +362,8 @@ function createSupabaseStore() {
               progress: ph.progress,
               sort_order: ph.sortOrder,
               updated_at: ph.updatedAt,
-            }))
+            })),
+            { onConflict: 'phase_code', ignoreDuplicates: true }
           );
         }
 
@@ -403,6 +408,11 @@ function createSupabaseStore() {
     getStats,
     async incrementStat(key) {
       if (key !== 'views' && key !== 'endorsements') throw new Error('Invalid stat key');
+      const rpcRes = await supabase.rpc('increment_stat', { stat_key: key });
+      if (!rpcRes.error && rpcRes.data !== null && rpcRes.data !== undefined) {
+        return Number(rpcRes.data);
+      }
+      // Fallback if RPC isn't available yet: retry-safe read & update
       await ensureSeeded();
       const cur = await supabase.from('stats').select('value').eq('key', key).maybeSingle();
       const nextVal = (cur.data ? Number(cur.data.value) || 0 : 0) + 1;

@@ -742,9 +742,8 @@
                   Web App</h3>
                 <p id="web-proj-desc" class="text-neutral-400 text-sm sm:text-base mt-3 leading-relaxed">
                   Upgraded from my earlier static portfolio to <strong class="text-white">aryanWeb</strong> — a
-                  full-stack cream &amp; obsidian experience featuring 3D spiral flip-cards, interactive doors, a
-                  protected Admin Portal, and a persistent SQLite To-Do manager. Switch the monitor preview to test
-                  both!
+                  full-stack cream &amp; obsidian experience featuring 3D spiral flip-cards, interactive doors, a live
+                  contact inbox, and a persistent cloud To-Do manager. Switch the monitor preview to test both!
                 </p>
               </div>
 
@@ -783,11 +782,6 @@
                 <a href="https://github.com/AryanS1308/aryanWeb" target="_blank" rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 text-white hover:text-aryanSky transition">
                   <span>GitHub (aryanWeb)</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <a href="/admin"
-                  class="inline-flex items-center gap-2 text-neutral-400 hover:text-accentOrange transition">
-                  <span>Admin Portal</span>
                   <span aria-hidden="true">↗</span>
                 </a>
                 <a href="https://www.linkedin.com/in/aryan-shukla10/" target="_blank" rel="noopener noreferrer"
@@ -835,8 +829,8 @@
                         class="text-aryanSky">SCALE</span>
                     </h4>
                     <p class="text-xs sm:text-sm mt-2 max-w-md text-neutral-300">
-                      Editorial cream &amp; obsidian UI paired with an Express 5 REST API, SQLite persistence, live
-                      contact inbox, study tracker, and protected Admin Portal.
+                      Editorial cream &amp; obsidian UI paired with an Express 5 REST API, persistent cloud storage,
+                      live contact inbox, and daily study tracker.
                     </p>
                   </div>
                   <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15 text-xs">
@@ -898,8 +892,8 @@
             </div>
           </div>
 
-          <!-- Dynamic Web Projects Grid (loaded from SQLite API) -->
-          <div id="web-projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-12"></div>
+          <!-- Additional Web Projects Grid (hidden unless extra projects exist) -->
+          <div id="web-projects-grid" class="hidden grid-cols-1 md:grid-cols-2 gap-5 mt-12"></div>
         </div>
 
         <!-- PANE 2: AI & PYTHON -->
@@ -974,7 +968,7 @@
               </div>
             </div>
           </div>
-          <div id="ai-projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8"></div>
+          <div id="ai-projects-grid" class="hidden grid-cols-1 md:grid-cols-2 gap-5 mt-8"></div>
         </div>
 
         <!-- PANE 3: ELECTRONICS & CAMPUS LEADERSHIP -->
@@ -1113,11 +1107,6 @@
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-1 text-xs">
           <span
-            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-neutral-300">
-            <span id="api-status-dot" class="w-2 h-2 rounded-full bg-neutral-500"></span>
-            <span id="api-status-text">Checking backend...</span>
-          </span>
-          <span
             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-neutral-300 tabular-nums">
             <span>Views:</span>
             <strong id="live-views-count" class="text-white">—</strong>
@@ -1132,14 +1121,13 @@
 
         <div
           class="pt-14 mt-14 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
-          <p>© <span id="footer-year">2026</span> Aryan Shukla • Full-Stack Node.js + SQLite</p>
+          <p>© <span id="footer-year">2026</span> Aryan Shukla • Full-Stack Web &amp; AI Portfolio</p>
           <div class="flex items-center gap-6">
             <a href="https://github.com/AryanS1308" target="_blank" rel="noopener noreferrer"
               class="hover:text-white transition">GitHub</a>
             <a href="https://www.linkedin.com/in/aryan-shukla10/" target="_blank" rel="noopener noreferrer"
               class="hover:text-white transition">LinkedIn</a>
             <a href="mailto:aryan13082006@gmail.com" class="hover:text-white transition">Email</a>
-            <a href="/admin" class="hover:text-aryanSky transition font-semibold">Admin Portal</a>
           </div>
         </div>
       </div>
@@ -1479,6 +1467,7 @@
       async function apiFetch(endpoint, options = {}) {
         const { headers, ...rest } = options;
         const res = await fetch(API_BASE + endpoint, {
+          cache: 'no-store',
           ...rest,
           headers: {
             'Content-Type': 'application/json',
@@ -1532,12 +1521,6 @@
             todoSyncBadge.textContent = 'Local Mode';
             todoSyncBadge.className = 'px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/25 text-[10px] font-semibold text-amber-300';
           }
-        }
-        const dot = document.getElementById('api-status-dot');
-        const txt = document.getElementById('api-status-text');
-        if (dot && txt) {
-          dot.className = online ? 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse' : 'w-2 h-2 rounded-full bg-amber-500';
-          txt.textContent = online ? 'API Online' : 'Offline preview mode';
         }
       }
 
@@ -1707,16 +1690,53 @@
 
       renderTodos();
 
-      // Dynamic Portfolio Content Renderers
+      // Titles already featured directly in the hero/monitor/roadmap sections above
+      const ALREADY_FEATURED_TITLES = {
+        web: new Set([
+          'aryanweb — full-stack portfolio',
+          'full-stack to-do web app',
+          'personal portfolio (blue edition)',
+        ]),
+        ai: new Set([
+          'daily ai engineering curriculum',
+        ]),
+      };
+
+      // Dynamic Portfolio Content Renderers (deduplicated)
       function renderProjectCards(containerId, items, theme) {
         const el = document.getElementById(containerId);
-        if (!el || !Array.isArray(items) || items.length === 0) return;
+        if (!el || !Array.isArray(items)) return;
+
+        const seen = new Set();
+        const skipSet = ALREADY_FEATURED_TITLES[theme] || null;
+        const uniqueItems = items.filter((p) => {
+          const normTitle = String(p.title || '').trim().toLowerCase();
+          if (!normTitle || seen.has(normTitle)) return false;
+          if (skipSet && skipSet.has(normTitle)) return false;
+          seen.add(normTitle);
+          return true;
+        });
+
+        if (uniqueItems.length === 0) {
+          if (theme === 'web' || theme === 'ai') {
+            el.innerHTML = '';
+            el.classList.add('hidden');
+            el.classList.remove('grid');
+          }
+          return;
+        }
+
+        if (theme === 'web' || theme === 'ai') {
+          el.classList.remove('hidden');
+          el.classList.add('grid');
+        }
+
         const badgeStyles = {
           web: 'bg-aryanSky/15 text-aryanSky',
           ai: 'bg-accentOrange/15 text-accentOrange',
           electronics: 'bg-emerald-500/15 text-emerald-300',
         };
-        el.innerHTML = items
+        el.innerHTML = uniqueItems
           .map((p, idx) => {
             const pillClass =
               theme === 'electronics'
@@ -1767,7 +1787,14 @@
       function renderRoadmap(phases, study) {
         const grid = document.getElementById('roadmap-phases-grid');
         if (grid && Array.isArray(phases) && phases.length > 0) {
-          grid.innerHTML = phases
+          const seenPhase = new Set();
+          const uniquePhases = phases.filter((ph) => {
+            const key = String(ph.phaseCode || ph.title || '').trim().toLowerCase();
+            if (!key || seenPhase.has(key)) return false;
+            seenPhase.add(key);
+            return true;
+          });
+          grid.innerHTML = uniquePhases
             .map((ph) => {
               const isActive = ph.status === 'ACTIVE' || ph.status === 'DONE';
               const accent = ph.status === 'DONE' ? 'text-emerald-400' : isActive ? 'text-accentOrange' : 'text-neutral-400';
