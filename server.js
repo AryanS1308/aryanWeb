@@ -540,6 +540,14 @@ app.use('/api', (req, res) => {
 // STATIC PAGES
 // ============================================================
 
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain').sendFile(path.join(PUBLIC_DIR, 'robots.txt'));
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml').sendFile(path.join(PUBLIC_DIR, 'sitemap.xml'));
+});
+
 app.use('/assets', express.static(path.join(PUBLIC_DIR, 'assets')));
 
 app.get(['/admin', '/admin/'], (req, res) => {

@@ -1,10 +1,6 @@
-# Robots.txt for Aryan Shukla Personal Portfolio
-# Replace aryan-web.vercel.app below if you connect a custom domain.
-
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /admin.html
 Disallow: /api/
 
-Sitemap: https://aryan-web.vercel.app/sitemap.xml
+Sitemap: https://www.google.com/search?q=https://aryanweb-rosy.vercel.app/sitemap.xml
