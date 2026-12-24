@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://www.google.com/search?q=https://aryanweb-rosy.vercel.app/sitemap.xml
+Sitemap: https://aryanweb-rosy.vercel.app/sitemap.xml
