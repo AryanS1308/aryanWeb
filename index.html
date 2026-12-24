@@ -629,16 +629,16 @@
             <div class="lg:col-span-5 space-y-6">
               <div>
                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-accentOrange mb-2">FEATURED BUILDS</p>
-                <h3 id="web-proj-title" class="text-3xl font-extrabold tracking-tight">Personal Portfolio &amp; To-Do Web App</h3>
+                <h3 id="web-proj-title" class="text-3xl font-extrabold tracking-tight">Full-Stack Portfolio &amp; To-Do Web App</h3>
                 <p id="web-proj-desc" class="text-neutral-400 text-sm sm:text-base mt-3 leading-relaxed">
-                  From a four-color blue personal portfolio built with Antigravity and LinkedIn integration to an interactive JavaScript To-Do manager version-controlled on GitHub. Switch the live monitor preview on the right to test both!
+                  Upgraded from my earlier static portfolio to <strong class="text-white">aryanWeb</strong> — a full-stack cream &amp; obsidian experience featuring 3D spiral flip-cards, interactive doors, a protected Admin Portal, and a persistent SQLite To-Do manager. Switch the monitor preview to test both!
                 </p>
               </div>
 
               <!-- Interactive Monitor Preview Selector -->
               <div class="flex flex-wrap gap-2">
                 <button type="button" data-preview="portfolio" class="preview-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian transition">
-                  01. Blue Portfolio Theme
+                  01. New aryanWeb Portfolio
                 </button>
                 <button type="button" data-preview="todo" class="preview-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-neutral-300 hover:bg-white/20 transition">
                   02. Live Mini To-Do App
@@ -647,16 +647,20 @@
 
               <!-- Skill Tags (Matching Reel Style) -->
               <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Design &amp; build</span>
-                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Modern JS &amp; DOM</span>
-                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Motion &amp; hover</span>
-                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Git &amp; GitHub</span>
-                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">MERN (In Progress)</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Express 5 &amp; REST</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">SQLite Persistence</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">3D Motion &amp; UI</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Admin Auth</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Vercel Ready</span>
               </div>
 
               <div class="pt-2 flex flex-wrap gap-4 text-sm font-semibold">
-                <a href="https://github.com/AryanS1308" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white hover:text-aryanSky transition">
-                  <span>GitHub (@AryanS1308)</span>
+                <a href="https://github.com/AryanS1308/aryanWeb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white hover:text-aryanSky transition">
+                  <span>GitHub (aryanWeb)</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="/admin" class="inline-flex items-center gap-2 text-neutral-400 hover:text-accentOrange transition">
+                  <span>Admin Portal</span>
                   <span aria-hidden="true">↗</span>
                 </a>
                 <a href="https://www.linkedin.com/in/aryan-shukla10/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-neutral-400 hover:text-white transition">
@@ -677,33 +681,33 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></span>
                   </div>
                   <div id="monitor-url" class="px-3 py-1 rounded-md bg-black/40 text-[11px] font-mono text-neutral-400">
-                    aryan-shukla.dev / blue-palette-edition
+                    github.com/AryanS1308 / aryanWeb
                   </div>
-                  <span class="text-[10px] font-semibold uppercase tracking-widest text-neutral-500">LIVE</span>
+                  <span class="text-[10px] font-semibold uppercase tracking-widest text-emerald-400">LIVE</span>
                 </div>
 
-                <!-- Monitor Viewport: Preview A (Custom 4-Color Blue Portfolio) -->
-                <div id="monitor-portfolio" class="rounded-xl overflow-hidden min-h-[300px] p-6 flex flex-col justify-between text-white" style="background: linear-gradient(135deg, #1B365D 0%, #005A9C 60%, #1B365D 100%);">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-[0.18em]" style="color: #A0E0EF;">ANTIGRAVITY BUILD</span>
-                    <div class="flex items-center gap-1.5" title="Aryan's 4-Color Blue Palette">
-                      <span class="w-4 h-4 rounded-full border border-white/30" style="background:#1B365D"></span>
-                      <span class="w-4 h-4 rounded-full border border-white/30" style="background:#005A9C"></span>
+                <!-- Monitor Viewport: Preview A (New Full-Stack aryanWeb Portfolio) -->
+                <div id="monitor-portfolio" class="rounded-xl overflow-hidden min-h-[300px] p-6 flex flex-col justify-between text-cream border border-white/10" style="background: linear-gradient(135deg, #0B0B0D 0%, #141418 55%, #1D1F2A 100%);">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-accentOrange">ARYANWEB // FULL-STACK</span>
+                    <div class="flex items-center gap-1.5" title="New aryanWeb Palette">
+                      <span class="w-4 h-4 rounded-full border border-white/30" style="background:#F5F3EE"></span>
+                      <span class="w-4 h-4 rounded-full border border-white/30" style="background:#0B0B0D"></span>
+                      <span class="w-4 h-4 rounded-full border border-white/30" style="background:#FF4D2A"></span>
                       <span class="w-4 h-4 rounded-full border border-white/30" style="background:#60C1E5"></span>
-                      <span class="w-4 h-4 rounded-full border border-white/30" style="background:#A0E0EF"></span>
                     </div>
                   </div>
                   <div class="my-6">
-                    <h4 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
-                      INTERFACES THAT <span style="color: #60C1E5;">INSPIRE</span>
+                    <h4 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight text-white">
+                      CRAFTED TO <span class="text-accentOrange">SHIP</span> &amp; <span class="text-aryanSky">SCALE</span>
                     </h4>
-                    <p class="text-xs sm:text-sm mt-2 max-w-md" style="color: #A0E0EF;">
-                      Custom four-color blue theme (#1B365D → #005A9C → #60C1E5 → #A0E0EF) paired with responsive HTML/JS architecture and direct LinkedIn integration.
+                    <p class="text-xs sm:text-sm mt-2 max-w-md text-neutral-300">
+                      Editorial cream &amp; obsidian UI paired with an Express 5 REST API, SQLite persistence, live contact inbox, study tracker, and protected Admin Portal.
                     </p>
                   </div>
                   <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15 text-xs">
-                    <span class="font-medium text-white/90">Aryan Shukla • Web &amp; UI</span>
-                    <span class="px-3 py-1 rounded-full bg-white/15 font-semibold">HTML5 / JS / CSS3</span>
+                    <a href="https://github.com/AryanS1308/aryanWeb" target="_blank" rel="noopener noreferrer" class="font-medium text-cream hover:text-aryanSky transition">Aryan Shukla • aryanWeb ↗</a>
+                    <span class="px-3 py-1 rounded-full bg-white/10 font-semibold text-aryanSky">Express / SQLite / Vercel</span>
                   </div>
                 </div>
 
@@ -1254,11 +1258,11 @@
           if (mode === 'portfolio') {
             monitorPortfolio.classList.remove('hidden');
             monitorTodo.classList.add('hidden');
-            monitorUrl.textContent = 'aryan-shukla.dev / blue-palette-edition';
+            monitorUrl.textContent = 'github.com/AryanS1308 / aryanWeb';
           } else {
             monitorPortfolio.classList.add('hidden');
             monitorTodo.classList.remove('hidden');
-            monitorUrl.textContent = 'github.com/AryanS1308 / todo-web-app';
+            monitorUrl.textContent = 'github.com/AryanS1308 / aryanWeb#showcase';
           }
         });
       });
