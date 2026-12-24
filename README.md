@@ -25,8 +25,10 @@ Then open:
 - Admin Portal: http://localhost:3001/admin
 - API Health: http://localhost:3001/api/health
 
-## Environment Variables
-Copy `.env.example` to `.env` to customize:
-- `PORT` (default `3001`)
-- `ADMIN_KEY` (auto-generated in `.env` if omitted on first run)
-- `SESSION_SECRET` (auto-generated in `.env` if omitted on first run)
+## Deploying on Vercel
+This repo includes `api/index.js` and `vercel.json` for zero-crash Vercel deployment:
+1. Import `https://github.com/AryanS1308/aryanWeb` on Vercel (or push to `main` to auto-redeploy).
+2. In **Project Settings -> Environment Variables**, add:
+   - `ADMIN_KEY` — your secret key for `/admin`
+   - `SESSION_SECRET` — a long random string for signing cookies
+3. Redeploy. (Note: Vercel serverless `/tmp` storage is ephemeral across cold starts; use Render/Railway with a persistent disk or connect a hosted database like Turso/Neon Postgres for permanent cloud persistence.)

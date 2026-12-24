@@ -9,6 +9,9 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
 // Hide Express fingerprint
 app.disable('x-powered-by');
+if (auth.IS_SERVERLESS) {
+  app.set('trust proxy', 1);
+}
 app.use(express.json({ limit: '100kb' }));
 
 // Security headers
@@ -116,7 +119,9 @@ app.get('/api/health', (req, res) => {
     ok: true,
     service: 'aryan-portfolio-api',
     uptimeSec: Math.round(process.uptime()),
-    database: 'sqlite (connected)',
+    database: db.storageEngine,
+    serverless: auth.IS_SERVERLESS,
+    adminConfigured: auth.config.adminConfigured,
     timestamp: new Date().toISOString(),
   });
 });
@@ -278,12 +283,17 @@ app.post('/api/messages', contactLimiter, (req, res) => {
 // ============================================================
 
 app.post('/api/admin/login', loginLimiter, (req, res) => {
+  if (!auth.config.adminConfigured) {
+    return res.status(503).json({
+      error: 'ADMIN_KEY is not configured yet. Set ADMIN_KEY in your Vercel Project Environment Variables and redeploy.',
+    });
+  }
   const key = typeof req.body?.key === 'string' ? req.body.key.trim() : '';
   if (!auth.verifyAdminKey(key)) {
     return res.status(401).json({ error: 'Invalid admin key.' });
   }
   const token = auth.createSessionToken();
-  auth.setSessionCookie(res, token);
+  auth.setSessionCookie(res, token, req);
   return res.json({ ok: true, authenticated: true });
 });
 
@@ -479,36 +489,40 @@ app.use((err, req, res, next) => {
   return res.status(500).send('Internal server error.');
 });
 
-const listenArgs = auth.config.host
-  ? [auth.config.port, auth.config.host]
-  : [auth.config.port];
+if (require.main === module && !auth.IS_SERVERLESS) {
+  const listenArgs = auth.config.host
+    ? [auth.config.port, auth.config.host]
+    : [auth.config.port];
 
-const server = app.listen(...listenArgs, () => {
-  const url = `http://localhost:${auth.config.port}`;
-  console.log('');
-  console.log('=====================================================');
-  console.log('  Aryan Shukla — Full-Stack Portfolio Server LIVE');
-  console.log('=====================================================');
-  console.log(`  Portfolio URL : ${url}`);
-  console.log(`  Admin Portal  : ${url}/admin`);
-  console.log(`  API Health    : ${url}/api/health`);
-  console.log(`  SQLite DB     : ${db.DB_PATH}`);
-  if (auth.config.generatedAdminKey) {
+  const server = app.listen(...listenArgs, () => {
+    const url = `http://localhost:${auth.config.port}`;
     console.log('');
-    console.log('  [Generated local Admin Key saved to .env]');
-    console.log(`  ADMIN_KEY     : ${auth.config.adminKey}`);
-  } else {
-    console.log('  Admin Key     : Loaded from environment / .env');
-  }
-  console.log('=====================================================');
-  console.log('');
-});
+    console.log('=====================================================');
+    console.log('  Aryan Shukla — Full-Stack Portfolio Server LIVE');
+    console.log('=====================================================');
+    console.log(`  Portfolio URL : ${url}`);
+    console.log(`  Admin Portal  : ${url}/admin`);
+    console.log(`  API Health    : ${url}/api/health`);
+    console.log(`  Storage       : ${db.storageEngine} (${db.DB_PATH})`);
+    if (auth.config.generatedAdminKey) {
+      console.log('');
+      console.log('  [Generated local Admin Key saved to .env]');
+      console.log(`  ADMIN_KEY     : ${auth.config.adminKey}`);
+    } else {
+      console.log('  Admin Key     : Loaded from environment / .env');
+    }
+    console.log('=====================================================');
+    console.log('');
+  });
 
-function shutdown(signal) {
-  console.log(`\nReceived ${signal}, shutting down gracefully...`);
-  server.close(() => process.exit(0));
-  setTimeout(() => process.exit(1), 5000).unref();
+  function shutdown(signal) {
+    console.log(`\nReceived ${signal}, shutting down gracefully...`);
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(1), 5000).unref();
+  }
+
+  process.on('SIGINT', () => shutdown('SIGINT'));
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
 }
 
-process.on('SIGINT', () => shutdown('SIGINT'));
-process.on('SIGTERM', () => shutdown('SIGTERM'));
+module.exports = app;

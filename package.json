@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check server/db.js && node --check server/auth.js"
+    "check": "node --check server.js && node --check api/index.js && node --check server/db.js && node --check server/auth.js"
   },
   "engines": {
     "node": ">=22.0.0"
