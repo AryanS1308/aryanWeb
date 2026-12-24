@@ -1,27 +1,33 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aryan Shukla — AI Engineering, Web Dev &amp; Instrumentation Portfolio</title>
-  <meta name="description" content="Personal portfolio of Aryan Shukla — Instrumentation &amp; Control Engineering undergrad at NIT Jalandhar building full-stack web apps, Python projects, and AI engineering workflows." />
+  <meta name="description"
+    content="Personal portfolio of Aryan Shukla — Instrumentation &amp; Control Engineering undergrad at NIT Jalandhar building full-stack web apps, Python projects, and AI engineering workflows." />
   <meta name="author" content="Aryan Shukla" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0B0B0D" />
+  <meta name="google-site-verification" content="bRnxGO9_nzXmwtEuBlG4WQbCV8TUHzrI43ROZuRUj4Y" />
   <link rel="canonical" href="https://aryanweb-rosy.vercel.app/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0B0D'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5F3EE' font-family='Inter,Arial,sans-serif' font-size='28' font-weight='800'%3EAS%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0B0D'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5F3EE' font-family='Inter,Arial,sans-serif' font-size='28' font-weight='800'%3EAS%3C/text%3E%3C/svg%3E" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Aryan Shukla Portfolio" />
   <meta property="og:title" content="Aryan Shukla — AI Engineering, Web Dev &amp; Instrumentation Portfolio" />
-  <meta property="og:description" content="Instrumentation &amp; Control Engineering undergrad at NIT Jalandhar crafting full-stack web apps, Python projects, and AI engineering workflows." />
+  <meta property="og:description"
+    content="Instrumentation &amp; Control Engineering undergrad at NIT Jalandhar crafting full-stack web apps, Python projects, and AI engineering workflows." />
   <meta property="og:url" content="https://aryanweb-rosy.vercel.app/" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Aryan Shukla — AI Engineering, Web Dev &amp; Instrumentation Portfolio" />
-  <meta name="twitter:description" content="Full-stack web apps, Python projects, and AI engineering workflows by Aryan Shukla (NIT Jalandhar)." />
+  <meta name="twitter:description"
+    content="Full-stack web apps, Python projects, and AI engineering workflows by Aryan Shukla (NIT Jalandhar)." />
 
   <!-- Structured Data (Person) -->
   <script type="application/ld+json">
@@ -47,7 +53,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -93,8 +100,8 @@
     /* Sticky Navbar Theme Transition */
     #main-nav {
       transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #main-nav.nav-light {
@@ -173,7 +180,7 @@
       transform-origin: top center;
       transform-style: preserve-3d;
       transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.4s ease;
+        box-shadow 0.4s ease;
       cursor: pointer;
       user-select: none;
     }
@@ -187,10 +194,12 @@
         transform: rotateX(0deg) scale(1);
         box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.12);
       }
+
       45% {
         transform: rotateX(-78deg) scale(0.97);
         box-shadow: 0 30px 44px -10px rgba(0, 0, 0, 0.22);
       }
+
       100% {
         transform: rotateX(0deg) scale(1);
         box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.12);
@@ -217,13 +226,25 @@
 
     /* Hero Editorial Monogram Card Ambient Motion */
     @keyframes slowOrbit {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
     }
 
     @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
     }
 
     .orbit-ring {
@@ -248,8 +269,8 @@
     .door-panel {
       transform-origin: left center;
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.4s ease;
+        box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.4s ease;
       transform-style: preserve-3d;
     }
 
@@ -279,7 +300,7 @@
 
     .monitor-chassis {
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.35s ease;
+        box-shadow 0.35s ease;
       transform-style: preserve-3d;
     }
 
@@ -288,7 +309,7 @@
       opacity: 0;
       transform: translateY(28px);
       transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.visible {
@@ -313,6 +334,7 @@
         opacity: 0;
         transform: translateY(18px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -339,18 +361,22 @@
     ::-webkit-scrollbar {
       width: 8px;
     }
+
     ::-webkit-scrollbar-track {
       background: #111114;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #33333A;
       border-radius: 999px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: #52525B;
     }
   </style>
 </head>
+
 <body class="selection:bg-obsidian selection:text-cream">
 
   <!-- TOP NAVIGATION BAR -->
@@ -382,7 +408,8 @@
           <span class="opacity-40">•</span>
           <span id="live-date">Punjab, IN</span>
         </div>
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-lg border border-current/15 hover:bg-current/5 transition">
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu"
+          class="lg:hidden p-2 rounded-lg border border-current/15 hover:bg-current/5 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
@@ -403,12 +430,14 @@
   </header>
 
   <!-- SECTION 1: HERO (WARM LIGHT MODE) -->
-  <section id="home" class="bg-cream text-obsidian pt-28 pb-20 sm:pt-36 sm:pb-28 px-5 sm:px-8 min-h-screen flex items-center">
+  <section id="home"
+    class="bg-cream text-obsidian pt-28 pb-20 sm:pt-36 sm:pb-28 px-5 sm:px-8 min-h-screen flex items-center">
     <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
       <!-- Left Column -->
       <div class="lg:col-span-7 space-y-7">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-sm text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-700">
+        <div
+          class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-sm text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-700">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           NIT Jalandhar • Open to Internships &amp; Collabs
         </div>
@@ -418,7 +447,8 @@
             Hi, I'm Aryan
           </h1>
           <p class="text-lg sm:text-xl text-neutral-500 font-medium">
-            Instrumentation &amp; Control Engineering undergrad crafting clean web experiences and building toward Full-Stack AI Engineering.
+            Instrumentation &amp; Control Engineering undergrad crafting clean web experiences and building toward
+            Full-Stack AI Engineering.
           </p>
         </div>
 
@@ -426,7 +456,8 @@
         <div class="pt-2 max-w-md">
           <div class="flex items-center justify-between mb-3">
             <span class="text-sm font-semibold uppercase tracking-[0.14em] text-neutral-500">I am a</span>
-            <button id="flip-role-btn" type="button" class="text-xs font-medium text-neutral-500 hover:text-obsidian transition flex items-center gap-1">
+            <button id="flip-role-btn" type="button"
+              class="text-xs font-medium text-neutral-500 hover:text-obsidian transition flex items-center gap-1">
               <span>Click card to flip</span>
               <span aria-hidden="true">↻</span>
             </button>
@@ -451,14 +482,19 @@
             </div>
 
             <!-- Active Flip Page -->
-            <div id="role-notepad" role="button" tabindex="0" aria-label="Flip role card" class="notepad-card relative z-10 bg-white rounded-2xl border border-black/10 px-6 pt-8 pb-6 shadow-lg">
+            <div id="role-notepad" role="button" tabindex="0" aria-label="Flip role card"
+              class="notepad-card relative z-10 bg-white rounded-2xl border border-black/10 px-6 pt-8 pb-6 shadow-lg">
               <div class="flex items-center justify-between gap-3">
                 <div>
-                  <p id="role-eyebrow" class="text-[11px] font-bold uppercase tracking-[0.18em] text-aryanMid mb-1">01 / ACTIVE ROADMAP</p>
-                  <p id="role-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-obsidian">AI Engineering Learner</p>
-                  <p id="role-sub" class="text-xs sm:text-sm text-neutral-500 mt-1">Python, LLM foundations, agents, RAG &amp; automation</p>
+                  <p id="role-eyebrow" class="text-[11px] font-bold uppercase tracking-[0.18em] text-aryanMid mb-1">01 /
+                    ACTIVE ROADMAP</p>
+                  <p id="role-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-obsidian">AI
+                    Engineering Learner</p>
+                  <p id="role-sub" class="text-xs sm:text-sm text-neutral-500 mt-1">Python, LLM foundations, agents, RAG
+                    &amp; automation</p>
                 </div>
-                <span id="role-badge-icon" class="w-11 h-11 rounded-xl bg-cream border border-black/10 flex items-center justify-center text-obsidian font-bold text-sm shrink-0">
+                <span id="role-badge-icon"
+                  class="w-11 h-11 rounded-xl bg-cream border border-black/10 flex items-center justify-center text-obsidian font-bold text-sm shrink-0">
                   AI
                 </span>
               </div>
@@ -476,10 +512,12 @@
 
         <!-- Primary & Secondary Hero CTAs -->
         <div class="flex flex-wrap items-center gap-4 pt-2">
-          <button id="hero-start-btn" type="button" class="px-7 py-3.5 rounded-full bg-obsidian text-cream text-sm font-semibold tracking-tight hover:bg-neutral-800 active:scale-[0.98] transition shadow-md">
+          <button id="hero-start-btn" type="button"
+            class="px-7 py-3.5 rounded-full bg-obsidian text-cream text-sm font-semibold tracking-tight hover:bg-neutral-800 active:scale-[0.98] transition shadow-md">
             Start a project
           </button>
-          <a href="#doors" class="px-6 py-3.5 rounded-full border border-black/15 text-obsidian text-sm font-semibold hover:bg-black/5 transition inline-flex items-center gap-2">
+          <a href="#doors"
+            class="px-6 py-3.5 rounded-full border border-black/15 text-obsidian text-sm font-semibold hover:bg-black/5 transition inline-flex items-center gap-2">
             <span>See my work</span>
             <span aria-hidden="true">→</span>
           </a>
@@ -488,9 +526,12 @@
 
       <!-- Right Column: Editorial Identity Frame (No Fabricated Photo) -->
       <div class="lg:col-span-5">
-        <div class="relative rounded-[2rem] bg-white border border-black/10 p-6 sm:p-8 shadow-xl overflow-hidden min-h-[420px] sm:min-h-[470px] flex flex-col justify-between">
+        <div
+          class="relative rounded-[2rem] bg-white border border-black/10 p-6 sm:p-8 shadow-xl overflow-hidden min-h-[420px] sm:min-h-[470px] flex flex-col justify-between">
           <!-- Subtle Editorial Grid -->
-          <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px); background-size: 36px 36px;"></div>
+          <div class="absolute inset-0 opacity-[0.04] pointer-events-none"
+            style="background-image: linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px); background-size: 36px 36px;">
+          </div>
 
           <!-- Top Metadata Row -->
           <div class="relative z-10 flex items-center justify-between text-xs font-semibold text-neutral-500">
@@ -508,12 +549,15 @@
                 <circle cx="232" cy="120" r="3.5" fill="#FF4D2A" />
               </svg>
               <!-- Inner Orbit Ring -->
-              <svg class="orbit-ring-reverse absolute inset-5 w-[calc(100%-2.5rem)] h-[calc(100%-2.5rem)] text-aryanMid/25" viewBox="0 0 200 200" fill="none">
+              <svg
+                class="orbit-ring-reverse absolute inset-5 w-[calc(100%-2.5rem)] h-[calc(100%-2.5rem)] text-aryanMid/25"
+                viewBox="0 0 200 200" fill="none">
                 <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1.2" />
                 <circle cx="100" cy="190" r="4" fill="#60C1E5" />
               </svg>
               <!-- Core Monogram Emblem -->
-              <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-obsidian text-cream flex flex-col items-center justify-center shadow-2xl border border-white/10">
+              <div
+                class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-obsidian text-cream flex flex-col items-center justify-center shadow-2xl border border-white/10">
                 <span class="text-4xl sm:text-5xl font-black tracking-[-0.06em]">AS</span>
                 <span class="text-[10px] uppercase tracking-[0.22em] text-neutral-400 mt-1">NITJ • ICE</span>
               </div>
@@ -527,7 +571,8 @@
               <p class="text-sm font-semibold text-obsidian">Web Dev • AI Agents • Controls</p>
             </div>
 
-            <a href="#story" class="float-badge inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-obsidian text-cream text-xs font-semibold shadow-lg hover:bg-neutral-800 transition shrink-0">
+            <a href="#story"
+              class="float-badge inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-obsidian text-cream text-xs font-semibold shadow-lg hover:bg-neutral-800 transition shrink-0">
               <span class="w-2 h-2 rounded-full bg-accentOrange"></span>
               <span>My story card</span>
               <span aria-hidden="true">↗</span>
@@ -561,21 +606,27 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
 
           <!-- Door 1: Web Development -->
-          <button type="button" data-open-door="web" class="reveal door-frame group text-left rounded-3xl bg-[#111115] border border-white/10 h-[390px] sm:h-[430px] relative focus:outline-none">
+          <button type="button" data-open-door="web"
+            class="reveal door-frame group text-left rounded-3xl bg-[#111115] border border-white/10 h-[390px] sm:h-[430px] relative focus:outline-none">
             <!-- Interior Light Behind Door -->
-            <div class="door-glow absolute inset-0 bg-gradient-to-br from-aryanMid/45 via-aryanSky/20 to-transparent pointer-events-none flex flex-col justify-end p-7">
+            <div
+              class="door-glow absolute inset-0 bg-gradient-to-br from-aryanMid/45 via-aryanSky/20 to-transparent pointer-events-none flex flex-col justify-end p-7">
               <span class="text-xs font-bold uppercase tracking-[0.2em] text-aryanIce">ENTER SHOWCASE →</span>
             </div>
             <!-- Swinging Door Leaf -->
-            <div class="door-panel relative z-10 w-full h-full rounded-3xl bg-obsidianCard border border-white/12 p-7 flex flex-col justify-between">
+            <div
+              class="door-panel relative z-10 w-full h-full rounded-3xl bg-obsidianCard border border-white/12 p-7 flex flex-col justify-between">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-mono text-neutral-500">DOOR 01</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-aryanSky">HTML • JS • MERN</span>
+                <span
+                  class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-aryanSky">HTML
+                  • JS • MERN</span>
               </div>
               <div>
                 <h3 class="text-3xl font-extrabold tracking-tight mb-2">Web Development</h3>
                 <p class="text-sm text-neutral-400 leading-relaxed">
-                  Custom portfolio interfaces, modern DOM manipulation, interactive To-Do web apps, and GitHub workflows.
+                  Custom portfolio interfaces, modern DOM manipulation, interactive To-Do web apps, and GitHub
+                  workflows.
                 </p>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-white/10">
@@ -587,19 +638,25 @@
           </button>
 
           <!-- Door 2: AI Engineering & Python -->
-          <button type="button" data-open-door="ai" class="reveal door-frame group text-left rounded-3xl bg-[#111115] border border-white/10 h-[390px] sm:h-[430px] relative focus:outline-none">
-            <div class="door-glow absolute inset-0 bg-gradient-to-br from-accentOrange/45 via-amber-500/20 to-transparent pointer-events-none flex flex-col justify-end p-7">
+          <button type="button" data-open-door="ai"
+            class="reveal door-frame group text-left rounded-3xl bg-[#111115] border border-white/10 h-[390px] sm:h-[430px] relative focus:outline-none">
+            <div
+              class="door-glow absolute inset-0 bg-gradient-to-br from-accentOrange/45 via-amber-500/20 to-transparent pointer-events-none flex flex-col justify-end p-7">
               <span class="text-xs font-bold uppercase tracking-[0.2em] text-orange-200">ENTER SHOWCASE →</span>
             </div>
-            <div class="door-panel relative z-10 w-full h-full rounded-3xl bg-obsidianCard border border-white/12 p-7 flex flex-col justify-between">
+            <div
+              class="door-panel relative z-10 w-full h-full rounded-3xl bg-obsidianCard border border-white/12 p-7 flex flex-col justify-between">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-mono text-neutral-500">DOOR 02</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-accentOrange">PYTHON • LLMs • RAG</span>
+                <span
+                  class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-accentOrange">PYTHON
+                  • LLMs • RAG</span>
               </div>
               <div>
                 <h3 class="text-3xl font-extrabold tracking-tight mb-2">AI &amp; Python</h3>
                 <p class="text-sm text-neutral-400 leading-relaxed">
-                  My structured daily roadmap toward Full-Stack AI Engineering — agents, RAG pipelines, evals, and automation.
+                  My structured daily roadmap toward Full-Stack AI Engineering — agents, RAG pipelines, evals, and
+                  automation.
                 </p>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-white/10">
@@ -610,19 +667,25 @@
           </button>
 
           <!-- Door 3: Core Electronics & Campus Leadership -->
-          <button type="button" data-open-door="electronics" class="reveal door-frame group text-left rounded-3xl bg-[#111115] border border-white/10 h-[390px] sm:h-[430px] relative focus:outline-none">
-            <div class="door-glow absolute inset-0 bg-gradient-to-br from-emerald-500/40 via-teal-400/15 to-transparent pointer-events-none flex flex-col justify-end p-7">
+          <button type="button" data-open-door="electronics"
+            class="reveal door-frame group text-left rounded-3xl bg-[#111115] border border-white/10 h-[390px] sm:h-[430px] relative focus:outline-none">
+            <div
+              class="door-glow absolute inset-0 bg-gradient-to-br from-emerald-500/40 via-teal-400/15 to-transparent pointer-events-none flex flex-col justify-end p-7">
               <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-200">ENTER SHOWCASE →</span>
             </div>
-            <div class="door-panel relative z-10 w-full h-full rounded-3xl bg-obsidianCard border border-white/12 p-7 flex flex-col justify-between">
+            <div
+              class="door-panel relative z-10 w-full h-full rounded-3xl bg-obsidianCard border border-white/12 p-7 flex flex-col justify-between">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-mono text-neutral-500">DOOR 03</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-emerald-400">ICE • NITJ • CLUBS</span>
+                <span
+                  class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-emerald-400">ICE
+                  • NITJ • CLUBS</span>
               </div>
               <div>
                 <h3 class="text-3xl font-extrabold tracking-tight mb-2">Electronics &amp; Life</h3>
                 <p class="text-sm text-neutral-400 leading-relaxed">
-                  Instrumentation &amp; Control Engineering foundations, Aarogya Club Management Lead, Badminton &amp; Photography.
+                  Instrumentation &amp; Control Engineering foundations, Aarogya Club Management Lead, Badminton &amp;
+                  Photography.
                 </p>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-white/10">
@@ -642,14 +705,18 @@
 
         <!-- Showcase Switcher Pills -->
         <div class="flex flex-wrap items-center justify-between gap-4 mb-12">
-          <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-full bg-white/5 border border-white/10" role="tablist" aria-label="Discipline Showcases">
-            <button type="button" role="tab" data-tab="web" aria-selected="true" class="showcase-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-cream text-obsidian">
+          <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-full bg-white/5 border border-white/10" role="tablist"
+            aria-label="Discipline Showcases">
+            <button type="button" role="tab" data-tab="web" aria-selected="true"
+              class="showcase-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-cream text-obsidian">
               Web Development
             </button>
-            <button type="button" role="tab" data-tab="ai" aria-selected="false" class="showcase-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition text-neutral-400 hover:text-white">
+            <button type="button" role="tab" data-tab="ai" aria-selected="false"
+              class="showcase-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition text-neutral-400 hover:text-white">
               AI &amp; Python
             </button>
-            <button type="button" role="tab" data-tab="electronics" aria-selected="false" class="showcase-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition text-neutral-400 hover:text-white">
+            <button type="button" role="tab" data-tab="electronics" aria-selected="false"
+              class="showcase-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition text-neutral-400 hover:text-white">
               Electronics &amp; Clubs
             </button>
           </div>
@@ -661,7 +728,8 @@
           <div class="mb-12">
             <h2 class="text-4xl sm:text-6xl font-black tracking-[-0.04em] mb-4">Web Development</h2>
             <p class="text-neutral-400 text-base sm:text-lg max-w-2xl">
-              Building clean, responsive interfaces with semantic HTML, modern JavaScript DOM workflows, and version-controlled deployments on GitHub.
+              Building clean, responsive interfaces with semantic HTML, modern JavaScript DOM workflows, and
+              version-controlled deployments on GitHub.
             </p>
           </div>
 
@@ -670,41 +738,60 @@
             <div class="lg:col-span-5 space-y-6">
               <div>
                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-accentOrange mb-2">FEATURED BUILDS</p>
-                <h3 id="web-proj-title" class="text-3xl font-extrabold tracking-tight">Full-Stack Portfolio &amp; To-Do Web App</h3>
+                <h3 id="web-proj-title" class="text-3xl font-extrabold tracking-tight">Full-Stack Portfolio &amp; To-Do
+                  Web App</h3>
                 <p id="web-proj-desc" class="text-neutral-400 text-sm sm:text-base mt-3 leading-relaxed">
-                  Upgraded from my earlier static portfolio to <strong class="text-white">aryanWeb</strong> — a full-stack cream &amp; obsidian experience featuring 3D spiral flip-cards, interactive doors, a protected Admin Portal, and a persistent SQLite To-Do manager. Switch the monitor preview to test both!
+                  Upgraded from my earlier static portfolio to <strong class="text-white">aryanWeb</strong> — a
+                  full-stack cream &amp; obsidian experience featuring 3D spiral flip-cards, interactive doors, a
+                  protected Admin Portal, and a persistent SQLite To-Do manager. Switch the monitor preview to test
+                  both!
                 </p>
               </div>
 
               <!-- Interactive Monitor Preview Selector -->
               <div class="flex flex-wrap gap-2">
-                <button type="button" data-preview="portfolio" class="preview-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian transition">
+                <button type="button" data-preview="portfolio"
+                  class="preview-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian transition">
                   01. New aryanWeb Portfolio
                 </button>
-                <button type="button" data-preview="todo" class="preview-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-neutral-300 hover:bg-white/20 transition">
+                <button type="button" data-preview="todo"
+                  class="preview-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-neutral-300 hover:bg-white/20 transition">
                   02. Live Mini To-Do App
                 </button>
               </div>
 
               <!-- Skill Tags (Matching Reel Style) -->
               <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Express 5 &amp; REST</span>
-                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">SQLite Persistence</span>
-                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">3D Motion &amp; UI</span>
-                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Admin Auth</span>
-                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Vercel Ready</span>
+                <span
+                  class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Express
+                  5 &amp; REST</span>
+                <span
+                  class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">SQLite
+                  Persistence</span>
+                <span
+                  class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">3D
+                  Motion &amp; UI</span>
+                <span
+                  class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Admin
+                  Auth</span>
+                <span
+                  class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Vercel
+                  Ready</span>
               </div>
 
               <div class="pt-2 flex flex-wrap gap-4 text-sm font-semibold">
-                <a href="https://github.com/AryanS1308/aryanWeb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white hover:text-aryanSky transition">
+                <a href="https://github.com/AryanS1308/aryanWeb" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-white hover:text-aryanSky transition">
                   <span>GitHub (aryanWeb)</span>
                   <span aria-hidden="true">↗</span>
                 </a>
-                <a href="/admin" class="inline-flex items-center gap-2 text-neutral-400 hover:text-accentOrange transition">
+                <a href="/admin"
+                  class="inline-flex items-center gap-2 text-neutral-400 hover:text-accentOrange transition">
                   <span>Admin Portal</span>
                   <span aria-hidden="true">↗</span>
                 </a>
-                <a href="https://www.linkedin.com/in/aryan-shukla10/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-neutral-400 hover:text-white transition">
+                <a href="https://www.linkedin.com/in/aryan-shukla10/" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-neutral-400 hover:text-white transition">
                   <span>LinkedIn</span>
                   <span aria-hidden="true">↗</span>
                 </a>
@@ -713,7 +800,8 @@
 
             <!-- Right Desktop Monitor Mockup -->
             <div class="lg:col-span-7 monitor-stage">
-              <div class="monitor-chassis rounded-2xl bg-[#1A1A20] border border-white/15 p-3 sm:p-4 shadow-2xl" data-tilt>
+              <div class="monitor-chassis rounded-2xl bg-[#1A1A20] border border-white/15 p-3 sm:p-4 shadow-2xl"
+                data-tilt>
                 <!-- Browser Top Bar -->
                 <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
                   <div class="flex items-center gap-1.5">
@@ -728,9 +816,12 @@
                 </div>
 
                 <!-- Monitor Viewport: Preview A (New Full-Stack aryanWeb Portfolio) -->
-                <div id="monitor-portfolio" class="rounded-xl overflow-hidden min-h-[300px] p-6 flex flex-col justify-between text-cream border border-white/10" style="background: linear-gradient(135deg, #0B0B0D 0%, #141418 55%, #1D1F2A 100%);">
+                <div id="monitor-portfolio"
+                  class="rounded-xl overflow-hidden min-h-[300px] p-6 flex flex-col justify-between text-cream border border-white/10"
+                  style="background: linear-gradient(135deg, #0B0B0D 0%, #141418 55%, #1D1F2A 100%);">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-accentOrange">ARYANWEB // FULL-STACK</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-accentOrange">ARYANWEB //
+                      FULL-STACK</span>
                     <div class="flex items-center gap-1.5" title="New aryanWeb Palette">
                       <span class="w-4 h-4 rounded-full border border-white/30" style="background:#F5F3EE"></span>
                       <span class="w-4 h-4 rounded-full border border-white/30" style="background:#0B0B0D"></span>
@@ -740,45 +831,59 @@
                   </div>
                   <div class="my-6">
                     <h4 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight text-white">
-                      CRAFTED TO <span class="text-accentOrange">SHIP</span> &amp; <span class="text-aryanSky">SCALE</span>
+                      CRAFTED TO <span class="text-accentOrange">SHIP</span> &amp; <span
+                        class="text-aryanSky">SCALE</span>
                     </h4>
                     <p class="text-xs sm:text-sm mt-2 max-w-md text-neutral-300">
-                      Editorial cream &amp; obsidian UI paired with an Express 5 REST API, SQLite persistence, live contact inbox, study tracker, and protected Admin Portal.
+                      Editorial cream &amp; obsidian UI paired with an Express 5 REST API, SQLite persistence, live
+                      contact inbox, study tracker, and protected Admin Portal.
                     </p>
                   </div>
                   <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15 text-xs">
-                    <a href="https://github.com/AryanS1308/aryanWeb" target="_blank" rel="noopener noreferrer" class="font-medium text-cream hover:text-aryanSky transition">Aryan Shukla • aryanWeb ↗</a>
-                    <span class="px-3 py-1 rounded-full bg-white/10 font-semibold text-aryanSky">Express / SQLite / Vercel</span>
+                    <a href="https://github.com/AryanS1308/aryanWeb" target="_blank" rel="noopener noreferrer"
+                      class="font-medium text-cream hover:text-aryanSky transition">Aryan Shukla • aryanWeb ↗</a>
+                    <span class="px-3 py-1 rounded-full bg-white/10 font-semibold text-aryanSky">Express / SQLite /
+                      Vercel</span>
                   </div>
                 </div>
 
                 <!-- Monitor Viewport: Preview B (Interactive Mini To-Do App) -->
-                <div id="monitor-todo" class="hidden rounded-xl bg-[#0F1117] border border-white/10 min-h-[300px] p-5 flex flex-col justify-between">
+                <div id="monitor-todo"
+                  class="hidden rounded-xl bg-[#0F1117] border border-white/10 min-h-[300px] p-5 flex flex-col justify-between">
                   <div>
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <div class="flex items-center gap-2">
                         <h4 class="text-base font-bold text-white">Aryan's Interactive To-Do App</h4>
-                        <span id="todo-sync-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-[10px] font-semibold text-emerald-300">DB Live</span>
+                        <span id="todo-sync-badge"
+                          class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-[10px] font-semibold text-emerald-300">DB
+                          Live</span>
                       </div>
                       <span id="todo-count" class="text-xs font-mono text-aryanSky">0 active</span>
                     </div>
                     <form id="mini-todo-form" class="flex flex-col sm:flex-row gap-2 mb-3">
-                      <input id="mini-todo-input" type="text" maxlength="180" placeholder="Add a persistent task..." class="flex-1 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-aryanSky" />
-                      <select id="mini-todo-cat" aria-label="Task category" class="px-2.5 py-2 rounded-lg bg-[#1A1D27] border border-white/15 text-xs text-neutral-200 focus:outline-none focus:border-aryanSky">
+                      <input id="mini-todo-input" type="text" maxlength="180" placeholder="Add a persistent task..."
+                        class="flex-1 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-aryanSky" />
+                      <select id="mini-todo-cat" aria-label="Task category"
+                        class="px-2.5 py-2 rounded-lg bg-[#1A1D27] border border-white/15 text-xs text-neutral-200 focus:outline-none focus:border-aryanSky">
                         <option value="AI & Python">AI &amp; Python</option>
                         <option value="Web Dev">Web Dev</option>
                         <option value="Leadership">Leadership</option>
                         <option value="General">General</option>
                       </select>
-                      <button type="submit" id="mini-todo-submit" class="px-4 py-2 rounded-lg bg-aryanMid hover:bg-aryanSky hover:text-obsidian text-xs font-semibold text-white transition shrink-0">Add</button>
+                      <button type="submit" id="mini-todo-submit"
+                        class="px-4 py-2 rounded-lg bg-aryanMid hover:bg-aryanSky hover:text-obsidian text-xs font-semibold text-white transition shrink-0">Add</button>
                     </form>
                     <div class="flex items-center justify-between gap-2 mb-2.5 text-[11px]">
                       <div class="flex items-center gap-1.5" id="todo-filters">
-                        <button type="button" data-todo-filter="all" class="todo-filter-btn px-2.5 py-1 rounded-full bg-white text-obsidian font-semibold transition">All</button>
-                        <button type="button" data-todo-filter="active" class="todo-filter-btn px-2.5 py-1 rounded-full bg-white/5 text-neutral-400 hover:text-white transition">Active</button>
-                        <button type="button" data-todo-filter="done" class="todo-filter-btn px-2.5 py-1 rounded-full bg-white/5 text-neutral-400 hover:text-white transition">Done</button>
+                        <button type="button" data-todo-filter="all"
+                          class="todo-filter-btn px-2.5 py-1 rounded-full bg-white text-obsidian font-semibold transition">All</button>
+                        <button type="button" data-todo-filter="active"
+                          class="todo-filter-btn px-2.5 py-1 rounded-full bg-white/5 text-neutral-400 hover:text-white transition">Active</button>
+                        <button type="button" data-todo-filter="done"
+                          class="todo-filter-btn px-2.5 py-1 rounded-full bg-white/5 text-neutral-400 hover:text-white transition">Done</button>
                       </div>
-                      <button type="button" id="todo-clear-done" class="text-neutral-500 hover:text-accentOrange transition hidden">Clear done</button>
+                      <button type="button" id="todo-clear-done"
+                        class="text-neutral-500 hover:text-accentOrange transition hidden">Clear done</button>
                     </div>
                     <ul id="mini-todo-list" class="space-y-2 text-xs sm:text-sm max-h-44 overflow-y-auto pr-1"></ul>
                   </div>
@@ -802,17 +907,20 @@
           <div class="mb-12">
             <h2 class="text-4xl sm:text-6xl font-black tracking-[-0.04em] mb-4">AI &amp; Python Roadmap</h2>
             <p class="text-neutral-400 text-base sm:text-lg max-w-2xl">
-              Committed to a focused 30-minute daily engineering track — progressing systematically from Python fundamentals to production-grade AI agents, RAG systems, evaluations, and workflow automation.
+              Committed to a focused 30-minute daily engineering track — progressing systematically from Python
+              fundamentals to production-grade AI agents, RAG systems, evaluations, and workflow automation.
             </p>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div class="lg:col-span-5 rounded-3xl bg-obsidianCard border border-white/10 p-7 flex flex-col justify-between space-y-6">
+            <div
+              class="lg:col-span-5 rounded-3xl bg-obsidianCard border border-white/10 p-7 flex flex-col justify-between space-y-6">
               <div>
                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-accentOrange mb-2">CURRENT FOCUS</p>
                 <h3 class="text-2xl font-extrabold">Full-Stack AI Engineering</h3>
                 <p class="text-sm text-neutral-400 mt-2 leading-relaxed">
-                  Combining hands-on Python practice with LLM mental models, structured prompts, API integrations, and agentic systems.
+                  Combining hands-on Python practice with LLM mental models, structured prompts, API integrations, and
+                  agentic systems.
                 </p>
               </div>
               <div class="grid grid-cols-2 gap-3">
@@ -827,33 +935,42 @@
               </div>
               <div id="recent-study-logs" class="space-y-2 pt-1"></div>
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Python Basics</span>
-                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">AI Agents</span>
-                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">RAG Systems</span>
-                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Evals &amp; Automation</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Python
+                  Basics</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">AI
+                  Agents</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">RAG
+                  Systems</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Evals
+                  &amp; Automation</span>
               </div>
             </div>
 
             <div id="roadmap-phases-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="rounded-2xl bg-obsidianCard border border-white/10 p-6 hover:border-accentOrange/50 transition">
+              <div
+                class="rounded-2xl bg-obsidianCard border border-white/10 p-6 hover:border-accentOrange/50 transition">
                 <span class="text-xs font-mono text-accentOrange">PHASE 01 • ACTIVE</span>
                 <h4 class="text-lg font-bold mt-2">Python &amp; LLM Foundations</h4>
-                <p class="text-sm text-neutral-400 mt-2">Variables, dictionaries for structured prompts, lists, loops, and foundational LLM mental models.</p>
+                <p class="text-sm text-neutral-400 mt-2">Variables, dictionaries for structured prompts, lists, loops,
+                  and foundational LLM mental models.</p>
               </div>
               <div class="rounded-2xl bg-obsidianCard border border-white/10 p-6 hover:border-white/25 transition">
                 <span class="text-xs font-mono text-neutral-500">PHASE 02 • NEXT</span>
                 <h4 class="text-lg font-bold mt-2">API Integrations &amp; Structured Outputs</h4>
-                <p class="text-sm text-neutral-400 mt-2">Calling model APIs cleanly, JSON schemas, and connecting Python scripts to web interfaces.</p>
+                <p class="text-sm text-neutral-400 mt-2">Calling model APIs cleanly, JSON schemas, and connecting Python
+                  scripts to web interfaces.</p>
               </div>
               <div class="rounded-2xl bg-obsidianCard border border-white/10 p-6 hover:border-white/25 transition">
                 <span class="text-xs font-mono text-neutral-500">PHASE 03 • CORE</span>
                 <h4 class="text-lg font-bold mt-2">RAG &amp; Retrieval Pipelines</h4>
-                <p class="text-sm text-neutral-400 mt-2">Embeddings, chunking strategies, grounded retrieval, and automated evaluation loops.</p>
+                <p class="text-sm text-neutral-400 mt-2">Embeddings, chunking strategies, grounded retrieval, and
+                  automated evaluation loops.</p>
               </div>
               <div class="rounded-2xl bg-obsidianCard border border-white/10 p-6 hover:border-white/25 transition">
                 <span class="text-xs font-mono text-neutral-500">PHASE 04 • BUILD</span>
                 <h4 class="text-lg font-bold mt-2">Agentic Workflows &amp; Automation</h4>
-                <p class="text-sm text-neutral-400 mt-2">Tool-using autonomous agents, end-to-end automation pipelines, and full-stack AI apps.</p>
+                <p class="text-sm text-neutral-400 mt-2">Tool-using autonomous agents, end-to-end automation pipelines,
+                  and full-stack AI apps.</p>
               </div>
             </div>
           </div>
@@ -865,32 +982,41 @@
           <div class="mb-12">
             <h2 class="text-4xl sm:text-6xl font-black tracking-[-0.04em] mb-4">Electronics &amp; Campus Life</h2>
             <p class="text-neutral-400 text-base sm:text-lg max-w-2xl">
-              Grounded in Instrumentation and Control Engineering at NIT Jalandhar, balanced with student leadership, athletics, and creative visual storytelling.
+              Grounded in Instrumentation and Control Engineering at NIT Jalandhar, balanced with student leadership,
+              athletics, and creative visual storytelling.
             </p>
           </div>
 
           <div id="electronics-projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
-              <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">CORE ENGINEERING</span>
+              <span
+                class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">CORE
+                ENGINEERING</span>
               <h3 class="text-2xl font-extrabold">Analog, Digital &amp; Control</h3>
               <p class="text-sm text-neutral-400 leading-relaxed">
-                Hands-on coursework in circuit analysis, sensors &amp; elastic/optical transducers, BJTs, JFETs, MOSFETs, 555 timers, scaling amplifiers, multiplexers, and digital logic.
+                Hands-on coursework in circuit analysis, sensors &amp; elastic/optical transducers, BJTs, JFETs,
+                MOSFETs, 555 timers, scaling amplifiers, multiplexers, and digital logic.
               </p>
             </div>
 
             <div class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
-              <span class="inline-block px-3 py-1 rounded-full bg-aryanSky/15 text-aryanSky text-xs font-semibold">LEADERSHIP</span>
+              <span
+                class="inline-block px-3 py-1 rounded-full bg-aryanSky/15 text-aryanSky text-xs font-semibold">LEADERSHIP</span>
               <h3 class="text-2xl font-extrabold">Aarogya Club Lead</h3>
               <p class="text-sm text-neutral-400 leading-relaxed">
-                Serving as Management Lead for the Aarogya Club at NIT Jalandhar — coordinating campus wellness initiatives, team logistics, and student events.
+                Serving as Management Lead for the Aarogya Club at NIT Jalandhar — coordinating campus wellness
+                initiatives, team logistics, and student events.
               </p>
             </div>
 
             <div class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
-              <span class="inline-block px-3 py-1 rounded-full bg-accentOrange/15 text-accentOrange text-xs font-semibold">BEYOND CODE</span>
+              <span
+                class="inline-block px-3 py-1 rounded-full bg-accentOrange/15 text-accentOrange text-xs font-semibold">BEYOND
+                CODE</span>
               <h3 class="text-2xl font-extrabold">Badminton &amp; Film</h3>
               <p class="text-sm text-neutral-400 leading-relaxed">
-                Active member of the NIT Jalandhar badminton program and the Photography &amp; Movie Club — sharpening focus on court and framing behind the lens.
+                Active member of the NIT Jalandhar badminton program and the Photography &amp; Movie Club — sharpening
+                focus on court and framing behind the lens.
               </p>
             </div>
           </div>
@@ -911,36 +1037,45 @@
           <!-- Background Track -->
           <div class="absolute left-3 sm:left-4 top-2 bottom-2 w-px bg-white/15"></div>
           <!-- Animated Glowing Fill -->
-          <div id="timeline-fill" class="absolute left-3 sm:left-4 top-2 w-px bg-gradient-to-b from-aryanSky via-accentOrange to-white" style="height: 15%;"></div>
+          <div id="timeline-fill"
+            class="absolute left-3 sm:left-4 top-2 w-px bg-gradient-to-b from-aryanSky via-accentOrange to-white"
+            style="height: 15%;"></div>
 
           <div class="space-y-12">
             <!-- Milestone 1 -->
             <div class="reveal relative">
-              <span class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-accentOrange ring-4 ring-obsidian"></span>
+              <span
+                class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-accentOrange ring-4 ring-obsidian"></span>
               <p class="text-xs font-mono uppercase tracking-widest text-accentOrange mb-1">2026 — PRESENT</p>
               <h3 class="text-xl sm:text-2xl font-bold text-white">Full-Stack AI Engineering &amp; Web Builds</h3>
               <p class="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
-                Building interactive web applications in HTML/JS, exploring MERN stack architecture, and executing a daily hands-on AI Engineering curriculum focused on Python, LLMs, agents, and RAG.
+                Building interactive web applications in HTML/JS, exploring MERN stack architecture, and executing a
+                daily hands-on AI Engineering curriculum focused on Python, LLMs, agents, and RAG.
               </p>
             </div>
 
             <!-- Milestone 2 -->
             <div class="reveal relative">
-              <span class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-aryanSky ring-4 ring-obsidian"></span>
+              <span
+                class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-aryanSky ring-4 ring-obsidian"></span>
               <p class="text-xs font-mono uppercase tracking-widest text-aryanSky mb-1">2025 — 2029</p>
-              <h3 class="text-xl sm:text-2xl font-bold text-white">Dr. B. R. Ambedkar National Institute of Technology (NIT), Jalandhar</h3>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Dr. B. R. Ambedkar National Institute of Technology
+                (NIT), Jalandhar</h3>
               <p class="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
-                B.Tech in Instrumentation and Control Engineering. Management Lead at Aarogya Club, member of the NIT Jalandhar Badminton Program, and active in the Photography &amp; Movie Club.
+                B.Tech in Instrumentation and Control Engineering. Management Lead at Aarogya Club, member of the NIT
+                Jalandhar Badminton Program, and active in the Photography &amp; Movie Club.
               </p>
             </div>
 
             <!-- Milestone 3 -->
             <div class="reveal relative">
-              <span class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-white ring-4 ring-obsidian"></span>
+              <span
+                class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-white ring-4 ring-obsidian"></span>
               <p class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1">ALUMNUS</p>
               <h3 class="text-xl sm:text-2xl font-bold text-white">Kendriya Vidyalaya No. 1, Amritsar Cantt</h3>
               <p class="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
-                Completed Senior Secondary schooling with Computer Science, Mathematics, Physics, and Chemistry — building the analytical foundation for engineering and software development.
+                Completed Senior Secondary schooling with Computer Science, Mathematics, Physics, and Chemistry —
+                building the analytical foundation for engineering and software development.
               </p>
             </div>
           </div>
@@ -951,47 +1086,58 @@
     <!-- SECTION 5: CONTACT / FOOTER CTA (DARK MODE — MATCHING REEL) -->
     <section id="contact" class="py-28 sm:py-36 px-5 sm:px-8 border-t border-white/10">
       <div class="max-w-5xl mx-auto text-center space-y-8 reveal">
-        <p class="text-xs font-bold uppercase tracking-[0.24em] text-neutral-400">AVAILABLE FOR NEW WORK &amp; INTERNSHIPS</p>
+        <p class="text-xs font-bold uppercase tracking-[0.24em] text-neutral-400">AVAILABLE FOR NEW WORK &amp;
+          INTERNSHIPS</p>
         <h2 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-[-0.04em] leading-[1.02]">
           Got a project? Let's build it together.
         </h2>
         <p class="text-neutral-400 text-base sm:text-lg max-w-xl mx-auto">
-          Whether it's a sleek web experience, an AI automation prototype, or an engineering collaboration — I'd love to connect.
+          Whether it's a sleek web experience, an AI automation prototype, or an engineering collaboration — I'd love to
+          connect.
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-4 pt-3">
-          <button id="footer-contact-btn" type="button" class="px-8 py-4 rounded-full bg-white text-obsidian text-sm font-bold hover:bg-neutral-200 active:scale-[0.98] transition">
+          <button id="footer-contact-btn" type="button"
+            class="px-8 py-4 rounded-full bg-white text-obsidian text-sm font-bold hover:bg-neutral-200 active:scale-[0.98] transition">
             Start a conversation
           </button>
-          <button id="copy-email-btn" type="button" class="px-7 py-4 rounded-full border border-white/20 text-white text-sm font-semibold hover:bg-white/10 transition">
+          <button id="copy-email-btn" type="button"
+            class="px-7 py-4 rounded-full border border-white/20 text-white text-sm font-semibold hover:bg-white/10 transition">
             Copy aryan13082006@gmail.com
           </button>
-          <a href="#doors" class="px-7 py-4 rounded-full border border-white/15 text-neutral-300 text-sm font-semibold hover:text-white hover:border-white/35 transition">
+          <a href="#doors"
+            class="px-7 py-4 rounded-full border border-white/15 text-neutral-300 text-sm font-semibold hover:text-white hover:border-white/35 transition">
             See my work
           </a>
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-1 text-xs">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-neutral-300">
+          <span
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-neutral-300">
             <span id="api-status-dot" class="w-2 h-2 rounded-full bg-neutral-500"></span>
             <span id="api-status-text">Checking backend...</span>
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-neutral-300 tabular-nums">
+          <span
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-neutral-300 tabular-nums">
             <span>Views:</span>
             <strong id="live-views-count" class="text-white">—</strong>
           </span>
-          <button id="endorse-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/5 hover:bg-accentOrange/20 border border-white/15 hover:border-accentOrange/50 text-neutral-200 hover:text-white transition tabular-nums">
+          <button id="endorse-btn" type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/5 hover:bg-accentOrange/20 border border-white/15 hover:border-accentOrange/50 text-neutral-200 hover:text-white transition tabular-nums">
             <span aria-hidden="true">★</span>
             <span>Appreciate</span>
             <strong id="live-endorse-count" class="text-white">—</strong>
           </button>
         </div>
 
-        <div class="pt-14 mt-14 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <div
+          class="pt-14 mt-14 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
           <p>© <span id="footer-year">2026</span> Aryan Shukla • Full-Stack Node.js + SQLite</p>
           <div class="flex items-center gap-6">
-            <a href="https://github.com/AryanS1308" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
-            <a href="https://www.linkedin.com/in/aryan-shukla10/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a>
+            <a href="https://github.com/AryanS1308" target="_blank" rel="noopener noreferrer"
+              class="hover:text-white transition">GitHub</a>
+            <a href="https://www.linkedin.com/in/aryan-shukla10/" target="_blank" rel="noopener noreferrer"
+              class="hover:text-white transition">LinkedIn</a>
             <a href="mailto:aryan13082006@gmail.com" class="hover:text-white transition">Email</a>
             <a href="/admin" class="hover:text-aryanSky transition font-semibold">Admin Portal</a>
           </div>
@@ -1002,37 +1148,47 @@
   </div>
 
   <!-- FLOATING "← Back to the doors" PILL (REEL SIGNATURE) -->
-  <a id="back-to-doors" href="#doors" class="hidden-pill fixed bottom-6 left-6 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold shadow-2xl">
+  <a id="back-to-doors" href="#doors"
+    class="hidden-pill fixed bottom-6 left-6 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold shadow-2xl">
     <span aria-hidden="true">←</span>
     <span>Back to the doors</span>
   </a>
 
   <!-- IN-PAGE CONTACT MODAL (BACKED BY POST /api/messages) -->
-  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+    role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="w-full max-w-md rounded-3xl bg-obsidianCard border border-white/15 p-7 text-cream shadow-2xl relative">
-      <button id="close-modal-btn" type="button" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">
+      <button id="close-modal-btn" type="button" aria-label="Close modal"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">
         ✕
       </button>
       <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-accentOrange mb-1">SAY HELLO</p>
       <h3 id="modal-title" class="text-2xl font-extrabold tracking-tight mb-2">Start a project with Aryan</h3>
-      <p class="text-xs text-neutral-400 mb-5">Messages are saved directly to Aryan's live inbox database — no external mail client required.</p>
+      <p class="text-xs text-neutral-400 mb-5">Messages are saved directly to Aryan's live inbox database — no external
+        mail client required.</p>
 
-      <div id="contact-error" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/35 text-xs text-red-200"></div>
+      <div id="contact-error"
+        class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/35 text-xs text-red-200"></div>
 
       <form id="contact-form" class="space-y-4">
         <!-- Honeypot anti-spam -->
-        <input id="sender-website" type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <input id="sender-website" type="text" name="website" tabindex="-1" autocomplete="off" class="hidden"
+          aria-hidden="true" />
         <div>
           <label for="sender-name" class="block text-xs font-semibold text-neutral-300 mb-1.5">Your Name *</label>
-          <input id="sender-name" type="text" required minlength="2" maxlength="100" placeholder="Alex Rivera" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50" />
+          <input id="sender-name" type="text" required minlength="2" maxlength="100" placeholder="Alex Rivera"
+            class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50" />
         </div>
         <div>
-          <label for="sender-email" class="block text-xs font-semibold text-neutral-300 mb-1.5">Your Email <span class="text-neutral-500 font-normal">(for reply)</span></label>
-          <input id="sender-email" type="email" maxlength="160" placeholder="alex@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50" />
+          <label for="sender-email" class="block text-xs font-semibold text-neutral-300 mb-1.5">Your Email <span
+              class="text-neutral-500 font-normal">(for reply)</span></label>
+          <input id="sender-email" type="email" maxlength="160" placeholder="alex@example.com"
+            class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50" />
         </div>
         <div>
           <label for="sender-topic" class="block text-xs font-semibold text-neutral-300 mb-1.5">Topic</label>
-          <select id="sender-topic" class="w-full px-4 py-2.5 rounded-xl bg-[#1C1C22] border border-white/15 text-sm text-white focus:outline-none focus:border-white/50">
+          <select id="sender-topic"
+            class="w-full px-4 py-2.5 rounded-xl bg-[#1C1C22] border border-white/15 text-sm text-white focus:outline-none focus:border-white/50">
             <option value="Web Development Project">Web Development Project</option>
             <option value="AI Engineering Collaboration">AI Engineering Collaboration</option>
             <option value="Internship / Opportunity">Internship / Opportunity</option>
@@ -1041,27 +1197,34 @@
         </div>
         <div>
           <label for="sender-msg" class="block text-xs font-semibold text-neutral-300 mb-1.5">Message *</label>
-          <textarea id="sender-msg" rows="3" required minlength="5" maxlength="2500" placeholder="Tell me about what you'd like to build..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50"></textarea>
+          <textarea id="sender-msg" rows="3" required minlength="5" maxlength="2500"
+            placeholder="Tell me about what you'd like to build..."
+            class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50"></textarea>
         </div>
-        <button id="contact-submit-btn" type="submit" class="w-full py-3 rounded-full bg-white text-obsidian text-sm font-bold hover:bg-neutral-200 transition disabled:opacity-60">
+        <button id="contact-submit-btn" type="submit"
+          class="w-full py-3 rounded-full bg-white text-obsidian text-sm font-bold hover:bg-neutral-200 transition disabled:opacity-60">
           Send Message
         </button>
       </form>
 
       <!-- Confirmation View -->
       <div id="contact-success" class="hidden text-center space-y-4 py-3">
-        <div class="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 mx-auto flex items-center justify-center text-xl font-bold">
+        <div
+          class="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 mx-auto flex items-center justify-center text-xl font-bold">
           ✓
         </div>
         <div>
           <h4 class="text-lg font-bold text-white">Message delivered to inbox!</h4>
-          <p class="text-xs text-neutral-400 mt-1">Reference ID: <span id="contact-ref-code" class="font-mono text-aryanSky font-semibold">MSG-000000</span></p>
+          <p class="text-xs text-neutral-400 mt-1">Reference ID: <span id="contact-ref-code"
+              class="font-mono text-aryanSky font-semibold">MSG-000000</span></p>
         </div>
         <div class="flex flex-col gap-2 pt-2">
-          <button id="contact-mailto-fallback" type="button" class="w-full py-2.5 rounded-full border border-white/20 text-xs font-semibold text-neutral-200 hover:bg-white/10 transition">
+          <button id="contact-mailto-fallback" type="button"
+            class="w-full py-2.5 rounded-full border border-white/20 text-xs font-semibold text-neutral-200 hover:bg-white/10 transition">
             Also open in email app
           </button>
-          <button id="contact-done-btn" type="button" class="w-full py-2.5 rounded-full bg-white text-obsidian text-xs font-bold hover:bg-neutral-200 transition">
+          <button id="contact-done-btn" type="button"
+            class="w-full py-2.5 rounded-full bg-white text-obsidian text-xs font-bold hover:bg-neutral-200 transition">
             Done
           </button>
         </div>
@@ -1070,7 +1233,8 @@
   </div>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-white text-obsidian text-xs sm:text-sm font-semibold shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+  <div id="toast"
+    class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-white text-obsidian text-xs sm:text-sm font-semibold shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
     Copied to clipboard!
   </div>
 
@@ -1690,7 +1854,7 @@
           try {
             const viewRes = await apiFetch('/api/views', { method: 'POST' });
             updateCounters({ views: viewRes.views });
-          } catch {}
+          } catch { }
         } catch (err) {
           setSyncStatus(false);
         }
@@ -1902,9 +2066,9 @@
           const subject = encodeURIComponent(lastDraft.topic + ' — from ' + lastDraft.name);
           const body = encodeURIComponent(
             lastDraft.message +
-              '\n\n— ' +
-              lastDraft.name +
-              (lastDraft.email ? ' (' + lastDraft.email + ')' : '')
+            '\n\n— ' +
+            lastDraft.name +
+            (lastDraft.email ? ' (' + lastDraft.email + ')' : '')
           );
           window.open('mailto:aryan13082006@gmail.com?subject=' + subject + '&body=' + body, '_blank');
         });
@@ -1969,4 +2133,5 @@
     })();
   </script>
 </body>
+
 </html>
