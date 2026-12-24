@@ -234,6 +234,73 @@ app.get('/api/study-logs', async (req, res) => {
   res.json({ summary, logs });
 });
 
+
+function escapeHtml(val) {
+  return String(val || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+async function sendContactNotification(saved) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const notifyEmail = process.env.NOTIFY_EMAIL;
+  if (!apiKey || !notifyEmail) return { sent: false, skipped: true };
+
+  const subject = `New portfolio message [${saved.refCode}] — ${saved.topic}`;
+  const text = [
+    `Reference: ${saved.refCode}`,
+    `Name: ${saved.name}`,
+    `Email: ${saved.email || '(not provided)'}`,
+    `Topic: ${saved.topic}`,
+    '',
+    saved.message,
+    '',
+    'View in Admin Portal: https://aryanweb-rosy.vercel.app/admin',
+  ].join('\n');
+
+  const html = `
+    <div style="font-family:Inter,system-ui,sans-serif;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e5e7eb;border-radius:12px;">
+      <p style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#ff4d2a;font-weight:700;margin:0 0 8px;">New Contact Message • ${escapeHtml(saved.refCode)}</p>
+      <h2 style="margin:0 0 16px;font-size:20px;color:#0b0b0d;">${escapeHtml(saved.topic)}</h2>
+      <p style="margin:4px 0;font-size:14px;color:#111827;"><strong>From:</strong> ${escapeHtml(saved.name)}${saved.email ? ` (&lt;${escapeHtml(saved.email)}&gt;)` : ''}</p>
+      <div style="margin:16px 0;padding:14px;background:#f5f3ee;border-radius:8px;font-size:14px;line-height:1.6;color:#111827;white-space:pre-wrap;">${escapeHtml(saved.message)}</div>
+      <a href="https://aryanweb-rosy.vercel.app/admin" style="display:inline-block;padding:10px 16px;background:#0b0b0d;color:#f5f3ee;text-decoration:none;border-radius:999px;font-size:13px;font-weight:600;">Open Admin Portal</a>
+    </div>
+  `;
+
+  const payload = {
+    from: 'aryanWeb Portfolio <onboarding@resend.dev>',
+    to: [notifyEmail],
+    subject,
+    text,
+    html,
+  };
+  if (saved.email) payload.reply_to = saved.email;
+
+  try {
+    const resp = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!resp.ok) {
+      const errText = await resp.text().catch(() => '');
+      console.error('[notify] Resend API error:', resp.status, errText);
+      return { sent: false };
+    }
+    return { sent: true };
+  } catch (err) {
+    console.error('[notify] Resend request failed:', err && err.message ? err.message : err);
+    return { sent: false };
+  }
+}
+
 // --- Contact Form Messages (Public Submit) ---
 app.post('/api/messages', contactLimiter, async (req, res) => {
   // Honeypot anti-spam trap: silently accept if filled
@@ -274,6 +341,8 @@ app.post('/api/messages', contactLimiter, async (req, res) => {
     message,
     ipHash: auth.hashIp(req.ip || req.socket.remoteAddress),
   });
+
+  await sendContactNotification(saved);
 
   return res.status(201).json({
     ok: true,
