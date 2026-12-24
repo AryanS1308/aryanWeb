@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aryan Shukla — AI Engineering, Web Dev &amp; Instrumentation Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            cream: '#F5F3EE',
+            creamDark: '#EAE6DD',
+            obsidian: '#0B0B0D',
+            obsidianCard: '#141418',
+            accentOrange: '#FF4D2A',
+            aryanDeep: '#1B365D',
+            aryanMid: '#005A9C',
+            aryanSky: '#60C1E5',
+            aryanIce: '#A0E0EF',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-light: #F5F3EE;
+      --bg-dark: #0B0B0D;
+      --accent-orange: #FF4D2A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-light);
+      color: #0E0E10;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Navbar Theme Transition */
+    #main-nav {
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #main-nav.nav-light {
+      background-color: rgba(245, 243, 238, 0.86);
+      color: #0E0E10;
+      border-bottom: 1px solid rgba(14, 14, 16, 0.08);
+    }
+
+    #main-nav.nav-dark {
+      background-color: rgba(11, 11, 13, 0.86);
+      color: #F5F3EE;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1.5px;
+      background: currentColor;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Spiral-Bound 3D Flip-Card Role Switcher (Reel Signature) */
+    .notepad-stage {
+      perspective: 1100px;
+      position: relative;
+    }
+
+    .spiral-rings {
+      position: absolute;
+      top: -11px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .spiral-ring {
+      width: 10px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #D4D4D8 0%, #52525B 45%, #18181B 100%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+      position: relative;
+    }
+
+    .spiral-ring::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(14, 14, 16, 0.14);
+    }
+
+    .notepad-card {
+      position: relative;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.4s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .notepad-card.flipping {
+      animation: pageFlip 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pageFlip {
+      0% {
+        transform: rotateX(0deg) scale(1);
+        box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.12);
+      }
+      45% {
+        transform: rotateX(-78deg) scale(0.97);
+        box-shadow: 0 30px 44px -10px rgba(0, 0, 0, 0.22);
+      }
+      100% {
+        transform: rotateX(0deg) scale(1);
+        box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.12);
+      }
+    }
+
+    .notepad-stack-1 {
+      position: absolute;
+      inset: 6px 8px -6px 8px;
+      background: #FFFFFF;
+      border-radius: 1rem;
+      border: 1px solid rgba(14, 14, 16, 0.08);
+      z-index: 1;
+    }
+
+    .notepad-stack-2 {
+      position: absolute;
+      inset: 12px 16px -12px 16px;
+      background: #F4F2ED;
+      border-radius: 1rem;
+      border: 1px solid rgba(14, 14, 16, 0.06);
+      z-index: 0;
+    }
+
+    /* Hero Editorial Monogram Card Ambient Motion */
+    @keyframes slowOrbit {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .orbit-ring {
+      animation: slowOrbit 26s linear infinite;
+    }
+
+    .orbit-ring-reverse {
+      animation: slowOrbit 36s linear infinite reverse;
+    }
+
+    .float-badge {
+      animation: floatSoft 4.2s ease-in-out infinite;
+    }
+
+    /* Interactive 3D Doors Section (Reel Signature) */
+    .door-frame {
+      perspective: 1200px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .door-panel {
+      transform-origin: left center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.4s ease;
+      transform-style: preserve-3d;
+    }
+
+    .door-frame:hover .door-panel,
+    .door-frame:focus-visible .door-panel,
+    .door-frame.door-open .door-panel {
+      transform: rotateY(-36deg);
+      box-shadow: 24px 0 48px rgba(0, 0, 0, 0.72);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .door-glow {
+      opacity: 0.16;
+      transition: opacity 0.55s ease, transform 0.65s ease;
+    }
+
+    .door-frame:hover .door-glow,
+    .door-frame.door-open .door-glow {
+      opacity: 0.9;
+      transform: scale(1.06);
+    }
+
+    /* Desktop Monitor Mockup with 3D Hover Tilt */
+    .monitor-stage {
+      perspective: 1200px;
+    }
+
+    .monitor-chassis {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+    }
+
+    /* Reveal on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Showcase View Switch Animation */
+    .showcase-pane {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .showcase-pane.active {
+      display: block;
+      animation: paneEnter 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes paneEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Floating "Back to the doors" Pill */
+    #back-to-doors {
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #back-to-doors.hidden-pill {
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+    }
+
+    /* Timeline Progress Line */
+    #timeline-fill {
+      transition: height 0.25s ease-out;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111114;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #33333A;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52525B;
+    }
+  </style>
+</head>
+<body class="selection:bg-obsidian selection:text-cream">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header id="main-nav" class="nav-light fixed top-0 left-0 right-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#home" data-nav="home" class="flex items-center gap-2.5 font-bold tracking-tight text-base shrink-0">
+        <span class="w-7 h-7 rounded-full bg-current flex items-center justify-center">
+          <span class="text-[11px] font-black tracking-tighter" id="brand-monogram" style="color: #F5F3EE;">AS</span>
+        </span>
+        <span>Aryan Shukla</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium" aria-label="Primary Navigation">
+        <a href="#home" data-nav="home" class="nav-link active">Home</a>
+        <a href="#doors" data-nav="doors" class="nav-link">The Doors</a>
+        <a href="#showcase" data-nav="web" class="nav-link">Web Development</a>
+        <a href="#showcase" data-nav="ai" class="nav-link">AI &amp; Python</a>
+        <a href="#showcase" data-nav="electronics" class="nav-link">Electronics &amp; Clubs</a>
+        <a href="#story" data-nav="story" class="nav-link">My Story</a>
+        <a href="#contact" data-nav="contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Live IST Clock + Mobile Toggle -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden sm:flex items-center gap-2 text-xs font-medium opacity-75 tabular-nums">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="live-clock">IST --:--:--</span>
+          <span class="opacity-40">•</span>
+          <span id="live-date">Punjab, IN</span>
+        </div>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-lg border border-current/15 hover:bg-current/5 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden border-t border-current/10 px-6 py-4 space-y-3 text-sm font-medium">
+      <a href="#home" data-nav="home" class="block py-1">Home</a>
+      <a href="#doors" data-nav="doors" class="block py-1">The Doors</a>
+      <a href="#showcase" data-nav="web" class="block py-1">Web Development</a>
+      <a href="#showcase" data-nav="ai" class="block py-1">AI &amp; Python</a>
+      <a href="#showcase" data-nav="electronics" class="block py-1">Electronics &amp; Clubs</a>
+      <a href="#story" data-nav="story" class="block py-1">My Story</a>
+      <a href="#contact" data-nav="contact" class="block py-1">Contact</a>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HERO (WARM LIGHT MODE) -->
+  <section id="home" class="bg-cream text-obsidian pt-28 pb-20 sm:pt-36 sm:pb-28 px-5 sm:px-8 min-h-screen flex items-center">
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+      <!-- Left Column -->
+      <div class="lg:col-span-7 space-y-7">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-sm text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          NIT Jalandhar • Open to Internships &amp; Collabs
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="text-5xl sm:text-6xl xl:text-7xl font-black tracking-[-0.04em] leading-[0.98] text-obsidian">
+            Hi, I'm Aryan
+          </h1>
+          <p class="text-lg sm:text-xl text-neutral-500 font-medium">
+            Instrumentation &amp; Control Engineering undergrad crafting clean web experiences and building toward Full-Stack AI Engineering.
+          </p>
+        </div>
+
+        <!-- Spiral-Bound Flip-Card Role Switcher -->
+        <div class="pt-2 max-w-md">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm font-semibold uppercase tracking-[0.14em] text-neutral-500">I am a</span>
+            <button id="flip-role-btn" type="button" class="text-xs font-medium text-neutral-500 hover:text-obsidian transition flex items-center gap-1">
+              <span>Click card to flip</span>
+              <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+
+          <div class="notepad-stage pb-4">
+            <!-- Stacked paper illusion -->
+            <div class="notepad-stack-2"></div>
+            <div class="notepad-stack-1"></div>
+
+            <!-- Metallic Spiral Rings -->
+            <div class="spiral-rings" aria-hidden="true">
+              <span class="spiral-ring"></span>
+              <span class="spiral-ring"></span>
+              <span class="spiral-ring"></span>
+              <span class="spiral-ring"></span>
+              <span class="spiral-ring"></span>
+              <span class="spiral-ring"></span>
+              <span class="spiral-ring"></span>
+              <span class="spiral-ring"></span>
+              <span class="spiral-ring"></span>
+            </div>
+
+            <!-- Active Flip Page -->
+            <div id="role-notepad" role="button" tabindex="0" aria-label="Flip role card" class="notepad-card relative z-10 bg-white rounded-2xl border border-black/10 px-6 pt-8 pb-6 shadow-lg">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p id="role-eyebrow" class="text-[11px] font-bold uppercase tracking-[0.18em] text-aryanMid mb-1">01 / ACTIVE ROADMAP</p>
+                  <p id="role-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-obsidian">AI Engineering Learner</p>
+                  <p id="role-sub" class="text-xs sm:text-sm text-neutral-500 mt-1">Python, LLM foundations, agents, RAG &amp; automation</p>
+                </div>
+                <span id="role-badge-icon" class="w-11 h-11 rounded-xl bg-cream border border-black/10 flex items-center justify-center text-obsidian font-bold text-sm shrink-0">
+                  AI
+                </span>
+              </div>
+
+              <!-- Role Progress Dots -->
+              <div class="flex items-center gap-2 mt-5" id="role-dots">
+                <span class="h-1.5 w-6 rounded-full bg-obsidian transition-all duration-300"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-neutral-300 transition-all duration-300"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-neutral-300 transition-all duration-300"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-neutral-300 transition-all duration-300"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary & Secondary Hero CTAs -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <button id="hero-start-btn" type="button" class="px-7 py-3.5 rounded-full bg-obsidian text-cream text-sm font-semibold tracking-tight hover:bg-neutral-800 active:scale-[0.98] transition shadow-md">
+            Start a project
+          </button>
+          <a href="#doors" class="px-6 py-3.5 rounded-full border border-black/15 text-obsidian text-sm font-semibold hover:bg-black/5 transition inline-flex items-center gap-2">
+            <span>See my work</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Editorial Identity Frame (No Fabricated Photo) -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-[2rem] bg-white border border-black/10 p-6 sm:p-8 shadow-xl overflow-hidden min-h-[420px] sm:min-h-[470px] flex flex-col justify-between">
+          <!-- Subtle Editorial Grid -->
+          <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px); background-size: 36px 36px;"></div>
+
+          <!-- Top Metadata Row -->
+          <div class="relative z-10 flex items-center justify-between text-xs font-semibold text-neutral-500">
+            <span class="uppercase tracking-[0.16em]">PORTFOLIO // 2026</span>
+            <span class="px-2.5 py-1 rounded-full bg-cream border border-black/10 text-obsidian">Jalandhar, IN</span>
+          </div>
+
+          <!-- Center Architectural Orbital Monogram -->
+          <div class="relative z-10 my-8 flex items-center justify-center">
+            <div class="relative w-52 h-52 sm:w-60 sm:h-60 flex items-center justify-center">
+              <!-- Outer Orbit Ring -->
+              <svg class="orbit-ring absolute inset-0 w-full h-full text-obsidian/15" viewBox="0 0 240 240" fill="none">
+                <circle cx="120" cy="120" r="112" stroke="currentColor" stroke-width="1" stroke-dasharray="6 8" />
+                <circle cx="120" cy="8" r="4.5" fill="#005A9C" />
+                <circle cx="232" cy="120" r="3.5" fill="#FF4D2A" />
+              </svg>
+              <!-- Inner Orbit Ring -->
+              <svg class="orbit-ring-reverse absolute inset-5 w-[calc(100%-2.5rem)] h-[calc(100%-2.5rem)] text-aryanMid/25" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1.2" />
+                <circle cx="100" cy="190" r="4" fill="#60C1E5" />
+              </svg>
+              <!-- Core Monogram Emblem -->
+              <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-obsidian text-cream flex flex-col items-center justify-center shadow-2xl border border-white/10">
+                <span class="text-4xl sm:text-5xl font-black tracking-[-0.06em]">AS</span>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-neutral-400 mt-1">NITJ • ICE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Bar + Dark "My story card" Badge (Matching Reel) -->
+          <div class="relative z-10 flex items-end justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Focus Areas</p>
+              <p class="text-sm font-semibold text-obsidian">Web Dev • AI Agents • Controls</p>
+            </div>
+
+            <a href="#story" class="float-badge inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-obsidian text-cream text-xs font-semibold shadow-lg hover:bg-neutral-800 transition shrink-0">
+              <span class="w-2 h-2 rounded-full bg-accentOrange"></span>
+              <span>My story card</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DARK MODE TRANSITION WRAPPER -->
+  <div id="dark-realm" class="bg-obsidian text-cream">
+
+    <!-- SECTION 2: THE INTERACTIVE 3D DOORS HUB -->
+    <section id="doors" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-white/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 mb-3">INTERACTIVE NAVIGATION</p>
+            <h2 class="text-4xl sm:text-5xl font-black tracking-[-0.03em] leading-tight">
+              Choose a door to explore.
+            </h2>
+          </div>
+          <p class="text-neutral-400 max-w-md text-sm sm:text-base">
+            Hover to peek inside each discipline, or click any door to enter its full interactive showcase.
+          </p>
+        </div>
+
+        <!-- Three 3D Architectural Doors -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+          <!-- Door 1: Web Development -->
+          <button type="button" data-open-door="web" class="reveal door-frame group text-left rounded-3xl bg-[#111115] border border-white/10 h-[390px] sm:h-[430px] relative focus:outline-none">
+            <!-- Interior Light Behind Door -->
+            <div class="door-glow absolute inset-0 bg-gradient-to-br from-aryanMid/45 via-aryanSky/20 to-transparent pointer-events-none flex flex-col justify-end p-7">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-aryanIce">ENTER SHOWCASE →</span>
+            </div>
+            <!-- Swinging Door Leaf -->
+            <div class="door-panel relative z-10 w-full h-full rounded-3xl bg-obsidianCard border border-white/12 p-7 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-neutral-500">DOOR 01</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-aryanSky">HTML • JS • MERN</span>
+              </div>
+              <div>
+                <h3 class="text-3xl font-extrabold tracking-tight mb-2">Web Development</h3>
+                <p class="text-sm text-neutral-400 leading-relaxed">
+                  Custom portfolio interfaces, modern DOM manipulation, interactive To-Do web apps, and GitHub workflows.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                <span class="text-xs font-semibold text-neutral-300 group-hover:text-white transition">Open Door</span>
+                <!-- Door Handle -->
+                <span class="w-3 h-10 rounded-full bg-white/20 group-hover:bg-aryanSky transition"></span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Door 2: AI Engineering & Python -->
+          <button type="button" data-open-door="ai" class="reveal door-frame group text-left rounded-3xl bg-[#111115] border border-white/10 h-[390px] sm:h-[430px] relative focus:outline-none">
+            <div class="door-glow absolute inset-0 bg-gradient-to-br from-accentOrange/45 via-amber-500/20 to-transparent pointer-events-none flex flex-col justify-end p-7">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-orange-200">ENTER SHOWCASE →</span>
+            </div>
+            <div class="door-panel relative z-10 w-full h-full rounded-3xl bg-obsidianCard border border-white/12 p-7 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-neutral-500">DOOR 02</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-accentOrange">PYTHON • LLMs • RAG</span>
+              </div>
+              <div>
+                <h3 class="text-3xl font-extrabold tracking-tight mb-2">AI &amp; Python</h3>
+                <p class="text-sm text-neutral-400 leading-relaxed">
+                  My structured daily roadmap toward Full-Stack AI Engineering — agents, RAG pipelines, evals, and automation.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                <span class="text-xs font-semibold text-neutral-300 group-hover:text-white transition">Open Door</span>
+                <span class="w-3 h-10 rounded-full bg-white/20 group-hover:bg-accentOrange transition"></span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Door 3: Core Electronics & Campus Leadership -->
+          <button type="button" data-open-door="electronics" class="reveal door-frame group text-left rounded-3xl bg-[#111115] border border-white/10 h-[390px] sm:h-[430px] relative focus:outline-none">
+            <div class="door-glow absolute inset-0 bg-gradient-to-br from-emerald-500/40 via-teal-400/15 to-transparent pointer-events-none flex flex-col justify-end p-7">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-200">ENTER SHOWCASE →</span>
+            </div>
+            <div class="door-panel relative z-10 w-full h-full rounded-3xl bg-obsidianCard border border-white/12 p-7 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-neutral-500">DOOR 03</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-emerald-400">ICE • NITJ • CLUBS</span>
+              </div>
+              <div>
+                <h3 class="text-3xl font-extrabold tracking-tight mb-2">Electronics &amp; Life</h3>
+                <p class="text-sm text-neutral-400 leading-relaxed">
+                  Instrumentation &amp; Control Engineering foundations, Aarogya Club Management Lead, Badminton &amp; Photography.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                <span class="text-xs font-semibold text-neutral-300 group-hover:text-white transition">Open Door</span>
+                <span class="w-3 h-10 rounded-full bg-white/20 group-hover:bg-emerald-400 transition"></span>
+              </div>
+            </div>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DISCIPLINE SHOWCASE (DARK MODE WITH DESKTOP MONITOR MOCKUP) -->
+    <section id="showcase" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-white/10">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Showcase Switcher Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-12">
+          <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-full bg-white/5 border border-white/10" role="tablist" aria-label="Discipline Showcases">
+            <button type="button" role="tab" data-tab="web" aria-selected="true" class="showcase-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-cream text-obsidian">
+              Web Development
+            </button>
+            <button type="button" role="tab" data-tab="ai" aria-selected="false" class="showcase-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition text-neutral-400 hover:text-white">
+              AI &amp; Python
+            </button>
+            <button type="button" role="tab" data-tab="electronics" aria-selected="false" class="showcase-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition text-neutral-400 hover:text-white">
+              Electronics &amp; Clubs
+            </button>
+          </div>
+          <span class="text-xs uppercase tracking-[0.18em] text-neutral-500">INTERACTIVE PREVIEW</span>
+        </div>
+
+        <!-- PANE 1: WEB DEVELOPMENT -->
+        <div id="pane-web" class="showcase-pane active">
+          <div class="mb-12">
+            <h2 class="text-4xl sm:text-6xl font-black tracking-[-0.04em] mb-4">Web Development</h2>
+            <p class="text-neutral-400 text-base sm:text-lg max-w-2xl">
+              Building clean, responsive interfaces with semantic HTML, modern JavaScript DOM workflows, and version-controlled deployments on GitHub.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Project Info -->
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-accentOrange mb-2">FEATURED BUILDS</p>
+                <h3 id="web-proj-title" class="text-3xl font-extrabold tracking-tight">Personal Portfolio &amp; To-Do Web App</h3>
+                <p id="web-proj-desc" class="text-neutral-400 text-sm sm:text-base mt-3 leading-relaxed">
+                  From a four-color blue personal portfolio built with Antigravity and LinkedIn integration to an interactive JavaScript To-Do manager version-controlled on GitHub. Switch the live monitor preview on the right to test both!
+                </p>
+              </div>
+
+              <!-- Interactive Monitor Preview Selector -->
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-preview="portfolio" class="preview-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian transition">
+                  01. Blue Portfolio Theme
+                </button>
+                <button type="button" data-preview="todo" class="preview-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-neutral-300 hover:bg-white/20 transition">
+                  02. Live Mini To-Do App
+                </button>
+              </div>
+
+              <!-- Skill Tags (Matching Reel Style) -->
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Design &amp; build</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Modern JS &amp; DOM</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Motion &amp; hover</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">Git &amp; GitHub</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">MERN (In Progress)</span>
+              </div>
+
+              <div class="pt-2 flex flex-wrap gap-4 text-sm font-semibold">
+                <a href="https://github.com/AryanS1308" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white hover:text-aryanSky transition">
+                  <span>GitHub (@AryanS1308)</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="https://www.linkedin.com/in/aryan-shukla10/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-neutral-400 hover:text-white transition">
+                  <span>LinkedIn</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Desktop Monitor Mockup -->
+            <div class="lg:col-span-7 monitor-stage">
+              <div class="monitor-chassis rounded-2xl bg-[#1A1A20] border border-white/15 p-3 sm:p-4 shadow-2xl" data-tilt>
+                <!-- Browser Top Bar -->
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></span>
+                  </div>
+                  <div id="monitor-url" class="px-3 py-1 rounded-md bg-black/40 text-[11px] font-mono text-neutral-400">
+                    aryan-shukla.dev / blue-palette-edition
+                  </div>
+                  <span class="text-[10px] font-semibold uppercase tracking-widest text-neutral-500">LIVE</span>
+                </div>
+
+                <!-- Monitor Viewport: Preview A (Custom 4-Color Blue Portfolio) -->
+                <div id="monitor-portfolio" class="rounded-xl overflow-hidden min-h-[300px] p-6 flex flex-col justify-between text-white" style="background: linear-gradient(135deg, #1B365D 0%, #005A9C 60%, #1B365D 100%);">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em]" style="color: #A0E0EF;">ANTIGRAVITY BUILD</span>
+                    <div class="flex items-center gap-1.5" title="Aryan's 4-Color Blue Palette">
+                      <span class="w-4 h-4 rounded-full border border-white/30" style="background:#1B365D"></span>
+                      <span class="w-4 h-4 rounded-full border border-white/30" style="background:#005A9C"></span>
+                      <span class="w-4 h-4 rounded-full border border-white/30" style="background:#60C1E5"></span>
+                      <span class="w-4 h-4 rounded-full border border-white/30" style="background:#A0E0EF"></span>
+                    </div>
+                  </div>
+                  <div class="my-6">
+                    <h4 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+                      INTERFACES THAT <span style="color: #60C1E5;">INSPIRE</span>
+                    </h4>
+                    <p class="text-xs sm:text-sm mt-2 max-w-md" style="color: #A0E0EF;">
+                      Custom four-color blue theme (#1B365D → #005A9C → #60C1E5 → #A0E0EF) paired with responsive HTML/JS architecture and direct LinkedIn integration.
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15 text-xs">
+                    <span class="font-medium text-white/90">Aryan Shukla • Web &amp; UI</span>
+                    <span class="px-3 py-1 rounded-full bg-white/15 font-semibold">HTML5 / JS / CSS3</span>
+                  </div>
+                </div>
+
+                <!-- Monitor Viewport: Preview B (Interactive Mini To-Do App) -->
+                <div id="monitor-todo" class="hidden rounded-xl bg-[#0F1117] border border-white/10 min-h-[300px] p-5 flex flex-col justify-between">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <div class="flex items-center gap-2">
+                        <h4 class="text-base font-bold text-white">Aryan's Interactive To-Do App</h4>
+                        <span id="todo-sync-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-[10px] font-semibold text-emerald-300">DB Live</span>
+                      </div>
+                      <span id="todo-count" class="text-xs font-mono text-aryanSky">0 active</span>
+                    </div>
+                    <form id="mini-todo-form" class="flex flex-col sm:flex-row gap-2 mb-3">
+                      <input id="mini-todo-input" type="text" maxlength="180" placeholder="Add a persistent task..." class="flex-1 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-aryanSky" />
+                      <select id="mini-todo-cat" aria-label="Task category" class="px-2.5 py-2 rounded-lg bg-[#1A1D27] border border-white/15 text-xs text-neutral-200 focus:outline-none focus:border-aryanSky">
+                        <option value="AI & Python">AI &amp; Python</option>
+                        <option value="Web Dev">Web Dev</option>
+                        <option value="Leadership">Leadership</option>
+                        <option value="General">General</option>
+                      </select>
+                      <button type="submit" id="mini-todo-submit" class="px-4 py-2 rounded-lg bg-aryanMid hover:bg-aryanSky hover:text-obsidian text-xs font-semibold text-white transition shrink-0">Add</button>
+                    </form>
+                    <div class="flex items-center justify-between gap-2 mb-2.5 text-[11px]">
+                      <div class="flex items-center gap-1.5" id="todo-filters">
+                        <button type="button" data-todo-filter="all" class="todo-filter-btn px-2.5 py-1 rounded-full bg-white text-obsidian font-semibold transition">All</button>
+                        <button type="button" data-todo-filter="active" class="todo-filter-btn px-2.5 py-1 rounded-full bg-white/5 text-neutral-400 hover:text-white transition">Active</button>
+                        <button type="button" data-todo-filter="done" class="todo-filter-btn px-2.5 py-1 rounded-full bg-white/5 text-neutral-400 hover:text-white transition">Done</button>
+                      </div>
+                      <button type="button" id="todo-clear-done" class="text-neutral-500 hover:text-accentOrange transition hidden">Clear done</button>
+                    </div>
+                    <ul id="mini-todo-list" class="space-y-2 text-xs sm:text-sm max-h-44 overflow-y-auto pr-1"></ul>
+                  </div>
+                  <p class="text-[11px] text-neutral-500 pt-3 border-t border-white/10">
+                    Backed by Express + SQLite — tasks stay saved even after refreshing the page.
+                  </p>
+                </div>
+              </div>
+              <!-- Monitor Stand -->
+              <div class="w-24 h-4 bg-gradient-to-b from-neutral-700 to-neutral-900 mx-auto rounded-b-lg"></div>
+              <div class="w-40 h-1.5 bg-neutral-800 mx-auto rounded-full"></div>
+            </div>
+          </div>
+
+          <!-- Dynamic Web Projects Grid (loaded from SQLite API) -->
+          <div id="web-projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-12"></div>
+        </div>
+
+        <!-- PANE 2: AI & PYTHON -->
+        <div id="pane-ai" class="showcase-pane">
+          <div class="mb-12">
+            <h2 class="text-4xl sm:text-6xl font-black tracking-[-0.04em] mb-4">AI &amp; Python Roadmap</h2>
+            <p class="text-neutral-400 text-base sm:text-lg max-w-2xl">
+              Committed to a focused 30-minute daily engineering track — progressing systematically from Python fundamentals to production-grade AI agents, RAG systems, evaluations, and workflow automation.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-5 rounded-3xl bg-obsidianCard border border-white/10 p-7 flex flex-col justify-between space-y-6">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-accentOrange mb-2">CURRENT FOCUS</p>
+                <h3 class="text-2xl font-extrabold">Full-Stack AI Engineering</h3>
+                <p class="text-sm text-neutral-400 mt-2 leading-relaxed">
+                  Combining hands-on Python practice with LLM mental models, structured prompts, API integrations, and agentic systems.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <p class="text-xs text-neutral-400">Logged Time</p>
+                  <p id="study-total-mins" class="text-xl font-black text-white mt-1">30 min</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <p class="text-xs text-neutral-400">Active Streak</p>
+                  <p id="study-streak-days" class="text-xl font-black text-accentOrange mt-1">1 day</p>
+                </div>
+              </div>
+              <div id="recent-study-logs" class="space-y-2 pt-1"></div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Python Basics</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">AI Agents</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">RAG Systems</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Evals &amp; Automation</span>
+              </div>
+            </div>
+
+            <div id="roadmap-phases-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-obsidianCard border border-white/10 p-6 hover:border-accentOrange/50 transition">
+                <span class="text-xs font-mono text-accentOrange">PHASE 01 • ACTIVE</span>
+                <h4 class="text-lg font-bold mt-2">Python &amp; LLM Foundations</h4>
+                <p class="text-sm text-neutral-400 mt-2">Variables, dictionaries for structured prompts, lists, loops, and foundational LLM mental models.</p>
+              </div>
+              <div class="rounded-2xl bg-obsidianCard border border-white/10 p-6 hover:border-white/25 transition">
+                <span class="text-xs font-mono text-neutral-500">PHASE 02 • NEXT</span>
+                <h4 class="text-lg font-bold mt-2">API Integrations &amp; Structured Outputs</h4>
+                <p class="text-sm text-neutral-400 mt-2">Calling model APIs cleanly, JSON schemas, and connecting Python scripts to web interfaces.</p>
+              </div>
+              <div class="rounded-2xl bg-obsidianCard border border-white/10 p-6 hover:border-white/25 transition">
+                <span class="text-xs font-mono text-neutral-500">PHASE 03 • CORE</span>
+                <h4 class="text-lg font-bold mt-2">RAG &amp; Retrieval Pipelines</h4>
+                <p class="text-sm text-neutral-400 mt-2">Embeddings, chunking strategies, grounded retrieval, and automated evaluation loops.</p>
+              </div>
+              <div class="rounded-2xl bg-obsidianCard border border-white/10 p-6 hover:border-white/25 transition">
+                <span class="text-xs font-mono text-neutral-500">PHASE 04 • BUILD</span>
+                <h4 class="text-lg font-bold mt-2">Agentic Workflows &amp; Automation</h4>
+                <p class="text-sm text-neutral-400 mt-2">Tool-using autonomous agents, end-to-end automation pipelines, and full-stack AI apps.</p>
+              </div>
+            </div>
+          </div>
+          <div id="ai-projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8"></div>
+        </div>
+
+        <!-- PANE 3: ELECTRONICS & CAMPUS LEADERSHIP -->
+        <div id="pane-electronics" class="showcase-pane">
+          <div class="mb-12">
+            <h2 class="text-4xl sm:text-6xl font-black tracking-[-0.04em] mb-4">Electronics &amp; Campus Life</h2>
+            <p class="text-neutral-400 text-base sm:text-lg max-w-2xl">
+              Grounded in Instrumentation and Control Engineering at NIT Jalandhar, balanced with student leadership, athletics, and creative visual storytelling.
+            </p>
+          </div>
+
+          <div id="electronics-projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">CORE ENGINEERING</span>
+              <h3 class="text-2xl font-extrabold">Analog, Digital &amp; Control</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed">
+                Hands-on coursework in circuit analysis, sensors &amp; elastic/optical transducers, BJTs, JFETs, MOSFETs, 555 timers, scaling amplifiers, multiplexers, and digital logic.
+              </p>
+            </div>
+
+            <div class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-aryanSky/15 text-aryanSky text-xs font-semibold">LEADERSHIP</span>
+              <h3 class="text-2xl font-extrabold">Aarogya Club Lead</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed">
+                Serving as Management Lead for the Aarogya Club at NIT Jalandhar — coordinating campus wellness initiatives, team logistics, and student events.
+              </p>
+            </div>
+
+            <div class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-accentOrange/15 text-accentOrange text-xs font-semibold">BEYOND CODE</span>
+              <h3 class="text-2xl font-extrabold">Badminton &amp; Film</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed">
+                Active member of the NIT Jalandhar badminton program and the Photography &amp; Movie Club — sharpening focus on court and framing behind the lens.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: MY STORY / VERTICAL TIMELINE (DARK MODE) -->
+    <section id="story" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-white/10">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal mb-16">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 mb-3">MY STORY</p>
+          <h2 class="text-4xl sm:text-5xl font-black tracking-[-0.03em]">Journey &amp; Education</h2>
+        </div>
+
+        <div class="relative pl-8 sm:pl-12" id="timeline-container">
+          <!-- Background Track -->
+          <div class="absolute left-3 sm:left-4 top-2 bottom-2 w-px bg-white/15"></div>
+          <!-- Animated Glowing Fill -->
+          <div id="timeline-fill" class="absolute left-3 sm:left-4 top-2 w-px bg-gradient-to-b from-aryanSky via-accentOrange to-white" style="height: 15%;"></div>
+
+          <div class="space-y-12">
+            <!-- Milestone 1 -->
+            <div class="reveal relative">
+              <span class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-accentOrange ring-4 ring-obsidian"></span>
+              <p class="text-xs font-mono uppercase tracking-widest text-accentOrange mb-1">2026 — PRESENT</p>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Full-Stack AI Engineering &amp; Web Builds</h3>
+              <p class="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
+                Building interactive web applications in HTML/JS, exploring MERN stack architecture, and executing a daily hands-on AI Engineering curriculum focused on Python, LLMs, agents, and RAG.
+              </p>
+            </div>
+
+            <!-- Milestone 2 -->
+            <div class="reveal relative">
+              <span class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-aryanSky ring-4 ring-obsidian"></span>
+              <p class="text-xs font-mono uppercase tracking-widest text-aryanSky mb-1">2025 — 2029</p>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Dr. B. R. Ambedkar National Institute of Technology (NIT), Jalandhar</h3>
+              <p class="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
+                B.Tech in Instrumentation and Control Engineering. Management Lead at Aarogya Club, member of the NIT Jalandhar Badminton Program, and active in the Photography &amp; Movie Club.
+              </p>
+            </div>
+
+            <!-- Milestone 3 -->
+            <div class="reveal relative">
+              <span class="absolute -left-[25px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-white ring-4 ring-obsidian"></span>
+              <p class="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1">ALUMNUS</p>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Kendriya Vidyalaya No. 1, Amritsar Cantt</h3>
+              <p class="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
+                Completed Senior Secondary schooling with Computer Science, Mathematics, Physics, and Chemistry — building the analytical foundation for engineering and software development.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CONTACT / FOOTER CTA (DARK MODE — MATCHING REEL) -->
+    <section id="contact" class="py-28 sm:py-36 px-5 sm:px-8 border-t border-white/10">
+      <div class="max-w-5xl mx-auto text-center space-y-8 reveal">
+        <p class="text-xs font-bold uppercase tracking-[0.24em] text-neutral-400">AVAILABLE FOR NEW WORK &amp; INTERNSHIPS</p>
+        <h2 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-[-0.04em] leading-[1.02]">
+          Got a project? Let's build it together.
+        </h2>
+        <p class="text-neutral-400 text-base sm:text-lg max-w-xl mx-auto">
+          Whether it's a sleek web experience, an AI automation prototype, or an engineering collaboration — I'd love to connect.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-3">
+          <button id="footer-contact-btn" type="button" class="px-8 py-4 rounded-full bg-white text-obsidian text-sm font-bold hover:bg-neutral-200 active:scale-[0.98] transition">
+            Start a conversation
+          </button>
+          <button id="copy-email-btn" type="button" class="px-7 py-4 rounded-full border border-white/20 text-white text-sm font-semibold hover:bg-white/10 transition">
+            Copy aryan13082006@gmail.com
+          </button>
+          <a href="#doors" class="px-7 py-4 rounded-full border border-white/15 text-neutral-300 text-sm font-semibold hover:text-white hover:border-white/35 transition">
+            See my work
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1 text-xs">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-neutral-300">
+            <span id="api-status-dot" class="w-2 h-2 rounded-full bg-neutral-500"></span>
+            <span id="api-status-text">Checking backend...</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-neutral-300 tabular-nums">
+            <span>Views:</span>
+            <strong id="live-views-count" class="text-white">—</strong>
+          </span>
+          <button id="endorse-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/5 hover:bg-accentOrange/20 border border-white/15 hover:border-accentOrange/50 text-neutral-200 hover:text-white transition tabular-nums">
+            <span aria-hidden="true">★</span>
+            <span>Appreciate</span>
+            <strong id="live-endorse-count" class="text-white">—</strong>
+          </button>
+        </div>
+
+        <div class="pt-14 mt-14 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+          <p>© <span id="footer-year">2026</span> Aryan Shukla • Full-Stack Node.js + SQLite</p>
+          <div class="flex items-center gap-6">
+            <a href="https://github.com/AryanS1308" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+            <a href="https://www.linkedin.com/in/aryan-shukla10/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a>
+            <a href="mailto:aryan13082006@gmail.com" class="hover:text-white transition">Email</a>
+            <a href="/admin" class="hover:text-aryanSky transition font-semibold">Admin Portal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FLOATING "← Back to the doors" PILL (REEL SIGNATURE) -->
+  <a id="back-to-doors" href="#doors" class="hidden-pill fixed bottom-6 left-6 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold shadow-2xl">
+    <span aria-hidden="true">←</span>
+    <span>Back to the doors</span>
+  </a>
+
+  <!-- IN-PAGE CONTACT MODAL (BACKED BY POST /api/messages) -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-md rounded-3xl bg-obsidianCard border border-white/15 p-7 text-cream shadow-2xl relative">
+      <button id="close-modal-btn" type="button" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">
+        ✕
+      </button>
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-accentOrange mb-1">SAY HELLO</p>
+      <h3 id="modal-title" class="text-2xl font-extrabold tracking-tight mb-2">Start a project with Aryan</h3>
+      <p class="text-xs text-neutral-400 mb-5">Messages are saved directly to Aryan's live inbox database — no external mail client required.</p>
+
+      <div id="contact-error" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/35 text-xs text-red-200"></div>
+
+      <form id="contact-form" class="space-y-4">
+        <!-- Honeypot anti-spam -->
+        <input id="sender-website" type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <div>
+          <label for="sender-name" class="block text-xs font-semibold text-neutral-300 mb-1.5">Your Name *</label>
+          <input id="sender-name" type="text" required minlength="2" maxlength="100" placeholder="Alex Rivera" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50" />
+        </div>
+        <div>
+          <label for="sender-email" class="block text-xs font-semibold text-neutral-300 mb-1.5">Your Email <span class="text-neutral-500 font-normal">(for reply)</span></label>
+          <input id="sender-email" type="email" maxlength="160" placeholder="alex@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50" />
+        </div>
+        <div>
+          <label for="sender-topic" class="block text-xs font-semibold text-neutral-300 mb-1.5">Topic</label>
+          <select id="sender-topic" class="w-full px-4 py-2.5 rounded-xl bg-[#1C1C22] border border-white/15 text-sm text-white focus:outline-none focus:border-white/50">
+            <option value="Web Development Project">Web Development Project</option>
+            <option value="AI Engineering Collaboration">AI Engineering Collaboration</option>
+            <option value="Internship / Opportunity">Internship / Opportunity</option>
+            <option value="Just Saying Hi">Just Saying Hi</option>
+          </select>
+        </div>
+        <div>
+          <label for="sender-msg" class="block text-xs font-semibold text-neutral-300 mb-1.5">Message *</label>
+          <textarea id="sender-msg" rows="3" required minlength="5" maxlength="2500" placeholder="Tell me about what you'd like to build..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/50"></textarea>
+        </div>
+        <button id="contact-submit-btn" type="submit" class="w-full py-3 rounded-full bg-white text-obsidian text-sm font-bold hover:bg-neutral-200 transition disabled:opacity-60">
+          Send Message
+        </button>
+      </form>
+
+      <!-- Confirmation View -->
+      <div id="contact-success" class="hidden text-center space-y-4 py-3">
+        <div class="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 mx-auto flex items-center justify-center text-xl font-bold">
+          ✓
+        </div>
+        <div>
+          <h4 class="text-lg font-bold text-white">Message delivered to inbox!</h4>
+          <p class="text-xs text-neutral-400 mt-1">Reference ID: <span id="contact-ref-code" class="font-mono text-aryanSky font-semibold">MSG-000000</span></p>
+        </div>
+        <div class="flex flex-col gap-2 pt-2">
+          <button id="contact-mailto-fallback" type="button" class="w-full py-2.5 rounded-full border border-white/20 text-xs font-semibold text-neutral-200 hover:bg-white/10 transition">
+            Also open in email app
+          </button>
+          <button id="contact-done-btn" type="button" class="w-full py-2.5 rounded-full bg-white text-obsidian text-xs font-bold hover:bg-neutral-200 transition">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-white text-obsidian text-xs sm:text-sm font-semibold shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+    Copied to clipboard!
+  </div>
+
+  <script>
+    (function () {
+      // 1. Live IST Clock & Date
+      function updateClock() {
+        const clockEl = document.getElementById('live-clock');
+        const dateEl = document.getElementById('live-date');
+        if (!clockEl || !dateEl) return;
+        try {
+          const now = new Date();
+          const timeStr = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true,
+          }).format(now);
+          const dateStr = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            day: '2-digit',
+            month: 'short',
+          }).format(now);
+          clockEl.textContent = timeStr + ' IST';
+          dateEl.textContent = dateStr + ' • Punjab, IN';
+        } catch (e) {
+          clockEl.textContent = 'IST Live';
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // 2. Spiral-Notepad 3D Flip-Card Role Switcher
+      const roles = [
+        {
+          eyebrow: '01 / ACTIVE ROADMAP',
+          title: 'AI Engineering Learner',
+          sub: 'Python, LLM foundations, agents, RAG & automation',
+          icon: 'AI',
+          color: '#005A9C',
+        },
+        {
+          eyebrow: '02 / FRONT-END & DOM',
+          title: 'Web Developer',
+          sub: 'HTML5, CSS3, modern JavaScript & GitHub workflows',
+          icon: '</>',
+          color: '#FF4D2A',
+        },
+        {
+          eyebrow: '03 / NIT JALANDHAR',
+          title: 'ICE Undergrad',
+          sub: 'B.Tech Instrumentation & Control Engineering',
+          icon: 'IC',
+          color: '#1B365D',
+        },
+        {
+          eyebrow: '04 / CAMPUS LEADERSHIP',
+          title: 'Aarogya Club Lead',
+          sub: 'Management Lead, Badminton player & Film club',
+          icon: '★',
+          color: '#059669',
+        },
+      ];
+
+      let currentRole = 0;
+      let flipTimer = null;
+      const notepad = document.getElementById('role-notepad');
+      const roleEyebrow = document.getElementById('role-eyebrow');
+      const roleTitle = document.getElementById('role-title');
+      const roleSub = document.getElementById('role-sub');
+      const roleIcon = document.getElementById('role-badge-icon');
+      const roleDots = document.getElementById('role-dots');
+
+      function renderRole(idx) {
+        const r = roles[idx];
+        roleEyebrow.textContent = r.eyebrow;
+        roleEyebrow.style.color = r.color;
+        roleTitle.textContent = r.title;
+        roleSub.textContent = r.sub;
+        roleIcon.textContent = r.icon;
+
+        const dots = roleDots.querySelectorAll('span');
+        dots.forEach((dot, i) => {
+          if (i === idx) {
+            dot.className = 'h-1.5 w-6 rounded-full bg-obsidian transition-all duration-300';
+          } else {
+            dot.className = 'h-1.5 w-1.5 rounded-full bg-neutral-300 transition-all duration-300';
+          }
+        });
+      }
+
+      function flipToNextRole() {
+        if (!notepad) return;
+        notepad.classList.remove('flipping');
+        void notepad.offsetWidth;
+        notepad.classList.add('flipping');
+        setTimeout(() => {
+          currentRole = (currentRole + 1) % roles.length;
+          renderRole(currentRole);
+        }, 230);
+      }
+
+      function startRoleLoop() {
+        if (flipTimer) clearInterval(flipTimer);
+        flipTimer = setInterval(flipToNextRole, 3000);
+      }
+
+      startRoleLoop();
+
+      if (notepad) {
+        notepad.addEventListener('click', () => {
+          flipToNextRole();
+          startRoleLoop();
+        });
+        notepad.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flipToNextRole();
+            startRoleLoop();
+          }
+        });
+        notepad.addEventListener('mouseenter', () => {
+          if (flipTimer) clearInterval(flipTimer);
+        });
+        notepad.addEventListener('mouseleave', startRoleLoop);
+      }
+
+      const flipBtn = document.getElementById('flip-role-btn');
+      if (flipBtn) {
+        flipBtn.addEventListener('click', () => {
+          flipToNextRole();
+          startRoleLoop();
+        });
+      }
+
+      // 3. Showcase Tab & 3D Doors Navigation
+      const showcaseTabs = document.querySelectorAll('.showcase-tab');
+      const showcasePanes = {
+        web: document.getElementById('pane-web'),
+        ai: document.getElementById('pane-ai'),
+        electronics: document.getElementById('pane-electronics'),
+      };
+
+      function activateShowcase(tabKey, shouldScroll) {
+        showcaseTabs.forEach((btn) => {
+          const active = btn.dataset.tab === tabKey;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (active) {
+            btn.className = 'showcase-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-cream text-obsidian';
+          } else {
+            btn.className = 'showcase-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition text-neutral-400 hover:text-white';
+          }
+        });
+
+        Object.keys(showcasePanes).forEach((key) => {
+          const pane = showcasePanes[key];
+          if (!pane) return;
+          if (key === tabKey) {
+            pane.classList.add('active');
+          } else {
+            pane.classList.remove('active');
+          }
+        });
+
+        if (shouldScroll) {
+          const showcaseSection = document.getElementById('showcase');
+          if (showcaseSection) {
+            showcaseSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+
+      showcaseTabs.forEach((btn) => {
+        btn.addEventListener('click', () => activateShowcase(btn.dataset.tab, false));
+      });
+
+      document.querySelectorAll('[data-open-door]').forEach((door) => {
+        door.addEventListener('click', () => {
+          door.classList.add('door-open');
+          const target = door.dataset.openDoor;
+          setTimeout(() => {
+            activateShowcase(target, true);
+            door.classList.remove('door-open');
+          }, 260);
+        });
+      });
+
+      // Top Navbar links switching showcase panes too
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      document.querySelectorAll('[data-nav]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const target = link.dataset.nav;
+          if (target === 'web' || target === 'ai' || target === 'electronics') {
+            activateShowcase(target, false);
+          }
+          if (mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
+            mobileDrawer.classList.add('hidden');
+          }
+        });
+      });
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', () => {
+          mobileDrawer.classList.toggle('hidden');
+        });
+      }
+
+      // 4. Interactive Desktop Monitor Preview Switcher & Live Mini To-Do App
+      const previewBtns = document.querySelectorAll('.preview-btn');
+      const monitorPortfolio = document.getElementById('monitor-portfolio');
+      const monitorTodo = document.getElementById('monitor-todo');
+      const monitorUrl = document.getElementById('monitor-url');
+
+      previewBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.preview;
+          previewBtns.forEach((b) => {
+            if (b.dataset.preview === mode) {
+              b.className = 'preview-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian transition';
+            } else {
+              b.className = 'preview-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-neutral-300 hover:bg-white/20 transition';
+            }
+          });
+          if (mode === 'portfolio') {
+            monitorPortfolio.classList.remove('hidden');
+            monitorTodo.classList.add('hidden');
+            monitorUrl.textContent = 'aryan-shukla.dev / blue-palette-edition';
+          } else {
+            monitorPortfolio.classList.add('hidden');
+            monitorTodo.classList.remove('hidden');
+            monitorUrl.textContent = 'github.com/AryanS1308 / todo-web-app';
+          }
+        });
+      });
+
+      // 4b. API Helper & Full-Stack Hydration
+      const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:3001' : '';
+      let apiOnline = false;
+
+      async function apiFetch(endpoint, options = {}) {
+        const { headers, ...rest } = options;
+        const res = await fetch(API_BASE + endpoint, {
+          ...rest,
+          headers: {
+            'Content-Type': 'application/json',
+            ...(headers || {}),
+          },
+        });
+        let data = null;
+        try {
+          data = await res.json();
+        } catch {
+          data = null;
+        }
+        if (!res.ok) {
+          throw new Error((data && data.error) || 'Request failed (' + res.status + ')');
+        }
+        return data;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Live Mini To-Do State (Backed by Express + SQLite API)
+      let todos = [
+        { id: 1, title: 'Complete Day 2 Python lists & loops lesson', category: 'AI & Python', done: false },
+        { id: 2, title: 'Push updated To-Do UI to GitHub (@AryanS1308)', category: 'Web Dev', done: true },
+        { id: 3, title: 'Coordinate Aarogya Club campus session', category: 'Leadership', done: false },
+      ];
+      let todoFilter = 'all';
+      const todoListEl = document.getElementById('mini-todo-list');
+      const todoCountEl = document.getElementById('todo-count');
+      const todoSyncBadge = document.getElementById('todo-sync-badge');
+      const todoForm = document.getElementById('mini-todo-form');
+      const todoInput = document.getElementById('mini-todo-input');
+      const todoCat = document.getElementById('mini-todo-cat');
+      const todoClearDoneBtn = document.getElementById('todo-clear-done');
+      const todoFilterBtns = document.querySelectorAll('.todo-filter-btn');
+
+      function setSyncStatus(online) {
+        apiOnline = online;
+        if (todoSyncBadge) {
+          if (online) {
+            todoSyncBadge.textContent = 'DB Live';
+            todoSyncBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-[10px] font-semibold text-emerald-300';
+          } else {
+            todoSyncBadge.textContent = 'Local Mode';
+            todoSyncBadge.className = 'px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/25 text-[10px] font-semibold text-amber-300';
+          }
+        }
+        const dot = document.getElementById('api-status-dot');
+        const txt = document.getElementById('api-status-text');
+        if (dot && txt) {
+          dot.className = online ? 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse' : 'w-2 h-2 rounded-full bg-amber-500';
+          txt.textContent = online ? 'API & SQLite Online' : 'Offline preview mode';
+        }
+      }
+
+      function renderTodos() {
+        if (!todoListEl || !todoCountEl) return;
+        const remaining = todos.filter((t) => !t.done).length;
+        const completedCount = todos.length - remaining;
+        todoCountEl.textContent = remaining + ' active / ' + todos.length + ' total';
+
+        if (todoClearDoneBtn) {
+          if (completedCount > 0) todoClearDoneBtn.classList.remove('hidden');
+          else todoClearDoneBtn.classList.add('hidden');
+        }
+
+        const filtered = todos.filter((item) => {
+          if (todoFilter === 'active') return !item.done;
+          if (todoFilter === 'done') return item.done;
+          return true;
+        });
+
+        todoListEl.innerHTML = '';
+        if (filtered.length === 0) {
+          const empty = document.createElement('li');
+          empty.className = 'text-center py-5 text-xs text-neutral-500';
+          empty.textContent = todoFilter === 'done' ? 'No completed tasks yet.' : 'All caught up! Add a task above.';
+          todoListEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 hover:border-white/20 transition';
+
+          const leftBtn = document.createElement('button');
+          leftBtn.type = 'button';
+          leftBtn.className = 'flex items-center gap-2.5 text-left flex-1 min-w-0';
+          leftBtn.addEventListener('click', async () => {
+            const nextDone = !item.done;
+            if (apiOnline) {
+              try {
+                const data = await apiFetch('/api/todos/' + item.id, {
+                  method: 'PATCH',
+                  body: JSON.stringify({ done: nextDone }),
+                });
+                todos = todos.map((t) => (t.id === item.id ? data.todo : t));
+                renderTodos();
+                return;
+              } catch (err) {
+                showToast(err.message);
+                return;
+              }
+            }
+            todos = todos.map((t) => (t.id === item.id ? { ...t, done: nextDone } : t));
+            renderTodos();
+          });
+
+          const check = document.createElement('span');
+          check.className = item.done
+            ? 'w-4 h-4 rounded-full bg-emerald-500 text-obsidian flex items-center justify-center text-[10px] font-bold shrink-0'
+            : 'w-4 h-4 rounded-full border border-white/30 shrink-0';
+          check.textContent = item.done ? '✓' : '';
+
+          const textWrap = document.createElement('span');
+          textWrap.className = 'flex-1 min-w-0 truncate';
+
+          const label = document.createElement('span');
+          label.className = item.done ? 'line-through text-neutral-500' : 'text-neutral-200';
+          label.textContent = item.title;
+
+          textWrap.appendChild(label);
+          leftBtn.appendChild(check);
+          leftBtn.appendChild(textWrap);
+
+          const catPill = document.createElement('span');
+          catPill.className = 'hidden sm:inline-block px-2 py-0.5 rounded-full bg-white/5 text-[10px] text-neutral-400 shrink-0';
+          catPill.textContent = item.category || 'General';
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', 'Remove task');
+          delBtn.className = 'text-neutral-500 hover:text-accentOrange px-1 text-xs shrink-0';
+          delBtn.textContent = '✕';
+          delBtn.addEventListener('click', async () => {
+            if (apiOnline) {
+              try {
+                await apiFetch('/api/todos/' + item.id, { method: 'DELETE' });
+                todos = todos.filter((t) => t.id !== item.id);
+                renderTodos();
+                showToast('Task deleted');
+                return;
+              } catch (err) {
+                showToast(err.message);
+                return;
+              }
+            }
+            todos = todos.filter((t) => t.id !== item.id);
+            renderTodos();
+          });
+
+          li.appendChild(leftBtn);
+          li.appendChild(catPill);
+          li.appendChild(delBtn);
+          todoListEl.appendChild(li);
+        });
+      }
+
+      todoFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          todoFilter = btn.dataset.todoFilter;
+          todoFilterBtns.forEach((b) => {
+            if (b.dataset.todoFilter === todoFilter) {
+              b.className = 'todo-filter-btn px-2.5 py-1 rounded-full bg-white text-obsidian font-semibold transition';
+            } else {
+              b.className = 'todo-filter-btn px-2.5 py-1 rounded-full bg-white/5 text-neutral-400 hover:text-white transition';
+            }
+          });
+          renderTodos();
+        });
+      });
+
+      if (todoClearDoneBtn) {
+        todoClearDoneBtn.addEventListener('click', async () => {
+          if (apiOnline) {
+            try {
+              const data = await apiFetch('/api/todos/completed', { method: 'DELETE' });
+              todos = data.todos || [];
+              renderTodos();
+              showToast('Cleared ' + (data.deleted || 0) + ' completed task(s)');
+              return;
+            } catch (err) {
+              showToast(err.message);
+              return;
+            }
+          }
+          todos = todos.filter((t) => !t.done);
+          renderTodos();
+        });
+      }
+
+      if (todoForm && todoInput) {
+        todoForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const title = todoInput.value.trim();
+          const category = todoCat ? todoCat.value : 'General';
+          if (!title) return;
+          if (apiOnline) {
+            try {
+              const data = await apiFetch('/api/todos', {
+                method: 'POST',
+                body: JSON.stringify({ title, category }),
+              });
+              todos.unshift(data.todo);
+              todoInput.value = '';
+              renderTodos();
+              showToast('Task saved to SQLite!');
+              return;
+            } catch (err) {
+              showToast(err.message);
+              return;
+            }
+          }
+          todos.unshift({ id: Date.now(), title, category, done: false });
+          todoInput.value = '';
+          renderTodos();
+        });
+      }
+
+      renderTodos();
+
+      // Dynamic Portfolio Content Renderers
+      function renderProjectCards(containerId, items, theme) {
+        const el = document.getElementById(containerId);
+        if (!el || !Array.isArray(items) || items.length === 0) return;
+        const badgeStyles = {
+          web: 'bg-aryanSky/15 text-aryanSky',
+          ai: 'bg-accentOrange/15 text-accentOrange',
+          electronics: 'bg-emerald-500/15 text-emerald-300',
+        };
+        el.innerHTML = items
+          .map((p, idx) => {
+            const pillClass =
+              theme === 'electronics'
+                ? idx === 1
+                  ? 'bg-aryanSky/15 text-aryanSky'
+                  : idx === 2
+                    ? 'bg-accentOrange/15 text-accentOrange'
+                    : 'bg-emerald-500/15 text-emerald-300'
+                : badgeStyles[theme] || 'bg-white/10 text-neutral-300';
+            const tagsHtml = (p.tags || [])
+              .map(
+                (t) =>
+                  `<span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-neutral-300">${escapeHtml(t)}</span>`
+              )
+              .join('');
+            const links = [];
+            if (p.url) {
+              const isExt = /^https?:\/\//i.test(p.url);
+              links.push(
+                `<a href="${escapeHtml(p.url)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''} class="text-xs font-semibold text-white hover:text-aryanSky transition">Live Preview ↗</a>`
+              );
+            }
+            if (p.repoUrl) {
+              links.push(
+                `<a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-neutral-400 hover:text-white transition">Source Code ↗</a>`
+              );
+            }
+            return `
+              <div class="rounded-3xl bg-obsidianCard border border-white/10 p-6 sm:p-7 space-y-4 hover:border-white/25 transition flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-block px-3 py-1 rounded-full ${pillClass} text-[11px] font-semibold uppercase tracking-wide">${escapeHtml(p.badge || p.discipline)}</span>
+                    ${p.subtitle ? `<span class="text-[11px] text-neutral-500 truncate">${escapeHtml(p.subtitle)}</span>` : ''}
+                  </div>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-white">${escapeHtml(p.title)}</h3>
+                  <p class="text-sm text-neutral-400 leading-relaxed">${escapeHtml(p.description)}</p>
+                </div>
+                <div class="space-y-3 pt-2">
+                  ${tagsHtml ? `<div class="flex flex-wrap gap-1.5">${tagsHtml}</div>` : ''}
+                  ${links.length ? `<div class="flex items-center gap-4 pt-2 border-t border-white/10">${links.join('')}</div>` : ''}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderRoadmap(phases, study) {
+        const grid = document.getElementById('roadmap-phases-grid');
+        if (grid && Array.isArray(phases) && phases.length > 0) {
+          grid.innerHTML = phases
+            .map((ph) => {
+              const isActive = ph.status === 'ACTIVE' || ph.status === 'DONE';
+              const accent = ph.status === 'DONE' ? 'text-emerald-400' : isActive ? 'text-accentOrange' : 'text-neutral-400';
+              const barColor = ph.status === 'DONE' ? 'bg-emerald-400' : 'bg-gradient-to-r from-accentOrange to-aryanSky';
+              const pct = Math.max(0, Math.min(100, Number(ph.progress) || 0));
+              return `
+                <div class="rounded-2xl bg-obsidianCard border border-white/10 p-6 hover:border-accentOrange/50 transition flex flex-col justify-between gap-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-mono ${accent}">${escapeHtml(ph.phaseCode)} • ${escapeHtml(ph.status)}</span>
+                      <span class="text-xs font-mono text-neutral-400 tabular-nums">${pct}%</span>
+                    </div>
+                    <h4 class="text-lg font-bold mt-2">${escapeHtml(ph.title)}</h4>
+                    <p class="text-sm text-neutral-400 mt-2">${escapeHtml(ph.description)}</p>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                    <div class="h-full rounded-full ${barColor} transition-all duration-500" style="width:${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        }
+
+        if (study) {
+          const totalEl = document.getElementById('study-total-mins');
+          const streakEl = document.getElementById('study-streak-days');
+          const logsEl = document.getElementById('recent-study-logs');
+          if (totalEl) totalEl.textContent = (study.totalMinutes || 0) + ' min';
+          if (streakEl) {
+            const d = study.streakDays || 0;
+            streakEl.textContent = d + (d === 1 ? ' day' : ' days');
+          }
+          if (logsEl && Array.isArray(study.recentLogs)) {
+            logsEl.innerHTML = study.recentLogs
+              .slice(0, 2)
+              .map(
+                (l) => `
+                <div class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold text-neutral-200 truncate">${escapeHtml(l.topic)}</p>
+                    ${l.notes ? `<p class="text-[11px] text-neutral-500 truncate">${escapeHtml(l.notes)}</p>` : ''}
+                  </div>
+                  <span class="text-[11px] font-mono text-accentOrange shrink-0">${Number(l.minutes) || 0}m</span>
+                </div>
+              `
+              )
+              .join('');
+          }
+        }
+      }
+
+      function updateCounters(stats) {
+        const vEl = document.getElementById('live-views-count');
+        const eEl = document.getElementById('live-endorse-count');
+        if (vEl && stats && typeof stats.views === 'number') {
+          vEl.textContent = stats.views.toLocaleString('en-IN');
+        }
+        if (eEl && stats && typeof stats.endorsements === 'number') {
+          eEl.textContent = stats.endorsements.toLocaleString('en-IN');
+        }
+      }
+
+      async function hydrateFromBackend() {
+        try {
+          const [portfolio, todoData] = await Promise.all([
+            apiFetch('/api/portfolio'),
+            apiFetch('/api/todos'),
+          ]);
+          setSyncStatus(true);
+          if (Array.isArray(todoData.todos)) {
+            todos = todoData.todos;
+            renderTodos();
+          }
+          updateCounters(portfolio.stats);
+          if (portfolio.projects) {
+            renderProjectCards('web-projects-grid', portfolio.projects.web, 'web');
+            renderProjectCards('ai-projects-grid', portfolio.projects.ai, 'ai');
+            renderProjectCards('electronics-projects-grid', portfolio.projects.electronics, 'electronics');
+          }
+          renderRoadmap(portfolio.roadmap, portfolio.study);
+
+          // Increment view count (server dedupes short reloads)
+          try {
+            const viewRes = await apiFetch('/api/views', { method: 'POST' });
+            updateCounters({ views: viewRes.views });
+          } catch {}
+        } catch (err) {
+          setSyncStatus(false);
+        }
+      }
+
+      hydrateFromBackend();
+
+      const endorseBtn = document.getElementById('endorse-btn');
+      if (endorseBtn) {
+        endorseBtn.addEventListener('click', async () => {
+          if (!apiOnline) {
+            showToast('Start the backend server to save appreciations!');
+            return;
+          }
+          try {
+            endorseBtn.disabled = true;
+            const res = await apiFetch('/api/endorse', { method: 'POST' });
+            updateCounters({ endorsements: res.endorsements });
+            showToast('Thanks for appreciating Aryan’s work! ★');
+          } catch (err) {
+            showToast(err.message);
+          } finally {
+            setTimeout(() => {
+              endorseBtn.disabled = false;
+            }, 600);
+          }
+        });
+      }
+
+      // 5. Subtle 3D Monitor Hover Tilt
+      const tiltEl = document.querySelector('[data-tilt]');
+      if (tiltEl) {
+        tiltEl.addEventListener('mousemove', (e) => {
+          const rect = tiltEl.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          tiltEl.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 6}deg)`;
+        });
+        tiltEl.addEventListener('mouseleave', () => {
+          tiltEl.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      // 6. Scroll-Driven Light-to-Dark Navbar, Floating "Back to the doors" Pill, & Timeline Progress
+      const nav = document.getElementById('main-nav');
+      const brandMonogram = document.getElementById('brand-monogram');
+      const darkRealm = document.getElementById('dark-realm');
+      const showcaseSection = document.getElementById('showcase');
+      const backToDoors = document.getElementById('back-to-doors');
+      const timelineContainer = document.getElementById('timeline-container');
+      const timelineFill = document.getElementById('timeline-fill');
+
+      function handleScroll() {
+        const scrollY = window.scrollY;
+
+        // Navbar Light -> Dark switch
+        if (darkRealm && nav && brandMonogram) {
+          const darkTop = darkRealm.offsetTop - 72;
+          if (scrollY >= darkTop) {
+            nav.classList.remove('nav-light');
+            nav.classList.add('nav-dark');
+            brandMonogram.style.color = '#0B0B0D';
+          } else {
+            nav.classList.remove('nav-dark');
+            nav.classList.add('nav-light');
+            brandMonogram.style.color = '#F5F3EE';
+          }
+        }
+
+        // Show floating "← Back to the doors" when inside Showcase or Story
+        if (showcaseSection && backToDoors) {
+          const showTop = showcaseSection.offsetTop - 220;
+          if (scrollY >= showTop) {
+            backToDoors.classList.remove('hidden-pill');
+          } else {
+            backToDoors.classList.add('hidden-pill');
+          }
+        }
+
+        // Timeline vertical glow line
+        if (timelineContainer && timelineFill) {
+          const rect = timelineContainer.getBoundingClientRect();
+          const winH = window.innerHeight;
+          const progress = Math.min(1, Math.max(0.12, (winH * 0.65 - rect.top) / rect.height));
+          timelineFill.style.height = Math.round(progress * 100) + '%';
+        }
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // 7. Reveal on Scroll via IntersectionObserver
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+
+      // 8. Toast Helper & Clipboard Copy
+      const toastEl = document.getElementById('toast');
+      let toastTimeout = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        }, 2800);
+      }
+
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = 'aryan13082006@gmail.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(
+              () => showToast('Email copied: ' + email),
+              () => fallbackCopy(email)
+            );
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Email copied: ' + text);
+        } catch (e) {
+          showToast('Email: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      // 9. Contact Modal (POST /api/messages with mailto fallback)
+      const modal = document.getElementById('contact-modal');
+      const openModalBtns = [
+        document.getElementById('hero-start-btn'),
+        document.getElementById('footer-contact-btn'),
+      ];
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const contactForm = document.getElementById('contact-form');
+      const contactError = document.getElementById('contact-error');
+      const contactSuccess = document.getElementById('contact-success');
+      const contactRefCode = document.getElementById('contact-ref-code');
+      const contactSubmitBtn = document.getElementById('contact-submit-btn');
+      const contactDoneBtn = document.getElementById('contact-done-btn');
+      const contactMailtoBtn = document.getElementById('contact-mailto-fallback');
+      let lastDraft = null;
+
+      function resetModalView() {
+        if (contactError) {
+          contactError.classList.add('hidden');
+          contactError.textContent = '';
+        }
+        if (contactSuccess) contactSuccess.classList.add('hidden');
+        if (contactForm) contactForm.classList.remove('hidden');
+      }
+
+      function openModal() {
+        if (!modal) return;
+        resetModalView();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      openModalBtns.forEach((btn) => {
+        if (btn) btn.addEventListener('click', openModal);
+      });
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (contactDoneBtn) contactDoneBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      if (contactMailtoBtn) {
+        contactMailtoBtn.addEventListener('click', () => {
+          if (!lastDraft) return;
+          const subject = encodeURIComponent(lastDraft.topic + ' — from ' + lastDraft.name);
+          const body = encodeURIComponent(
+            lastDraft.message +
+              '\n\n— ' +
+              lastDraft.name +
+              (lastDraft.email ? ' (' + lastDraft.email + ')' : '')
+          );
+          window.open('mailto:aryan13082006@gmail.com?subject=' + subject + '&body=' + body, '_blank');
+        });
+      }
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const payload = {
+            name: document.getElementById('sender-name').value.trim(),
+            email: document.getElementById('sender-email').value.trim(),
+            topic: document.getElementById('sender-topic').value,
+            message: document.getElementById('sender-msg').value.trim(),
+            website: document.getElementById('sender-website').value,
+          };
+          lastDraft = payload;
+
+          if (contactError) {
+            contactError.classList.add('hidden');
+            contactError.textContent = '';
+          }
+
+          if (contactSubmitBtn) {
+            contactSubmitBtn.disabled = true;
+            contactSubmitBtn.textContent = 'Sending...';
+          }
+
+          try {
+            const data = await apiFetch('/api/messages', {
+              method: 'POST',
+              body: JSON.stringify(payload),
+            });
+            contactForm.reset();
+            contactForm.classList.add('hidden');
+            if (contactRefCode) contactRefCode.textContent = data.refCode || 'MSG-SAVED';
+            if (contactSuccess) contactSuccess.classList.remove('hidden');
+            showToast('Message saved to Aryan’s inbox!');
+          } catch (err) {
+            if (!apiOnline) {
+              // Fallback if backend isn't reachable
+              const subject = encodeURIComponent(payload.topic + ' — from ' + payload.name);
+              const body = encodeURIComponent(payload.message + '\n\n— ' + payload.name);
+              window.open('mailto:aryan13082006@gmail.com?subject=' + subject + '&body=' + body, '_blank');
+              closeModal();
+              contactForm.reset();
+              showToast('Backend offline — opened your email app!');
+            } else if (contactError) {
+              contactError.textContent = err.message || 'Could not send message. Please try again.';
+              contactError.classList.remove('hidden');
+            }
+          } finally {
+            if (contactSubmitBtn) {
+              contactSubmitBtn.disabled = false;
+              contactSubmitBtn.textContent = 'Send Message';
+            }
+          }
+        });
+      }
+
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>

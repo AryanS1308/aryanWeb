@@ -1,0 +1,18 @@
+{
+  "name": "aryan-portfolio-fullstack",
+  "version": "1.0.0",
+  "description": "Full-stack personal portfolio website for Aryan Shukla with Express REST API, SQLite persistence, and Admin Dashboard.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check server/db.js && node --check server/auth.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,514 @@
+const path = require('node:path');
+const express = require('express');
+const db = require('./server/db');
+const auth = require('./server/auth');
+
+const app = express();
+const ROOT_DIR = __dirname;
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+
+// Hide Express fingerprint
+app.disable('x-powered-by');
+app.use(express.json({ limit: '100kb' }));
+
+// Security headers
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+
+// Simple sliding-window in-memory rate limiter
+function createRateLimiter({ max, windowMs, message }) {
+  const hits = new Map();
+  return (req, res, next) => {
+    const key = req.ip || req.socket.remoteAddress || 'unknown';
+    const now = Date.now();
+    const list = (hits.get(key) || []).filter((ts) => now - ts < windowMs);
+    if (list.length >= max) {
+      return res.status(429).json({ error: message || 'Too many requests. Please try again shortly.' });
+    }
+    list.push(now);
+    hits.set(key, list);
+    if (hits.size > 500) {
+      for (const [k, v] of hits.entries()) {
+        if (v.every((ts) => now - ts >= windowMs)) hits.delete(k);
+      }
+    }
+    return next();
+  };
+}
+
+const contactLimiter = createRateLimiter({
+  max: 8,
+  windowMs: 10 * 60 * 1000,
+  message: 'You have sent several messages recently. Please wait a few minutes and try again.',
+});
+
+const loginLimiter = createRateLimiter({
+  max: 10,
+  windowMs: 10 * 60 * 1000,
+  message: 'Too many login attempts. Please wait 10 minutes.',
+});
+
+const endorseLimiter = createRateLimiter({
+  max: 12,
+  windowMs: 60 * 1000,
+  message: 'Thanks for the love! Please slow down a little.',
+});
+
+// Validation helpers
+function cleanText(val, maxLen) {
+  if (typeof val !== 'string') return '';
+  return val.trim().replace(/\r\n/g, '\n').slice(0, maxLen);
+}
+
+function isValidEmail(email) {
+  if (!email) return true;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.length <= 160;
+}
+
+function sanitizeUrl(raw) {
+  const val = cleanText(raw, 400);
+  if (!val) return '';
+  if (val.startsWith('#') || val.startsWith('/')) return val;
+  try {
+    const parsed = new URL(val);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.toString();
+  } catch {
+    return '';
+  }
+  return '';
+}
+
+function parseTags(raw) {
+  if (Array.isArray(raw)) {
+    return raw
+      .map((t) => cleanText(String(t), 28))
+      .filter(Boolean)
+      .slice(0, 8);
+  }
+  if (typeof raw === 'string') {
+    return raw
+      .split(',')
+      .map((t) => cleanText(t, 28))
+      .filter(Boolean)
+      .slice(0, 8);
+  }
+  return [];
+}
+
+function parsePositiveId(raw) {
+  const n = Number(raw);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+// Track duplicate view hits briefly per IP (30s window) so accidental double-mounts don't inflate
+const recentViews = new Map();
+
+// ============================================================
+// PUBLIC API
+// ============================================================
+
+app.get('/api/health', (req, res) => {
+  res.json({
+    ok: true,
+    service: 'aryan-portfolio-api',
+    uptimeSec: Math.round(process.uptime()),
+    database: 'sqlite (connected)',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.get('/api/portfolio', (req, res) => {
+  const stats = db.getStats();
+  const projects = db.listProjects();
+  const roadmap = db.listRoadmapPhases();
+  const studySummary = db.getStudySummary();
+  const recentLogs = db.listStudyLogs(5);
+  const todos = db.listTodos();
+
+  res.json({
+    stats,
+    projects: {
+      web: projects.filter((p) => p.discipline === 'web'),
+      ai: projects.filter((p) => p.discipline === 'ai'),
+      electronics: projects.filter((p) => p.discipline === 'electronics'),
+    },
+    roadmap,
+    study: {
+      ...studySummary,
+      recentLogs,
+    },
+    todosCount: {
+      total: todos.length,
+      active: todos.filter((t) => !t.done).length,
+    },
+  });
+});
+
+app.post('/api/views', (req, res) => {
+  const ipHash = auth.hashIp(req.ip || req.socket.remoteAddress);
+  const now = Date.now();
+  const last = recentViews.get(ipHash) || 0;
+  if (now - last > 30 * 1000) {
+    recentViews.set(ipHash, now);
+    const views = db.incrementStat('views');
+    return res.json({ views, counted: true });
+  }
+  return res.json({ views: db.getStats().views, counted: false });
+});
+
+app.post('/api/endorse', endorseLimiter, (req, res) => {
+  const endorsements = db.incrementStat('endorsements');
+  res.json({ endorsements });
+});
+
+// --- Todos CRUD (Live Mini To-Do App) ---
+app.get('/api/todos', (req, res) => {
+  res.json({ todos: db.listTodos() });
+});
+
+app.post('/api/todos', (req, res) => {
+  const title = cleanText(req.body?.title, 180);
+  const category = cleanText(req.body?.category || 'General', 32) || 'General';
+  if (!title) {
+    return res.status(400).json({ error: 'Task title is required.' });
+  }
+  const todo = db.createTodo({ title, category });
+  return res.status(201).json({ todo });
+});
+
+app.delete('/api/todos/completed', (req, res) => {
+  const deleted = db.clearCompletedTodos();
+  res.json({ deleted, todos: db.listTodos() });
+});
+
+app.patch('/api/todos/:id', (req, res) => {
+  const id = parsePositiveId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid task ID.' });
+
+  const patch = {};
+  if (req.body?.title !== undefined) {
+    const title = cleanText(req.body.title, 180);
+    if (!title) return res.status(400).json({ error: 'Task title cannot be empty.' });
+    patch.title = title;
+  }
+  if (req.body?.category !== undefined) {
+    patch.category = cleanText(req.body.category, 32) || 'General';
+  }
+  if (req.body?.done !== undefined) {
+    patch.done = Boolean(req.body.done);
+  }
+
+  const todo = db.updateTodo(id, patch);
+  if (!todo) return res.status(404).json({ error: 'Task not found.' });
+  return res.json({ todo });
+});
+
+app.delete('/api/todos/:id', (req, res) => {
+  const id = parsePositiveId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid task ID.' });
+  const ok = db.deleteTodo(id);
+  if (!ok) return res.status(404).json({ error: 'Task not found.' });
+  return res.json({ deleted: true, id });
+});
+
+// --- Study Logs (Public Read) ---
+app.get('/api/study-logs', (req, res) => {
+  const limit = Number(req.query.limit) || 15;
+  res.json({
+    summary: db.getStudySummary(),
+    logs: db.listStudyLogs(limit),
+  });
+});
+
+// --- Contact Form Messages (Public Submit) ---
+app.post('/api/messages', contactLimiter, (req, res) => {
+  // Honeypot anti-spam trap: silently accept if filled
+  if (req.body?.website) {
+    return res.status(201).json({
+      ok: true,
+      refCode: 'MSG-RECEIVED',
+      message: 'Thanks! Your message has been received.',
+    });
+  }
+
+  const name = cleanText(req.body?.name, 100);
+  const email = cleanText(req.body?.email, 160);
+  const allowedTopics = new Set([
+    'Web Development Project',
+    'AI Engineering Collaboration',
+    'Internship / Opportunity',
+    'Just Saying Hi',
+  ]);
+  const rawTopic = cleanText(req.body?.topic, 80);
+  const topic = allowedTopics.has(rawTopic) ? rawTopic : rawTopic || 'General Inquiry';
+  const message = cleanText(req.body?.message, 2500);
+
+  if (name.length < 2) {
+    return res.status(400).json({ error: 'Please enter your name (at least 2 characters).' });
+  }
+  if (!isValidEmail(email)) {
+    return res.status(400).json({ error: 'Please enter a valid email address.' });
+  }
+  if (message.length < 5) {
+    return res.status(400).json({ error: 'Please write a short message (at least 5 characters).' });
+  }
+
+  const saved = db.createMessage({
+    name,
+    email,
+    topic,
+    message,
+    ipHash: auth.hashIp(req.ip || req.socket.remoteAddress),
+  });
+
+  return res.status(201).json({
+    ok: true,
+    refCode: saved.refCode,
+    createdAt: saved.createdAt,
+    message: 'Your message has been saved to Aryan’s inbox!',
+  });
+});
+
+// ============================================================
+// ADMIN AUTH & MANAGEMENT API
+// ============================================================
+
+app.post('/api/admin/login', loginLimiter, (req, res) => {
+  const key = typeof req.body?.key === 'string' ? req.body.key.trim() : '';
+  if (!auth.verifyAdminKey(key)) {
+    return res.status(401).json({ error: 'Invalid admin key.' });
+  }
+  const token = auth.createSessionToken();
+  auth.setSessionCookie(res, token);
+  return res.json({ ok: true, authenticated: true });
+});
+
+app.post('/api/admin/logout', (req, res) => {
+  auth.clearSessionCookie(res);
+  res.json({ ok: true });
+});
+
+app.get('/api/admin/me', (req, res) => {
+  const token = auth.extractToken(req);
+  const payload = auth.verifySessionToken(token);
+  res.json({ authenticated: Boolean(payload) });
+});
+
+app.get('/api/admin/overview', auth.requireAdmin, (req, res) => {
+  res.json({ overview: db.getAdminOverview() });
+});
+
+// Admin Messages
+app.get('/api/admin/messages', auth.requireAdmin, (req, res) => {
+  const status = typeof req.query.status === 'string' ? req.query.status : '';
+  res.json({ messages: db.listMessages(status) });
+});
+
+app.patch('/api/admin/messages/:id', auth.requireAdmin, (req, res) => {
+  const id = parsePositiveId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid message ID.' });
+  const status = cleanText(req.body?.status, 20);
+  const updated = db.updateMessageStatus(id, status);
+  if (!updated) return res.status(404).json({ error: 'Message not found or invalid status.' });
+  return res.json({ message: updated });
+});
+
+app.delete('/api/admin/messages/:id', auth.requireAdmin, (req, res) => {
+  const id = parsePositiveId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid message ID.' });
+  const ok = db.deleteMessage(id);
+  if (!ok) return res.status(404).json({ error: 'Message not found.' });
+  return res.json({ deleted: true, id });
+});
+
+// Admin Projects
+app.get('/api/admin/projects', auth.requireAdmin, (req, res) => {
+  res.json({ projects: db.listProjects() });
+});
+
+app.post('/api/admin/projects', auth.requireAdmin, (req, res) => {
+  const discipline = cleanText(req.body?.discipline, 20);
+  if (!['web', 'ai', 'electronics'].includes(discipline)) {
+    return res.status(400).json({ error: 'Discipline must be web, ai, or electronics.' });
+  }
+  const title = cleanText(req.body?.title, 100);
+  const description = cleanText(req.body?.description, 800);
+  if (!title || !description) {
+    return res.status(400).json({ error: 'Title and description are required.' });
+  }
+  const project = db.createProject({
+    discipline,
+    title,
+    subtitle: cleanText(req.body?.subtitle, 100),
+    description,
+    tags: parseTags(req.body?.tags),
+    url: sanitizeUrl(req.body?.url),
+    repoUrl: sanitizeUrl(req.body?.repoUrl),
+    badge: cleanText(req.body?.badge, 28).toUpperCase(),
+    sortOrder: Number.isFinite(Number(req.body?.sortOrder)) ? Number(req.body.sortOrder) : 10,
+  });
+  return res.status(201).json({ project });
+});
+
+app.patch('/api/admin/projects/:id', auth.requireAdmin, (req, res) => {
+  const id = parsePositiveId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid project ID.' });
+
+  const patch = {};
+  if (req.body?.discipline !== undefined) {
+    const d = cleanText(req.body.discipline, 20);
+    if (!['web', 'ai', 'electronics'].includes(d)) {
+      return res.status(400).json({ error: 'Invalid discipline.' });
+    }
+    patch.discipline = d;
+  }
+  if (req.body?.title !== undefined) {
+    const title = cleanText(req.body.title, 100);
+    if (!title) return res.status(400).json({ error: 'Title cannot be empty.' });
+    patch.title = title;
+  }
+  if (req.body?.subtitle !== undefined) patch.subtitle = cleanText(req.body.subtitle, 100);
+  if (req.body?.description !== undefined) {
+    const description = cleanText(req.body.description, 800);
+    if (!description) return res.status(400).json({ error: 'Description cannot be empty.' });
+    patch.description = description;
+  }
+  if (req.body?.tags !== undefined) patch.tags = parseTags(req.body.tags);
+  if (req.body?.url !== undefined) patch.url = sanitizeUrl(req.body.url);
+  if (req.body?.repoUrl !== undefined) patch.repoUrl = sanitizeUrl(req.body.repoUrl);
+  if (req.body?.badge !== undefined) patch.badge = cleanText(req.body.badge, 28).toUpperCase();
+  if (req.body?.sortOrder !== undefined) patch.sortOrder = Number(req.body.sortOrder);
+
+  const project = db.updateProject(id, patch);
+  if (!project) return res.status(404).json({ error: 'Project not found.' });
+  return res.json({ project });
+});
+
+app.delete('/api/admin/projects/:id', auth.requireAdmin, (req, res) => {
+  const id = parsePositiveId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid project ID.' });
+  const ok = db.deleteProject(id);
+  if (!ok) return res.status(404).json({ error: 'Project not found.' });
+  return res.json({ deleted: true, id });
+});
+
+// Admin Roadmap
+app.get('/api/admin/roadmap', auth.requireAdmin, (req, res) => {
+  res.json({ roadmap: db.listRoadmapPhases() });
+});
+
+app.patch('/api/admin/roadmap/:id', auth.requireAdmin, (req, res) => {
+  const id = parsePositiveId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid phase ID.' });
+
+  const patch = {};
+  if (req.body?.status !== undefined) {
+    patch.status = cleanText(req.body.status, 24).toUpperCase();
+  }
+  if (req.body?.title !== undefined) {
+    patch.title = cleanText(req.body.title, 100);
+  }
+  if (req.body?.description !== undefined) {
+    patch.description = cleanText(req.body.description, 400);
+  }
+  if (req.body?.progress !== undefined) {
+    patch.progress = Number(req.body.progress);
+  }
+
+  const phase = db.updateRoadmapPhase(id, patch);
+  if (!phase) return res.status(404).json({ error: 'Roadmap phase not found.' });
+  return res.json({ phase });
+});
+
+// Admin Study Logs
+app.post('/api/admin/study-logs', auth.requireAdmin, (req, res) => {
+  const topic = cleanText(req.body?.topic, 140);
+  const notes = cleanText(req.body?.notes, 500);
+  const minutes = Number(req.body?.minutes);
+  if (!topic) return res.status(400).json({ error: 'Study topic is required.' });
+  if (!Number.isFinite(minutes) || minutes < 1 || minutes > 720) {
+    return res.status(400).json({ error: 'Minutes must be between 1 and 720.' });
+  }
+  const log = db.createStudyLog({ minutes, topic, notes });
+  return res.status(201).json({ log, summary: db.getStudySummary() });
+});
+
+app.delete('/api/admin/study-logs/:id', auth.requireAdmin, (req, res) => {
+  const id = parsePositiveId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid study log ID.' });
+  const ok = db.deleteStudyLog(id);
+  if (!ok) return res.status(404).json({ error: 'Study log not found.' });
+  return res.json({ deleted: true, id, summary: db.getStudySummary() });
+});
+
+// Unknown API routes -> JSON 404
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: `API endpoint not found: ${req.method} ${req.originalUrl}` });
+});
+
+// ============================================================
+// STATIC PAGES
+// ============================================================
+
+app.use('/assets', express.static(path.join(PUBLIC_DIR, 'assets')));
+
+app.get(['/admin', '/admin/'], (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
+});
+
+app.get(['/', '/index.html'], (req, res) => {
+  res.sendFile(path.join(ROOT_DIR, 'index.html'));
+});
+
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(ROOT_DIR, 'index.html'));
+});
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error('[server error]', err && err.message ? err.message : err);
+  if (req.path.startsWith('/api/')) {
+    return res.status(err.status || 500).json({
+      error: err.type === 'entity.parse.failed' ? 'Invalid JSON payload.' : 'Internal server error.',
+    });
+  }
+  return res.status(500).send('Internal server error.');
+});
+
+const listenArgs = auth.config.host
+  ? [auth.config.port, auth.config.host]
+  : [auth.config.port];
+
+const server = app.listen(...listenArgs, () => {
+  const url = `http://localhost:${auth.config.port}`;
+  console.log('');
+  console.log('=====================================================');
+  console.log('  Aryan Shukla — Full-Stack Portfolio Server LIVE');
+  console.log('=====================================================');
+  console.log(`  Portfolio URL : ${url}`);
+  console.log(`  Admin Portal  : ${url}/admin`);
+  console.log(`  API Health    : ${url}/api/health`);
+  console.log(`  SQLite DB     : ${db.DB_PATH}`);
+  if (auth.config.generatedAdminKey) {
+    console.log('');
+    console.log('  [Generated local Admin Key saved to .env]');
+    console.log(`  ADMIN_KEY     : ${auth.config.adminKey}`);
+  } else {
+    console.log('  Admin Key     : Loaded from environment / .env');
+  }
+  console.log('=====================================================');
+  console.log('');
+});
+
+function shutdown(signal) {
+  console.log(`\nReceived ${signal}, shutting down gracefully...`);
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(1), 5000).unref();
+}
+
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
