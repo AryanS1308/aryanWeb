@@ -1263,7 +1263,7 @@
           </button>
           <button id="copy-email-btn" type="button"
             class="px-7 py-4 rounded-full border border-white/20 text-white text-sm font-semibold hover:bg-white/10 transition">
-            Copy aryan13082006@gmail.com
+            Copy aryan20060813@gmail.com
           </button>
           <a href="#doors"
             class="px-7 py-4 rounded-full border border-white/15 text-neutral-300 text-sm font-semibold hover:text-white hover:border-white/35 transition">
@@ -1293,7 +1293,7 @@
               class="hover:text-white transition">GitHub</a>
             <a href="https://www.linkedin.com/in/aryan-shukla10/" target="_blank" rel="noopener noreferrer"
               class="hover:text-white transition">LinkedIn</a>
-            <a href="mailto:aryan13082006@gmail.com" class="hover:text-white transition">Email</a>
+            <a href="mailto:aryan20060813@gmail.com" class="hover:text-white transition">Email</a>
           </div>
         </div>
       </div>
@@ -2177,7 +2177,7 @@
       const copyEmailBtn = document.getElementById('copy-email-btn');
       if (copyEmailBtn) {
         copyEmailBtn.addEventListener('click', () => {
-          const email = 'aryan13082006@gmail.com';
+          const email = 'aryan20060813@gmail.com';
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(email).then(
               () => showToast('Email copied: ' + email),
@@ -2267,7 +2267,7 @@
             lastDraft.name +
             (lastDraft.email ? ' (' + lastDraft.email + ')' : '')
           );
-          window.open('mailto:aryan13082006@gmail.com?subject=' + subject + '&body=' + body, '_blank');
+          window.open('mailto:aryan20060813@gmail.com?subject=' + subject + '&body=' + body, '_blank');
         });
       }
 
@@ -2308,7 +2308,7 @@
               // Fallback if backend isn't reachable
               const subject = encodeURIComponent(payload.topic + ' — from ' + payload.name);
               const body = encodeURIComponent(payload.message + '\n\n— ' + payload.name);
-              window.open('mailto:aryan13082006@gmail.com?subject=' + subject + '&body=' + body, '_blank');
+              window.open('mailto:aryan20060813@gmail.com?subject=' + subject + '&body=' + body, '_blank');
               closeModal();
               contactForm.reset();
               showToast('Backend offline — opened your email app!');
