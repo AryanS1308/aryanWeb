@@ -390,12 +390,13 @@
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium" aria-label="Primary Navigation">
+      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium" aria-label="Primary Navigation">
         <a href="#home" data-nav="home" class="nav-link active">Home</a>
         <a href="#doors" data-nav="doors" class="nav-link">The Doors</a>
-        <a href="#showcase" data-nav="web" class="nav-link">Web Development</a>
+        <a href="#showcase" data-nav="web" class="nav-link">Web Dev</a>
         <a href="#showcase" data-nav="ai" class="nav-link">AI &amp; Python</a>
-        <a href="#showcase" data-nav="electronics" class="nav-link">Electronics &amp; Clubs</a>
+        <a href="#showcase" data-nav="electronics" class="nav-link">Electronics</a>
+        <a href="#activities" data-nav="activities" class="nav-link">Activities</a>
         <a href="#story" data-nav="story" class="nav-link">My Story</a>
         <a href="#contact" data-nav="contact" class="nav-link">Contact</a>
       </nav>
@@ -423,7 +424,8 @@
       <a href="#doors" data-nav="doors" class="block py-1">The Doors</a>
       <a href="#showcase" data-nav="web" class="block py-1">Web Development</a>
       <a href="#showcase" data-nav="ai" class="block py-1">AI &amp; Python</a>
-      <a href="#showcase" data-nav="electronics" class="block py-1">Electronics &amp; Clubs</a>
+      <a href="#showcase" data-nav="electronics" class="block py-1">Core Electronics</a>
+      <a href="#activities" data-nav="activities" class="block py-1">Extracurricular Activities</a>
       <a href="#story" data-nav="story" class="block py-1">My Story</a>
       <a href="#contact" data-nav="contact" class="block py-1">Contact</a>
     </div>
@@ -666,7 +668,7 @@
             </div>
           </button>
 
-          <!-- Door 3: Core Electronics & Campus Leadership -->
+          <!-- Door 3: Core Electronics & Instrumentation -->
           <button type="button" data-open-door="electronics"
             class="reveal door-frame group text-left rounded-3xl bg-[#111115] border border-white/10 h-[390px] sm:h-[430px] relative focus:outline-none">
             <div
@@ -679,13 +681,13 @@
                 <span class="text-xs font-mono text-neutral-500">DOOR 03</span>
                 <span
                   class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-emerald-400">ICE
-                  • NITJ • CLUBS</span>
+                  • SENSORS • ANALOG</span>
               </div>
               <div>
-                <h3 class="text-3xl font-extrabold tracking-tight mb-2">Electronics &amp; Life</h3>
+                <h3 class="text-3xl font-extrabold tracking-tight mb-2">Core Electronics</h3>
                 <p class="text-sm text-neutral-400 leading-relaxed">
-                  Instrumentation &amp; Control Engineering foundations, Aarogya Club Management Lead, Badminton &amp;
-                  Photography.
+                  Adaptive Light-Intensity Control &amp; Switching System and Instrumentation &amp; Control Engineering
+                  foundations at NIT Jalandhar.
                 </p>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-white/10">
@@ -717,7 +719,7 @@
             </button>
             <button type="button" role="tab" data-tab="electronics" aria-selected="false"
               class="showcase-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition text-neutral-400 hover:text-white">
-              Electronics &amp; Clubs
+              Core Electronics
             </button>
           </div>
           <span class="text-xs uppercase tracking-[0.18em] text-neutral-500">INTERACTIVE PREVIEW</span>
@@ -971,61 +973,177 @@
           <div id="ai-projects-grid" class="hidden grid-cols-1 md:grid-cols-2 gap-5 mt-8"></div>
         </div>
 
-        <!-- PANE 3: ELECTRONICS & CAMPUS LEADERSHIP -->
+        <!-- PANE 3: CORE ELECTRONICS & INSTRUMENTATION -->
         <div id="pane-electronics" class="showcase-pane">
           <div class="mb-12">
-            <h2 class="text-4xl sm:text-6xl font-black tracking-[-0.04em] mb-4">Electronics &amp; Campus Life</h2>
+            <h2 class="text-4xl sm:text-6xl font-black tracking-[-0.04em] mb-4">Core Electronics</h2>
             <p class="text-neutral-400 text-base sm:text-lg max-w-2xl">
-              Grounded in Instrumentation and Control Engineering at NIT Jalandhar, balanced with student leadership,
-              athletics, and creative visual storytelling.
+              Hands-on Instrumentation and Control Engineering builds at NIT Jalandhar — bridging analog sensing
+              circuits, comparators, and automated control logic.
             </p>
           </div>
 
-          <div id="electronics-projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
-              <div class="flex items-center justify-between gap-2">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <article
+              class="lg:col-span-7 rounded-3xl bg-obsidianCard border border-emerald-500/25 p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span
+                    class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">CORE
+                    ENGINEERING PROJECT</span>
+                  <span class="text-xs font-mono text-neutral-500">Analog &amp; Sensing Circuit</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                  Adaptive Light-Intensity Control &amp; Switching System
+                </h3>
+                <ul class="space-y-2.5 text-sm sm:text-base text-neutral-300 leading-relaxed list-disc list-inside">
+                  <li>Designed a dual-mode light-sensing circuit using an LDR, Op-Amp (comparator mode), and a
+                    potentiometer-based voltage divider.</li>
+                  <li>Implemented complementary output logic to automate LED transitions based on ambient lux level
+                    thresholds.</li>
+                </ul>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2 border-t border-white/10">
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">LDR</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Op-Amp</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Comparator</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Voltage Divider</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Analog Circuits</span>
+              </div>
+            </article>
+
+            <article
+              class="lg:col-span-5 rounded-3xl bg-obsidianCard border border-white/10 p-7 sm:p-8 flex flex-col justify-between gap-5">
+              <div class="space-y-3">
                 <span
-                  class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">CORE
-                  ENGINEERING</span>
-                <span class="text-[11px] text-neutral-500 truncate">Analog &amp; Sensing Circuit</span>
+                  class="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-neutral-300 text-xs font-semibold">ACADEMIC
+                  FOUNDATIONS</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Instrumentation &amp; Control</h3>
+                <p class="text-sm text-neutral-400 leading-relaxed">
+                  Coursework spanning circuit analysis, elastic &amp; optical transducers, BJTs, JFETs, MOSFETs, 555
+                  timers, scaling amplifiers, multiplexers, and digital logic systems.
+                </p>
               </div>
-              <h3 class="text-2xl font-extrabold">Adaptive Light-Intensity Control &amp; Switching System</h3>
-              <p class="text-sm text-neutral-400 leading-relaxed">
-                Designed a dual-mode light-sensing circuit using an LDR, Op-Amp (comparator mode), and a
-                potentiometer-based voltage divider. Implemented complementary output logic to automate LED transitions
-                based on ambient lux level thresholds.
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-neutral-300">LDR</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-neutral-300">Op-Amp</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-neutral-300">Comparator</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-neutral-300">Analog Circuits</span>
+              <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-neutral-400">
+                <span>NIT Jalandhar • B.Tech ICE</span>
+                <a href="#activities" class="text-aryanSky hover:text-white font-semibold transition">View Activities ↓</a>
               </div>
-            </div>
-
-            <div class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
-              <span
-                class="inline-block px-3 py-1 rounded-full bg-aryanSky/15 text-aryanSky text-xs font-semibold">LEADERSHIP</span>
-              <h3 class="text-2xl font-extrabold">Aarogya Club Lead</h3>
-              <p class="text-sm text-neutral-400 leading-relaxed">
-                Serving as Management Lead for the Aarogya Club at NIT Jalandhar — coordinating campus wellness
-                initiatives, team logistics, and student events.
-              </p>
-            </div>
-
-            <div class="rounded-3xl bg-obsidianCard border border-white/10 p-7 space-y-4">
-              <span
-                class="inline-block px-3 py-1 rounded-full bg-accentOrange/15 text-accentOrange text-xs font-semibold">BEYOND
-                CODE</span>
-              <h3 class="text-2xl font-extrabold">Badminton &amp; Film</h3>
-              <p class="text-sm text-neutral-400 leading-relaxed">
-                Active member of the NIT Jalandhar badminton program and the Photography &amp; Movie Club — sharpening
-                focus on court and framing behind the lens.
-              </p>
-            </div>
+            </article>
           </div>
+
+          <!-- Extra electronics projects added dynamically (deduplicated) -->
+          <div id="electronics-projects-grid" class="hidden grid-cols-1 md:grid-cols-2 gap-6 mt-6"></div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- SECTION 3B: EXTRACURRICULAR ACTIVITIES (DEDICATED & SEPARATED) -->
+    <section id="activities" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-white/10">
+      <div class="max-w-7xl mx-auto space-y-12">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-aryanSky mb-3">BEYOND THE LAB</p>
+            <h2 class="text-4xl sm:text-5xl font-black tracking-[-0.03em] leading-tight">
+              Extracurricular Activities
+            </h2>
+          </div>
+          <p class="text-neutral-400 max-w-md text-sm sm:text-base">
+            Student leadership, athletics, and creative storytelling at Dr. B. R. Ambedkar NIT Jalandhar.
+          </p>
+        </div>
+
+        <!-- HIGHLIGHTED LEADERSHIP SECTION: AAROGYA CLUB -->
+        <article
+          class="reveal relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#102136] via-obsidianCard to-obsidianCard border border-aryanSky/35 p-8 sm:p-10 shadow-2xl">
+          <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-aryanSky/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-aryanSky text-obsidian text-[11px] font-black uppercase tracking-[0.14em] shadow-md">
+                  <span aria-hidden="true">★</span>
+                  <span>Management Lead</span>
+                </span>
+                <span
+                  class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 text-[11px] font-semibold uppercase tracking-wide">
+                  Featured Leadership
+                </span>
+              </div>
+              <h3 class="text-3xl sm:text-4xl font-black tracking-tight text-white">
+                Aarogya Club — NIT Jalandhar
+              </h3>
+              <p class="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
+                Leading management and operations for NIT Jalandhar&rsquo;s official wellness and healthcare club —
+                translating student health initiatives into organized, high-impact campus programs.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-aryanIce">Event Logistics &amp; Operations</p>
+                <p class="text-xs sm:text-sm text-neutral-400 mt-1">Planning awareness drives, wellness camps, and smooth on-ground execution.</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Team Coordination</p>
+                <p class="text-xs sm:text-sm text-neutral-400 mt-1">Coordinating cross-team volunteers, schedules, and student outreach workflows.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SEPARATE SECTIONS: BADMINTON & PHOTOGRAPHY -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+          <!-- Separate Section: Badminton -->
+          <article id="activity-badminton"
+            class="reveal rounded-3xl bg-obsidianCard border border-accentOrange/25 p-8 flex flex-col justify-between gap-6 hover:border-accentOrange/50 transition">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="inline-block px-3 py-1 rounded-full bg-accentOrange/15 text-accentOrange text-[11px] font-bold uppercase tracking-[0.14em]">
+                  Athletics &amp; Sports
+                </span>
+                <span class="text-xs font-mono text-neutral-500">NITJ</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Badminton</h3>
+              <p class="text-sm sm:text-base text-neutral-400 leading-relaxed">
+                Active member of the NIT Jalandhar Badminton Program — building stamina, sharp court awareness,
+                doubles communication, and composure under pressure through consistent training.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Consistency</span>
+              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Doubles Strategy</span>
+              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Discipline</span>
+            </div>
+          </article>
+
+          <!-- Separate Section: Photography & Movie Club -->
+          <article id="activity-photography"
+            class="reveal rounded-3xl bg-obsidianCard border border-aryanIce/25 p-8 flex flex-col justify-between gap-6 hover:border-aryanSky/50 transition">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="inline-block px-3 py-1 rounded-full bg-aryanSky/15 text-aryanIce text-[11px] font-bold uppercase tracking-[0.14em]">
+                  Creative &amp; Visual Arts
+                </span>
+                <span class="text-xs font-mono text-neutral-500">CAMPUS CLUB</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Photography &amp; Movie Club</h3>
+              <p class="text-sm sm:text-base text-neutral-400 leading-relaxed">
+                Active member of the Photography &amp; Movie Club at NIT Jalandhar — sharpening visual framing,
+                storytelling, lighting sense, and creative collaboration behind the lens.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Framing</span>
+              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Storytelling</span>
+              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300">Filmmaking</span>
+            </div>
+          </article>
+
+        </div>
       </div>
     </section>
 
@@ -1700,7 +1818,7 @@
 
       renderTodos();
 
-      // Titles already featured directly in the hero/monitor/roadmap sections above
+      // Titles already featured directly in the hero/monitor/roadmap/activities sections above
       const ALREADY_FEATURED_TITLES = {
         web: new Set([
           'aryanweb — full-stack portfolio',
@@ -1709,6 +1827,14 @@
         ]),
         ai: new Set([
           'daily ai engineering curriculum',
+        ]),
+        electronics: new Set([
+          'adaptive light-intensity control & switching system',
+          'analog, digital & control',
+          'aarogya club lead',
+          'badminton & film',
+          'badminton',
+          'photography & movie club',
         ]),
       };
 
@@ -1728,18 +1854,14 @@
         });
 
         if (uniqueItems.length === 0) {
-          if (theme === 'web' || theme === 'ai') {
-            el.innerHTML = '';
-            el.classList.add('hidden');
-            el.classList.remove('grid');
-          }
+          el.innerHTML = '';
+          el.classList.add('hidden');
+          el.classList.remove('grid');
           return;
         }
 
-        if (theme === 'web' || theme === 'ai') {
-          el.classList.remove('hidden');
-          el.classList.add('grid');
-        }
+        el.classList.remove('hidden');
+        el.classList.add('grid');
 
         const badgeStyles = {
           web: 'bg-aryanSky/15 text-aryanSky',
