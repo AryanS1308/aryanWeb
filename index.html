@@ -239,9 +239,9 @@
     }
 
     #main-nav.is-over-dark {
-      background-color: rgba(11, 27, 46, 0.68);
+      background-color: rgba(11, 22, 38, 0.90);
       border-color: rgba(96, 193, 229, 0.24);
-      box-shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.58);
     }
 
     #main-nav.is-over-dark .nav-brand-text {
@@ -275,7 +275,7 @@
 
     @media (min-width: 768px) {
       #main-nav.is-expanded #nav-inline-links {
-        max-width: 680px;
+        max-width: 780px;
         opacity: 1;
         pointer-events: auto;
         margin-left: 0.75rem;
@@ -303,21 +303,439 @@
       background-color: rgba(96, 193, 229, 0.18);
     }
 
-    /* Dark Atmospheric Hero Backdrop */
-    .hero-dark-surface {
+    /* Light Atmospheric Hero Backdrop */
+    .hero-light-surface {
       background:
-        radial-gradient(680px circle at 82% 28%, rgba(96, 193, 229, 0.20), rgba(0, 90, 156, 0.08) 45%, transparent 72%),
-        radial-gradient(560px circle at 10% 78%, rgba(0, 90, 156, 0.26), transparent 65%),
-        linear-gradient(155deg, #091525 0%, #0F2340 50%, #1B365D 100%);
+        radial-gradient(720px circle at 84% 24%, rgba(96, 193, 229, 0.22), rgba(0, 90, 156, 0.06) 45%, transparent 72%),
+        radial-gradient(560px circle at 8% 76%, rgba(0, 90, 156, 0.08), transparent 65%),
+        linear-gradient(160deg, #FFFFFF 0%, #F4F8FC 54%, #E6EFF9 100%);
     }
 
-    .hero-dark-grid {
+    .hero-light-grid {
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        linear-gradient(to right, rgba(27, 54, 93, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(27, 54, 93, 0.05) 1px, transparent 1px);
       background-size: 40px 40px;
       mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, black 20%, transparent 100%);
       -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, black 20%, transparent 100%);
+    }
+
+    /* ================================================================
+       DARK MIDNIGHT NAVY THEME FOR REST OF PAGE (AFTER LIGHT HERO)
+    ================================================================= */
+    #hero-projects-stage {
+      background: #091426 !important;
+    }
+
+    #projects,
+    #journey,
+    #activities,
+    footer.site-footer {
+      background-color: #091426 !important;
+      color: #F1F5F9;
+    }
+
+    #quote,
+    #about,
+    #skills,
+    #faq,
+    #contact {
+      background-color: #0D1D33 !important;
+      color: #F1F5F9;
+      border-color: rgba(96, 193, 229, 0.14) !important;
+    }
+
+    #projects,
+    #journey,
+    #activities,
+    footer.site-footer {
+      border-color: rgba(96, 193, 229, 0.14) !important;
+    }
+
+    /* Subtle dark ambient glows */
+    .dark-scope .corner-glow-mid,
+    .dark-scope.corner-glow-mid {
+      background:
+        radial-gradient(620px circle at 12% 20%, rgba(0, 90, 156, 0.22), transparent 70%),
+        radial-gradient(560px circle at 90% 80%, rgba(96, 193, 229, 0.10), transparent 70%) !important;
+    }
+
+    footer.site-footer.corner-glow-footer {
+      background:
+        radial-gradient(920px circle at 50% 100%, rgba(0, 90, 156, 0.28), rgba(96, 193, 229, 0.10) 45%, transparent 72%),
+        #07101D !important;
+    }
+
+    /* Typography overrides on dark sections */
+    .dark-scope .text-ink,
+    .dark-scope .text-ink\/85,
+    .dark-scope .text-ink\/80,
+    .dark-scope .text-ink\/75,
+    .dark-scope .text-ink\/70 {
+      color: #F8FAFC !important;
+    }
+
+    .dark-scope .text-muted {
+      color: #A8B8CD !important;
+    }
+
+    .dark-scope .text-accent,
+    .dark-scope .text-accent\/65 {
+      color: #60C1E5 !important;
+    }
+
+    .dark-scope h3.group-hover\:text-accent:hover,
+    .dark-scope .group:hover .group-hover\:text-accent,
+    .dark-scope a.hover\:text-accent:hover {
+      color: #60C1E5 !important;
+    }
+
+    /* Eyebrow pills floating directly on dark navy section backgrounds */
+    .dark-scope .bg-surface {
+      background-color: rgba(96, 193, 229, 0.12) !important;
+      border-color: rgba(96, 193, 229, 0.22) !important;
+      color: #E2E8F0 !important;
+    }
+
+    /* Section eyebrow pill chips sitting straight on dark canvas */
+    .dark-scope span.bg-white,
+    .dark-scope span.inline-flex.bg-white {
+      background-color: rgba(96, 193, 229, 0.12) !important;
+      border-color: rgba(96, 193, 229, 0.28) !important;
+      color: #60C1E5 !important;
+    }
+
+    /* Solid dark pill badges sitting directly on dark section headers */
+    .dark-scope span.bg-ink {
+      background-color: #FFFFFF !important;
+      color: #0B1626 !important;
+    }
+
+    /* Primary solid CTAs / circular buttons inside dark sections */
+    .dark-scope a.bg-ink,
+    .dark-scope button.bg-ink,
+    .dark-scope span.bg-ink,
+    .dark-scope .faq-icon.bg-ink {
+      background-color: #FFFFFF !important;
+      color: #0B1626 !important;
+    }
+
+    .dark-scope a.bg-ink:hover,
+    .dark-scope button.bg-ink:hover {
+      background-color: #60C1E5 !important;
+      color: #0B1626 !important;
+    }
+
+    /* Secondary hover pills & FAQ tabs */
+    .dark-scope .faq-tab[aria-selected="false"] {
+      background-color: #132842 !important;
+      color: #CBD5E1 !important;
+      border: 1px solid rgba(96, 193, 229, 0.18);
+    }
+
+    .dark-scope .faq-tab[aria-selected="false"]:hover {
+      background-color: #1B365D !important;
+      color: #FFFFFF !important;
+    }
+
+    .dark-scope .faq-tab[aria-selected="true"] {
+      background-color: #FFFFFF !important;
+      color: #0B1626 !important;
+    }
+
+    /* Borders & dividers on dark sections */
+    .dark-scope .border-black\/\[0\.06\],
+    .dark-scope .border-black\/\[0\.07\],
+    .dark-scope .border-black\/\[0\.08\],
+    .dark-scope .border-black\/\[0\.1\],
+    .dark-scope .border-black\/\[0\.12\],
+    .dark-scope .border-ink\/10,
+    .dark-scope .border-ink\/\[0\.08\],
+    .dark-scope .border-ink\/\[0\.07\] {
+      border-color: rgba(96, 193, 229, 0.16) !important;
+    }
+
+    /* Form inputs inside dark Contact card */
+    .dark-scope input,
+    .dark-scope select,
+    .dark-scope textarea {
+      background-color: #091426 !important;
+      border-color: rgba(96, 193, 229, 0.24) !important;
+      color: #F8FAFC !important;
+    }
+
+    .dark-scope input::placeholder,
+    .dark-scope textarea::placeholder {
+      color: #6E829C !important;
+    }
+
+    .dark-scope input:focus,
+    .dark-scope select:focus,
+    .dark-scope textarea:focus {
+      border-color: #60C1E5 !important;
+      box-shadow: 0 0 0 3px rgba(96, 193, 229, 0.18) !important;
+    }
+
+    /* Project card white frame border contrast against dark navy */
+    .dark-scope .project-flight-media {
+      border-color: rgba(255, 255, 255, 0.92) !important;
+      box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(96, 193, 229, 0.18) !important;
+    }
+
+    /* Quote word reveal unrevealed state on dark background */
+    .dark-scope .reveal-word {
+      color: rgba(226, 232, 240, 0.18);
+    }
+
+    /* ================================================================
+       LIGHT CARDS FLOATING OVER DARK MIDNIGHT NAVY SECTIONS
+    ================================================================= */
+    .dark-scope#skills .bento-card,
+    .dark-scope#activities article.activity-card,
+    .dark-scope#journey #journey-timeline article,
+    .dark-scope#about .editorial-grid,
+    .dark-scope#faq div.faq-item,
+    .dark-scope#faq .mt-10.rounded-full,
+    .dark-scope#contact .grid.sm\:grid-cols-3 > div,
+    .dark-scope#contact .grid.sm\:grid-cols-3 > a,
+    .dark-scope#contact .lg\:col-span-6.rounded-3xl:not(.group) {
+      background-color: #F6F9FD !important;
+      border-color: rgba(255, 255, 255, 0.90) !important;
+      box-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.48), 0 4px 16px -6px rgba(0, 90, 156, 0.14) !important;
+      color: #1B365D !important;
+    }
+
+    /* Clean dark-navy text polarity inside every light card */
+    .dark-scope#skills .bento-card .text-ink,
+    .dark-scope#skills .bento-card .text-ink\/85,
+    .dark-scope#activities article.activity-card .text-ink,
+    .dark-scope#activities article.activity-card .text-ink\/85,
+    .dark-scope#journey #journey-timeline article .text-ink,
+    .dark-scope#journey #journey-timeline article .text-ink\/80,
+    .dark-scope#journey #journey-timeline article .text-ink\/70,
+    .dark-scope#about .editorial-grid .text-ink,
+    .dark-scope#about .editorial-grid .text-ink\/80,
+    .dark-scope#faq div.faq-item .text-ink,
+    .dark-scope#faq .mt-10.rounded-full .text-ink,
+    .dark-scope#contact .grid.sm\:grid-cols-3 .text-ink,
+    .dark-scope#contact .lg\:col-span-6.rounded-3xl:not(.group) .text-ink {
+      color: #1B365D !important;
+    }
+
+    .dark-scope#skills .bento-card .text-muted,
+    .dark-scope#activities article.activity-card .text-muted,
+    .dark-scope#journey #journey-timeline article .text-muted,
+    .dark-scope#about .editorial-grid .text-muted,
+    .dark-scope#faq div.faq-item .text-muted,
+    .dark-scope#faq .mt-10.rounded-full .text-muted,
+    .dark-scope#contact .grid.sm\:grid-cols-3 .text-muted,
+    .dark-scope#contact .lg\:col-span-6.rounded-3xl:not(.group) .text-muted {
+      color: #4F627A !important;
+    }
+
+    .dark-scope#skills .bento-card .text-accent,
+    .dark-scope#activities article.activity-card .text-accent,
+    .dark-scope#journey #journey-timeline article .text-accent,
+    .dark-scope#about .editorial-grid .text-accent,
+    .dark-scope#faq div.faq-item .text-accent,
+    .dark-scope#faq .mt-10.rounded-full .text-accent,
+    .dark-scope#contact .grid.sm\:grid-cols-3 .group-hover\:text-accent,
+    .dark-scope#contact .lg\:col-span-6.rounded-3xl:not(.group) .text-accent {
+      color: #005A9C !important;
+    }
+
+    /* Soft ice inner pills/chips inside light cards */
+    .dark-scope#skills .bento-card .bg-surface,
+    .dark-scope#activities article.activity-card .bg-surface,
+    .dark-scope#journey #journey-timeline article .bg-surface,
+    .dark-scope#about .editorial-grid .bg-white\/85,
+    .dark-scope#faq div.faq-item code,
+    .dark-scope#contact .grid.sm\:grid-cols-3 .bg-white {
+      background-color: #E7EFF8 !important;
+      border-color: rgba(27, 54, 93, 0.10) !important;
+      color: #1B365D !important;
+    }
+
+    /* Light diagram stage boxes inside Bento & Activity cards */
+    .dark-scope#skills .bento-card > div:first-child,
+    .dark-scope#activities article.activity-card > div:first-child {
+      background-color: #E5EEF7 !important;
+      border-color: rgba(27, 54, 93, 0.08) !important;
+      background-image:
+        linear-gradient(to right, rgba(27, 54, 93, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(27, 54, 93, 0.055) 1px, transparent 1px) !important;
+    }
+
+    /* Restore crisp studio light glow inside About portrait card */
+    .dark-scope#about .editorial-grid {
+      background-color: #F6F9FD !important;
+      background-image:
+        linear-gradient(to right, rgba(27, 54, 93, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(27, 54, 93, 0.05) 1px, transparent 1px) !important;
+    }
+
+    .dark-scope#about .editorial-grid > div:first-child {
+      background: radial-gradient(460px circle at 28% 22%, rgba(255, 255, 255, 0.98), rgba(235, 243, 252, 0.65) 55%, rgba(96, 193, 229, 0.18) 100%) !important;
+    }
+
+    /* Restore light floating pills over light Activity, Project & Contact images */
+    .dark-scope#activities article.activity-card .bg-white\/90,
+    .dark-scope#contact .bg-white\/85,
+    .dark-scope .project-flight-media .bg-white\/90 {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-color: rgba(27, 54, 93, 0.10) !important;
+      color: #1B365D !important;
+    }
+
+    .dark-scope#contact .bg-white\/85 span {
+      color: #1B365D !important;
+    }
+
+    /* Restore crisp white mini-wireframes inside Bento 1 & 4 light cards */
+    .dark-scope#skills .bento-card .bento-float-1 {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-color: rgba(27, 54, 93, 0.10) !important;
+    }
+
+    .dark-scope#skills .bento-card .bento-float-2 {
+      background-color: #FFFFFF !important;
+      border-color: rgba(27, 54, 93, 0.12) !important;
+    }
+
+    .dark-scope#skills .bento-card .bento-step-1,
+    .dark-scope#skills .bento-card .bento-step-2 {
+      background-color: #FFFFFF !important;
+      border-color: rgba(27, 54, 93, 0.10) !important;
+    }
+
+    /* Primary navy buttons, icons & badges inside light cards */
+    .dark-scope#faq div.faq-item .faq-icon,
+    .dark-scope#faq .mt-10.rounded-full a.bg-ink,
+    .dark-scope#faq .mt-10.rounded-full span.bg-ink,
+    .dark-scope#contact .grid.sm\:grid-cols-3 span.bg-ink,
+    .dark-scope#contact .lg\:col-span-6.rounded-3xl:not(.group) button.bg-ink,
+    .dark-scope#contact .lg\:col-span-6.rounded-3xl:not(.group) #contact-reset-btn {
+      background-color: #1B365D !important;
+      color: #FFFFFF !important;
+    }
+
+    .dark-scope#faq .mt-10.rounded-full a.bg-ink:hover,
+    .dark-scope#contact .lg\:col-span-6.rounded-3xl:not(.group) button.bg-ink:hover,
+    .dark-scope#contact .grid.sm\:grid-cols-3 .group:hover span.bg-ink {
+      background-color: #005A9C !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Clean light inputs inside light Contact form card */
+    .dark-scope#contact input,
+    .dark-scope#contact select,
+    .dark-scope#contact textarea {
+      background-color: #FFFFFF !important;
+      border-color: rgba(27, 54, 93, 0.16) !important;
+      color: #1B365D !important;
+    }
+
+    .dark-scope#contact input::placeholder,
+    .dark-scope#contact textarea::placeholder {
+      color: #7D8FA6 !important;
+    }
+
+    .dark-scope#contact input:focus,
+    .dark-scope#contact select:focus,
+    .dark-scope#contact textarea:focus {
+      border-color: #005A9C !important;
+      box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.16) !important;
+    }
+
+    /* Crisp copy email button inside light Email card */
+    .dark-scope#contact [data-copy-email] {
+      background-color: #E7EFF8 !important;
+      border-color: rgba(27, 54, 93, 0.12) !important;
+      color: #1B365D !important;
+    }
+
+    .dark-scope#contact [data-copy-email]:hover {
+      background-color: #1B365D !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Contact success & error banners inside light card */
+    .dark-scope#contact-success .bg-emerald-50 {
+      background-color: #ECFDF5 !important;
+      border-color: #A7F3D0 !important;
+      color: #047857 !important;
+    }
+
+    .dark-scope#contact-error {
+      background-color: #FEF2F2 !important;
+      border-color: #FECACA !important;
+      color: #B91C1C !important;
+    }
+
+    /* Restore crisp deep navy SVG lines inside light Bento & Activity cards */
+    .dark-scope#skills svg path[stroke="#1B365D"],
+    .dark-scope#activities svg path[stroke="#1B365D"],
+    .dark-scope#activities svg line[stroke="#1B365D"],
+    .dark-scope#skills svg circle[stroke="#1B365D"] {
+      stroke: #1B365D;
+    }
+
+    /* Crisp border glow on light cards hover */
+    .dark-scope#journey-timeline article:hover,
+    .dark-scope#contact .grid.sm\:grid-cols-3 > a:hover,
+    .dark-scope#contact .grid.sm\:grid-cols-3 > div:hover {
+      border-color: #60C1E5 !important;
+    }
+
+    /* Keep Aarogya Club leadership banner rich Ocean-Blue gradient */
+    .dark-scope#activities > div > article {
+      border-color: rgba(96, 193, 229, 0.35) !important;
+    }
+
+    /* Contact fallback button */
+    .dark-scope#contact-mailto-fallback {
+      background-color: #FFFFFF !important;
+      border-color: rgba(27, 54, 93, 0.16) !important;
+      color: #1B365D !important;
+    }
+
+    /* Timeline static rail on dark section */
+    .dark-scope#journey-timeline > div:first-child {
+      background-color: rgba(96, 193, 229, 0.25) !important;
+    }
+
+    /* Activity arrow button hover on dark Projects section */
+    .dark-scope [data-open-project]:hover {
+      background-color: #60C1E5 !important;
+      color: #0B1626 !important;
+    }
+
+    /* Footer social buttons & giant wordmark */
+    footer.site-footer .footer-wordmark {
+      background-image: linear-gradient(180deg, #FFFFFF 0%, #DCEBFF 52%, #60C1E5 100%) !important;
+    }
+
+    /* Toast on dark body */
+    #toast {
+      background-color: #FFFFFF;
+      color: #0B1626;
+    }
+
+    /* Back-to-top button in footer */
+    footer.site-footer a[href="#home"] {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(96, 193, 229, 0.28) !important;
+      color: #FFFFFF !important;
+    }
+
+    footer.site-footer a[href="#home"]:hover {
+      background-color: #60C1E5 !important;
+      color: #0B1626 !important;
+    }
+
+    /* Reduced motion override on dark quote */
+    @media (prefers-reduced-motion: reduce) {
+      .dark-scope .reveal-word { color: #F8FAFC !important; }
     }
 
     /* Floating Navbar Menu Overlay */
@@ -546,7 +964,7 @@
   ================================================================= -->
   <header class="fixed top-4 sm:top-5 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
     <nav id="main-nav" aria-label="Primary navigation"
-      class="is-over-dark pointer-events-auto flex items-center justify-between gap-3 sm:gap-5 h-12 sm:h-14 pl-2 pr-2 rounded-full backdrop-blur-xl border shadow-pill min-w-[248px] sm:min-w-[280px] max-w-[96vw]">
+      class="pointer-events-auto flex items-center justify-between gap-3 sm:gap-5 h-12 sm:h-14 pl-2 pr-2 rounded-full backdrop-blur-xl border shadow-pill min-w-[248px] sm:min-w-[280px] max-w-[96vw]">
       <a href="#home" class="flex items-center gap-2.5 group focus-visible:rounded-full pr-1 shrink-0">
         <!-- Easy swap: replace inner span with <img src="/assets/avatar.jpg" alt="Aryan Shukla" class="w-full h-full object-cover" /> -->
         <span class="nav-avatar w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-ink text-white flex items-center justify-center text-[11px] sm:text-xs font-extrabold tracking-[-0.04em] shrink-0 overflow-hidden transition-all duration-300 group-hover:scale-105">
@@ -559,6 +977,7 @@
       <div id="nav-inline-links" class="hidden md:flex items-center gap-1 whitespace-nowrap">
         <a href="#projects" data-nav-section="projects" class="nav-inline-link px-3 py-1.5 rounded-full text-xs font-semibold text-ink/75 hover:text-ink hover:bg-surface transition-colors">Projects</a>
         <a href="#about" data-nav-section="about" class="nav-inline-link px-3 py-1.5 rounded-full text-xs font-semibold text-ink/75 hover:text-ink hover:bg-surface transition-colors">About</a>
+        <a href="#journey" data-nav-section="journey" class="nav-inline-link px-3 py-1.5 rounded-full text-xs font-semibold text-ink/75 hover:text-ink hover:bg-surface transition-colors">Journey</a>
         <a href="#skills" data-nav-section="skills" class="nav-inline-link px-3 py-1.5 rounded-full text-xs font-semibold text-ink/75 hover:text-ink hover:bg-surface transition-colors">Skills</a>
         <a href="#activities" data-nav-section="activities" class="nav-inline-link px-3 py-1.5 rounded-full text-xs font-semibold text-ink/75 hover:text-ink hover:bg-surface transition-colors">Activities</a>
         <a href="#faq" data-nav-section="faq" class="nav-inline-link px-3 py-1.5 rounded-full text-xs font-semibold text-ink/75 hover:text-ink hover:bg-surface transition-colors">FAQ</a>
@@ -582,13 +1001,14 @@
       <ul class="space-y-1">
         <li><a href="#home" class="menu-link block py-2 text-2xl font-bold tracking-[-0.03em] text-ink hover:text-accent" style="transition-delay: 40ms;">Home</a></li>
         <li><a href="#projects" class="menu-link block py-2 text-2xl font-bold tracking-[-0.03em] text-ink hover:text-accent" style="transition-delay: 70ms;">Projects</a></li>
-        <li><a href="#about" class="menu-link block py-2 text-2xl font-bold tracking-[-0.03em] text-ink hover:text-accent" style="transition-delay: 100ms;">About</a></li>
+        <li><a href="#about" class="menu-link block py-2 text-2xl font-bold tracking-[-0.03em] text-ink hover:text-accent" style="transition-delay: 95ms;">About</a></li>
+        <li><a href="#journey" class="menu-link block py-2 text-2xl font-bold tracking-[-0.03em] text-ink hover:text-accent" style="transition-delay: 120ms;">Journey</a></li>
         <li><a href="#skills" class="menu-link block py-2 text-2xl font-bold tracking-[-0.03em] text-ink hover:text-accent" style="transition-delay: 130ms;">Skills</a></li>
         <li><a href="#activities" class="menu-link block py-2 text-2xl font-bold tracking-[-0.03em] text-ink hover:text-accent" style="transition-delay: 160ms;">Activities</a></li>
         <li><a href="#faq" class="menu-link block py-2 text-2xl font-bold tracking-[-0.03em] text-ink hover:text-accent" style="transition-delay: 190ms;">FAQ</a></li>
         <li><a href="#contact" class="menu-link block py-2 text-2xl font-bold tracking-[-0.03em] text-ink hover:text-accent" style="transition-delay: 220ms;">Contact</a></li>
         <li class="pt-2 mt-2 border-t border-black/[0.08]">
-          <a href="/admin" class="menu-link flex items-center justify-between py-2 text-base font-semibold tracking-[-0.01em] text-muted hover:text-ink" style="transition-delay: 250ms;">
+          <a href="/admin" class="menu-link flex items-center justify-between py-2 text-base font-semibold tracking-[-0.01em] text-ink/80 hover:text-accent" style="transition-delay: 250ms;">
             <span>Admin Portal</span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
           </a>
@@ -608,12 +1028,12 @@
     ================================================================= -->
     <div id="hero-projects-stage" class="relative bg-canvas">
 
-      <!-- 3. HERO SECTION (DARK MIDNIGHT NAVY EDITORIAL SHADE) -->
+      <!-- 3. HERO SECTION (BRIGHT, LIGHT EDITORIAL SHADE) -->
       <section id="home" class="relative w-full">
-        <!-- Full-bleed dark backdrop positioned strictly behind content & flying cards -->
-        <div class="hero-dark-surface pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <div class="hero-dark-grid absolute inset-0"></div>
-          <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accentSky/30 to-transparent"></div>
+        <!-- Full-bleed light backdrop positioned strictly behind content & flying cards -->
+        <div class="hero-light-surface pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <div class="hero-light-grid absolute inset-0"></div>
+          <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink/15 to-transparent"></div>
         </div>
 
         <div class="relative max-w-6xl mx-auto px-6 sm:px-8 pt-28 sm:pt-36 lg:pt-40 pb-20 lg:pb-28 lg:min-h-[90vh] flex items-center">
@@ -621,29 +1041,29 @@
 
           <!-- Left Column: Intro Copy -->
           <div class="lg:col-span-6 relative z-20 space-y-6 sm:space-y-7">
-            <div class="hero-stagger inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-accentSky/35 shadow-sm" style="transition-delay: 60ms;">
+            <div class="hero-stagger inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-ink/10 shadow-sm" style="transition-delay: 60ms;">
               <span class="relative flex h-2 w-2">
-                <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-accentSky"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-accentSky"></span>
+                <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-accent"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
               </span>
-              <span class="text-xs font-semibold tracking-[-0.01em] text-white/95">Open to AI &amp; Full-Stack Roles</span>
+              <span class="text-xs font-semibold tracking-[-0.01em] text-ink">Open to AI &amp; Full-Stack Roles</span>
             </div>
 
-            <h1 class="hero-stagger text-[2.85rem] sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.045em] leading-[0.98] text-white" style="transition-delay: 140ms;">
+            <h1 class="hero-stagger text-[2.85rem] sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.045em] leading-[0.98] text-ink" style="transition-delay: 140ms;">
               Engineering ideas that actually ship.
             </h1>
 
-            <p class="hero-stagger font-body text-[15px] sm:text-[17px] leading-[1.65] text-slate-300 max-w-lg" style="transition-delay: 220ms;">
-              I'm <strong class="font-semibold text-white">Aryan Shukla</strong> — an Instrumentation &amp; Control Engineering student at NIT Jalandhar, Management Lead at Aarogya Club, and aspiring AI Engineer building full-stack web apps and automated workflows.
+            <p class="hero-stagger font-body text-[15px] sm:text-[17px] leading-[1.65] text-muted max-w-lg" style="transition-delay: 220ms;">
+              I'm <strong class="font-semibold text-ink">Aryan Shukla</strong> — an Instrumentation &amp; Control Engineering student at NIT Jalandhar, Management Lead at Aarogya Club, and aspiring AI Engineer building full-stack web apps and automated workflows.
             </p>
 
             <div class="hero-stagger flex flex-wrap items-center gap-3.5 pt-1" style="transition-delay: 300ms;">
-              <a href="#contact" class="inline-flex items-center gap-2.5 h-12 px-7 rounded-full bg-white text-inkDark text-sm font-semibold tracking-[-0.01em] shadow-pill hover:bg-accentSky hover:text-inkDark hover:-translate-y-0.5 transition-all">
+              <a href="#contact" class="inline-flex items-center gap-2.5 h-12 px-7 rounded-full bg-ink text-white text-sm font-semibold tracking-[-0.01em] shadow-pill hover:bg-accent hover:-translate-y-0.5 transition-all">
                 <span>Get in touch</span>
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
               </a>
-              <a href="#projects" class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-white/10 backdrop-blur-md border border-white/25 text-white text-sm font-semibold tracking-[-0.01em] hover:bg-white/20 transition-all">
-                View work
+              <a href="#projects" class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-white border border-ink/15 text-ink text-sm font-semibold tracking-[-0.01em] shadow-sm hover:bg-surface transition-all">
+                <span>View work</span>
               </a>
             </div>
           </div>
@@ -678,8 +1098,8 @@
         </div>
       </section>
 
-      <!-- 4. SELECTED PROJECTS GRID (Cards land here from the Hero Fan!) -->
-      <section id="projects" class="relative scroll-mt-24 max-w-6xl mx-auto px-6 sm:px-8 pt-12 lg:pt-20 pb-24 sm:pb-32">
+      <!-- 4. SELECTED PROJECTS GRID (Cards fly slowly here from the Light Hero Fan!) -->
+      <section id="projects" class="dark-scope relative scroll-mt-24 max-w-6xl mx-auto px-6 sm:px-8 pt-16 lg:pt-24 pb-24 sm:pb-32">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-14 fade-up">
           <div class="space-y-3 max-w-xl">
             <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-surface border border-black/[0.07] text-xs font-semibold tracking-[-0.01em] text-ink/80">
@@ -778,48 +1198,15 @@
     </div>
 
     <!-- ================================================================
-         5. HIGHLIGHT / QUOTE SECTION (SCROLL-LINKED WORD REVEAL)
+         5. ABOUT ME SECTION (2-COLUMN SPLIT)
     ================================================================= -->
-    <section id="quote" class="relative scroll-mt-24 py-24 sm:py-32 lg:py-36 border-y border-black/[0.06] bg-white">
-      <div class="max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-9">
-        <!-- 5-star editorial divider -->
-        <div class="inline-flex items-center gap-1.5 text-accent" aria-hidden="true">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.286 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.285-3.96a1 1 0 00-.364-1.118L2.05 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.96z"/></svg>
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.286 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.285-3.96a1 1 0 00-.364-1.118L2.05 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.96z"/></svg>
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.286 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.285-3.96a1 1 0 00-.364-1.118L2.05 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.96z"/></svg>
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.286 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.285-3.96a1 1 0 00-.364-1.118L2.05 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.96z"/></svg>
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.286 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.285-3.96a1 1 0 00-.364-1.118L2.05 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.96z"/></svg>
-        </div>
-
-        <blockquote id="scroll-reveal-quote"
-          class="text-2xl sm:text-4xl lg:text-[2.9rem] font-extrabold tracking-[-0.035em] leading-[1.18] max-w-3xl mx-auto"
-          data-quote="Good engineering isn't about complexity — it's about building clean, dependable systems that solve real problems and get sharper every single day.">
-          Good engineering isn't about complexity — it's about building clean, dependable systems that solve real problems and get sharper every single day.
-        </blockquote>
-
-        <div class="inline-flex items-center gap-3.5 pt-2">
-          <!-- Easy swap: replace inner span with <img src="/assets/avatar.jpg" alt="Aryan Shukla" class="w-full h-full object-cover" /> -->
-          <span class="w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center text-xs font-extrabold tracking-[-0.04em] overflow-hidden shrink-0">
-            AS
-          </span>
-          <div class="text-left">
-            <p class="text-sm font-bold tracking-[-0.015em] text-ink leading-tight">Aryan Shukla</p>
-            <p class="text-xs text-muted font-body leading-tight mt-0.5">Instrumentation &amp; Control · NIT Jalandhar</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         6. ABOUT SECTION (2-COLUMN SPLIT)
-    ================================================================= -->
-    <section id="about" class="relative scroll-mt-24 corner-glow-mid py-24 sm:py-32">
+    <section id="about" class="dark-scope relative scroll-mt-24 corner-glow-mid py-24 sm:py-32 bg-white border-t border-ink/[0.08]">
       <div class="max-w-6xl mx-auto px-6 sm:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
         <!-- Left Column -->
         <div class="lg:col-span-6 space-y-6 fade-up">
-          <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-surface border border-black/[0.07] text-xs font-semibold tracking-[-0.01em] text-ink/80">
-            About
+          <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-surface border border-ink/10 text-xs font-semibold tracking-[-0.01em] text-accent shadow-sm">
+            About Me
           </span>
 
           <h2 class="text-3xl sm:text-5xl font-extrabold tracking-[-0.04em] leading-[1.06]">
@@ -836,7 +1223,7 @@
             </p>
           </div>
 
-          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-black/[0.08] max-w-lg">
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-ink/10 max-w-lg">
             <div>
               <p class="text-base sm:text-lg font-extrabold tracking-[-0.03em] text-ink">NITJ</p>
               <p class="text-xs text-muted font-body mt-0.5">B.Tech ICE</p>
@@ -901,9 +1288,144 @@
     </section>
 
     <!-- ================================================================
+         6. MY JOURNEY & EDUCATION TIMELINE
+    ================================================================= -->
+    <section id="journey" class="dark-scope relative scroll-mt-24 corner-glow-mid py-24 sm:py-32 bg-canvas border-t border-ink/[0.08]">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left Column: Short Intro -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-5 fade-up">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-ink/10 text-xs font-semibold tracking-[-0.01em] text-accent shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-accentSky"></span>
+            My Journey &amp; Timeline
+          </span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-[-0.04em] leading-[1.06] text-ink">
+            My journey from school to engineering &amp; AI.
+          </h2>
+          <p class="font-body text-[15px] sm:text-base leading-[1.7] text-muted">
+            I'm <strong class="font-semibold text-ink">Aryan Shukla</strong>, an Instrumentation &amp; Control Engineering undergraduate at NIT Jalandhar who loves turning fundamentals into real, working software, circuits, and automated AI workflows.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-ink/10 text-xs font-semibold text-ink shadow-sm">KV No. 1 Amritsar</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-ink/10 text-xs font-semibold text-ink shadow-sm">NIT Jalandhar '29</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-ink text-white text-xs font-semibold shadow-sm">Building Daily</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Scroll-Animated Vertical Timeline -->
+        <div id="journey-timeline" class="lg:col-span-7 relative pl-9 sm:pl-12 space-y-7">
+          <!-- Static Track -->
+          <div class="absolute left-[11px] sm:left-[15px] top-3 bottom-3 w-[2px] rounded-full bg-ink/10"></div>
+          <!-- Animated Scroll Fill -->
+          <div id="journey-line-fill"
+            class="absolute left-[11px] sm:left-[15px] top-3 w-[2px] rounded-full transition-[height] duration-150 ease-out"
+            style="height: 22%; background: linear-gradient(180deg, #60C1E5 0%, #005A9C 55%, #1B365D 100%);">
+          </div>
+
+          <!-- Milestone 1: Currently -->
+          <article class="fade-up relative rounded-3xl bg-white border border-accent/25 shadow-card hover:shadow-cardHover p-6 sm:p-7 transition-all">
+            <span class="absolute -left-[34px] sm:-left-[42px] top-7 w-4 h-4 rounded-full bg-accentSky border-[3px] border-white ring-2 ring-accent shadow-sm"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-bold uppercase tracking-[0.1em] text-accent">2026 — Present</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent/10 text-[11px] font-semibold text-accent">
+                <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                Currently Doing
+              </span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-ink">
+              Full-Stack AI Engineering &amp; Web Builds
+            </h3>
+            <p class="font-body text-sm sm:text-[15px] leading-[1.65] text-muted mt-2">
+              Shipping full-stack apps with Node.js, Express 5, Supabase, and Vercel while following a disciplined daily AI track covering Python, LLM APIs, RAG pipelines, and tool-using agents — alongside core electronics projects like the Adaptive Light-Intensity Control &amp; Switching System.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-full bg-surface text-[11px] font-semibold text-ink">Python &amp; LLMs</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface text-[11px] font-semibold text-ink">Full-Stack Web</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface text-[11px] font-semibold text-ink">Automation</span>
+            </div>
+          </article>
+
+          <!-- Milestone 2: College -->
+          <article class="fade-up relative rounded-3xl bg-white border border-ink/10 shadow-card hover:shadow-cardHover p-6 sm:p-7 transition-all">
+            <span class="absolute -left-[34px] sm:-left-[42px] top-7 w-4 h-4 rounded-full bg-accent border-[3px] border-white ring-2 ring-ink/15 shadow-sm"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-bold uppercase tracking-[0.1em] text-ink/70">2025 — 2029</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface text-[11px] font-semibold text-ink/80">College</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-ink">
+              Dr. B. R. Ambedkar NIT Jalandhar
+            </h3>
+            <p class="font-body text-sm sm:text-[15px] leading-[1.65] text-muted mt-2">
+              Pursuing B.Tech in <strong class="font-semibold text-ink">Instrumentation &amp; Control Engineering</strong>. Beyond academics, serving as Management Lead at <strong class="font-semibold text-ink">Aarogya Club</strong>, training with the <strong class="font-semibold text-ink">Badminton Program</strong>, and active in the <strong class="font-semibold text-ink">Photography &amp; Movie Club</strong>.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-full bg-surface text-[11px] font-semibold text-ink">B.Tech ICE</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface text-[11px] font-semibold text-ink">Aarogya Lead</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface text-[11px] font-semibold text-ink">Badminton &amp; Film</span>
+            </div>
+          </article>
+
+          <!-- Milestone 3: Schooling -->
+          <article class="fade-up relative rounded-3xl bg-white border border-ink/10 shadow-card hover:shadow-cardHover p-6 sm:p-7 transition-all">
+            <span class="absolute -left-[34px] sm:-left-[42px] top-7 w-4 h-4 rounded-full bg-ink border-[3px] border-white ring-2 ring-ink/15 shadow-sm"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-bold uppercase tracking-[0.1em] text-muted">Alumnus</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface text-[11px] font-semibold text-ink/80">Schooling</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-ink">
+              Kendriya Vidyalaya No. 1, Amritsar Cantt
+            </h3>
+            <p class="font-body text-sm sm:text-[15px] leading-[1.65] text-muted mt-2">
+              Completed Senior Secondary schooling with <strong class="font-semibold text-ink">Computer Science, Mathematics, Physics, and Chemistry</strong> — building the analytical foundation and curiosity that launched my engineering and software journey.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-full bg-surface text-[11px] font-semibold text-ink">Computer Science</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface text-[11px] font-semibold text-ink">PCM</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface text-[11px] font-semibold text-ink">Amritsar</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. HIGHLIGHT / QUOTE SECTION (SCROLL-LINKED WORD REVEAL)
+    ================================================================= -->
+    <section id="quote" class="dark-scope relative scroll-mt-24 py-24 sm:py-32 lg:py-36 border-y border-black/[0.06] bg-white">
+      <div class="max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-9">
+        <!-- 5-star editorial divider -->
+        <div class="inline-flex items-center gap-1.5 text-accent" aria-hidden="true">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.286 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.285-3.96a1 1 0 00-.364-1.118L2.05 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.96z"/></svg>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.286 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.285-3.96a1 1 0 00-.364-1.118L2.05 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.96z"/></svg>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.286 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.285-3.96a1 1 0 00-.364-1.118L2.05 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.96z"/></svg>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.286 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.285-3.96a1 1 0 00-.364-1.118L2.05 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.96z"/></svg>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.286 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.285-3.96a1 1 0 00-.364-1.118L2.05 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.96z"/></svg>
+        </div>
+
+        <blockquote id="scroll-reveal-quote"
+          class="text-2xl sm:text-4xl lg:text-[2.9rem] font-extrabold tracking-[-0.035em] leading-[1.18] max-w-3xl mx-auto"
+          data-quote="Good engineering isn't about complexity — it's about building clean, dependable systems that solve real problems and get sharper every single day.">
+          Good engineering isn't about complexity — it's about building clean, dependable systems that solve real problems and get sharper every single day.
+        </blockquote>
+
+        <div class="inline-flex items-center gap-3.5 pt-2">
+          <!-- Easy swap: replace inner span with <img src="/assets/avatar.jpg" alt="Aryan Shukla" class="w-full h-full object-cover" /> -->
+          <span class="w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center text-xs font-extrabold tracking-[-0.04em] overflow-hidden shrink-0">
+            AS
+          </span>
+          <div class="text-left">
+            <p class="text-sm font-bold tracking-[-0.015em] text-ink leading-tight">Aryan Shukla</p>
+            <p class="text-xs text-muted font-body leading-tight mt-0.5">Instrumentation &amp; Control · NIT Jalandhar</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
          7. CAPABILITIES / "WHAT I BRING TO THE TABLE" (2x2 BENTO GRID)
     ================================================================= -->
-    <section id="skills" class="relative scroll-mt-24 py-24 sm:py-32 bg-white border-t border-black/[0.06]">
+    <section id="skills" class="dark-scope relative scroll-mt-24 py-24 sm:py-32 bg-white border-t border-black/[0.06]">
       <div class="max-w-6xl mx-auto px-6 sm:px-8">
         <div class="text-center max-w-2xl mx-auto space-y-5 mb-14 sm:mb-16 fade-up">
           <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-surface border border-black/[0.07] text-xs font-semibold tracking-[-0.01em] text-ink/80">
@@ -1061,7 +1583,7 @@
     <!-- ================================================================
          8. EXTRACURRICULAR ACTIVITIES (AAROGYA, BADMINTON & PHOTOGRAPHY)
     ================================================================= -->
-    <section id="activities" class="relative scroll-mt-24 corner-glow-mid py-24 sm:py-32 bg-canvas border-t border-ink/[0.08]">
+    <section id="activities" class="dark-scope relative scroll-mt-24 corner-glow-mid py-24 sm:py-32 bg-canvas border-t border-ink/[0.08]">
       <div class="max-w-6xl mx-auto px-6 sm:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-14 fade-up">
           <div class="space-y-3 max-w-xl">
@@ -1208,7 +1730,7 @@
     <!-- ================================================================
          9. INTERACTIVE FAQ ACCORDION SECTION
     ================================================================= -->
-    <section id="faq" class="relative scroll-mt-24 py-24 sm:py-32 bg-white border-t border-ink/[0.08]">
+    <section id="faq" class="dark-scope relative scroll-mt-24 py-24 sm:py-32 bg-white border-t border-ink/[0.08]">
       <div class="max-w-3xl mx-auto px-6 sm:px-8">
         <div class="text-center space-y-4 mb-10 sm:mb-12 fade-up">
           <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-surface border border-black/[0.07] text-xs font-semibold tracking-[-0.01em] text-ink/80">
@@ -1368,7 +1890,7 @@
     <!-- ================================================================
          9. CONTACT SECTION (WIRED TO EXISTING POST /api/messages)
     ================================================================= -->
-    <section id="contact" class="relative scroll-mt-24 py-24 sm:py-32 bg-white border-t border-black/[0.06]">
+    <section id="contact" class="dark-scope relative scroll-mt-24 py-24 sm:py-32 bg-white border-t border-black/[0.06]">
       <div class="max-w-6xl mx-auto px-6 sm:px-8">
         <div class="max-w-xl mb-10 space-y-3 fade-up">
           <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-surface border border-ink/10 text-xs font-semibold tracking-[-0.01em] text-accent">
@@ -1540,12 +2062,12 @@
   <!-- ================================================================
        10. GIANT WORDMARK FOOTER
   ================================================================= -->
-  <footer class="relative corner-glow-footer bg-canvas border-t border-black/[0.07] pt-16 sm:pt-24 pb-8 overflow-hidden">
+  <footer class="site-footer dark-scope relative corner-glow-footer bg-canvas border-t border-black/[0.07] pt-16 sm:pt-24 pb-8 overflow-hidden">
     <div class="max-w-7xl mx-auto px-5 sm:px-8">
       <!-- Massive edge-to-edge bold wordmark -->
       <div class="select-none pointer-events-none text-center -mx-2 sm:-mx-4 pb-10 sm:pb-14">
-        <p class="font-extrabold tracking-[-0.065em] leading-[0.82] bg-clip-text text-transparent"
-           style="font-size: clamp(4.8rem, 23vw, 21.5rem); background-image: linear-gradient(180deg, #0F2340 0%, #1B365D 55%, #005A9C 100%);">
+        <p class="footer-wordmark font-extrabold tracking-[-0.065em] leading-[0.82] bg-clip-text text-transparent"
+           style="font-size: clamp(4.8rem, 23vw, 21.5rem); background-image: linear-gradient(180deg, #FFFFFF 0%, #DCEBFF 52%, #60C1E5 100%);">
           Shukla
         </p>
       </div>
@@ -1741,7 +2263,7 @@
           };
         });
 
-        // Compute scroll range from top of page to when Projects heading settles nicely (wider & slower)
+        // Compute wider, slower scroll range from top of page to when Projects settles
         const projectsSection = document.getElementById('projects');
         if (projectsSection) {
           const rect = projectsSection.getBoundingClientRect();
@@ -1769,7 +2291,8 @@
         mainNav.classList.toggle('is-expanded', expanded);
 
         const heroBottom = homeSection ? homeSection.offsetHeight - 68 : 680;
-        mainNav.classList.toggle('is-over-dark', y < heroBottom);
+        // Navbar is light over the bright Hero, and switches to dark-frosted over the dark rest of page!
+        mainNav.classList.toggle('is-over-dark', y >= heroBottom);
 
         // Highlight active section inside expanded navbar
         let activeId = '';
@@ -1848,7 +2371,16 @@
           applyCardFlight(smoothP);
         }
 
-        // B. Quote Word-by-Word Reveal
+        // B. Journey Vertical Timeline Progress Fill
+        const timelineEl = document.getElementById('journey-timeline');
+        const timelineFill = document.getElementById('journey-line-fill');
+        if (timelineEl && timelineFill && !prefersReducedMotion) {
+          const tRect = timelineEl.getBoundingClientRect();
+          const tProgress = Math.min(1, Math.max(0.14, (window.innerHeight * 0.68 - tRect.top) / Math.max(1, tRect.height)));
+          timelineFill.style.height = Math.round(tProgress * 96) + '%';
+        }
+
+        // C. Quote Word-by-Word Reveal
         if (quoteEl && quoteWords.length > 0 && !prefersReducedMotion) {
           const rect = quoteEl.getBoundingClientRect();
           const vh = window.innerHeight;
@@ -1856,10 +2388,10 @@
           const activeCount = Math.round(progress * quoteWords.length);
           for (let i = 0; i < quoteWords.length; i++) {
             const wordProgress = Math.min(1, Math.max(0, (progress * quoteWords.length - i)));
-            const alpha = 0.16 + 0.84 * wordProgress;
+            const alpha = 0.20 + 0.80 * wordProgress;
             quoteWords[i].style.color = i <= activeCount
-              ? `rgba(27, 54, 93, ${alpha.toFixed(2)})`
-              : 'rgba(27, 54, 93, 0.18)';
+              ? `rgba(248, 250, 252, ${alpha.toFixed(2)})`
+              : 'rgba(226, 232, 240, 0.18)';
           }
         }
       }
