@@ -691,9 +691,10 @@
     /* Restore light floating pills over light Activity, Project & Contact images */
     .dark-scope#activities article.activity-card .bg-white\/90,
     .dark-scope#contact .bg-white\/85,
-    .dark-scope .project-flight-media .bg-white\/90 {
-      background-color: rgba(255, 255, 255, 0.92) !important;
-      border-color: rgba(27, 54, 93, 0.10) !important;
+    .dark-scope .project-flight-media .bg-white\/90,
+    .dark-scope .project-flight-media .bg-white\/95 {
+      background-color: rgba(255, 255, 255, 0.95) !important;
+      border-color: rgba(27, 54, 93, 0.12) !important;
       color: #1B365D !important;
     }
 
@@ -892,19 +893,35 @@
       opacity: 1;
     }
 
-    /* Scroll-driven unstacking cards */
+    /* Scroll-driven unstacking cards (GPU-composited, zero conflicting transitions) */
     .project-flight-card {
-      will-change: transform;
       transform-origin: center center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      contain: layout style;
+    }
+
+    .project-flight-card.is-flying {
+      will-change: transform;
+    }
+
+    .project-flight-card.is-flying .project-card-meta {
+      will-change: opacity, transform;
+    }
+
+    .project-flight-card.is-flying img {
+      transition: none !important;
+      pointer-events: none;
     }
 
     .project-flight-media {
-      transition: border-width 0.35s ease, box-shadow 0.35s ease, border-radius 0.35s ease;
       transform-origin: center center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
     .project-card-meta {
-      will-change: opacity, transform;
+      backface-visibility: hidden;
     }
 
     @media (min-width: 1024px) {
@@ -1144,8 +1161,8 @@
     <div class="rail-capsule relative flex flex-col items-center gap-3 py-3.5 px-2.5 rounded-full backdrop-blur-2xl border">
       <!-- Vertical Progress Track & Glowing Fill -->
       <div class="pointer-events-none absolute top-3.5 bottom-3.5 left-1/2 -translate-x-1/2 w-[2px] rounded-full bg-current opacity-10"></div>
-      <div id="side-rail-fill" class="pointer-events-none absolute top-3.5 left-1/2 -translate-x-1/2 w-[2px] rounded-full"
-        style="height: 0%; background: linear-gradient(180deg, #60C1E5 0%, #005A9C 100%); box-shadow: 0 0 10px rgba(96, 193, 229, 0.7);"></div>
+      <div id="side-rail-fill" class="pointer-events-none absolute top-3.5 bottom-3.5 left-1/2 -translate-x-1/2 w-[2px] rounded-full"
+        style="transform-origin: top center; transform: scaleY(0); background: linear-gradient(180deg, #60C1E5 0%, #005A9C 100%); box-shadow: 0 0 10px rgba(96, 193, 229, 0.7); will-change: transform;"></div>
 
       <a href="#home" data-rail-section="home" aria-label="Jump to Home" class="rail-link is-active relative flex items-center justify-center w-4 h-4 rounded-full">
         <span class="rail-dot w-2 h-2 rounded-full"></span>
@@ -1283,7 +1300,7 @@
             <div class="project-flight-media relative aspect-[4/3] rounded-3xl overflow-hidden bg-surface border-[6px] border-white shadow-heroCard">
               <img src="/assets/project-portfolio.jpg" alt="aryanWeb Vercel and Supabase full-stack portfolio interface preview" loading="eager"
                 class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-black/[0.06] text-[11px] font-semibold tracking-[-0.01em] text-ink shadow-sm">
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 border border-black/[0.06] text-[11px] font-semibold tracking-[-0.01em] text-ink shadow-sm">
                 Full-Stack
               </span>
             </div>
@@ -1308,7 +1325,7 @@
             <div class="project-flight-media relative aspect-[4/3] rounded-3xl overflow-hidden bg-surface border-[6px] border-white shadow-heroCard">
               <img src="/assets/project-ldr.svg" alt="Adaptive Light-Intensity Control and Switching System LDR circuit illustration" loading="eager"
                 class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-black/[0.06] text-[11px] font-semibold tracking-[-0.01em] text-ink shadow-sm">
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 border border-black/[0.06] text-[11px] font-semibold tracking-[-0.01em] text-ink shadow-sm">
                 Core Eng
               </span>
             </div>
@@ -1333,7 +1350,7 @@
             <div class="project-flight-media relative aspect-[4/3] rounded-3xl overflow-hidden bg-surface border-[6px] border-white shadow-heroCard">
               <img src="/assets/project-ai.jpg" alt="AI engineering and workflow automation node diagram preview" loading="eager"
                 class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-black/[0.06] text-[11px] font-semibold tracking-[-0.01em] text-ink shadow-sm">
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 border border-black/[0.06] text-[11px] font-semibold tracking-[-0.01em] text-ink shadow-sm">
                 AI / Automation
               </span>
             </div>
@@ -1478,8 +1495,8 @@
           <div class="absolute left-[11px] sm:left-[15px] top-3 bottom-3 w-[2px] rounded-full bg-ink/10"></div>
           <!-- Animated Scroll Fill -->
           <div id="journey-line-fill"
-            class="absolute left-[11px] sm:left-[15px] top-3 w-[2px] rounded-full transition-[height] duration-150 ease-out"
-            style="height: 22%; background: linear-gradient(180deg, #60C1E5 0%, #005A9C 55%, #1B365D 100%);">
+            class="absolute left-[11px] sm:left-[15px] top-3 bottom-3 w-[2px] rounded-full"
+            style="transform-origin: top center; transform: scaleY(0.2); background: linear-gradient(180deg, #60C1E5 0%, #005A9C 55%, #1B365D 100%); will-change: transform;">
           </div>
 
           <!-- Milestone 1: Currently -->
@@ -2374,37 +2391,112 @@
       setInterval(tickClock, 15000);
 
       // ---------------------------------------------------------
-      // 4. Scroll-Driven Unstack: Hero Fan -> 3-Column Grid
+      // 4. Scroll-Driven Unstack: Hero Fan -> 3-Column Grid (Zero Layout Thrash)
       // ---------------------------------------------------------
       const stageEl = document.getElementById('hero-projects-stage');
       const fanAnchor = document.getElementById('hero-fan-anchor');
       const gridCards = Array.from(document.querySelectorAll('#projects-grid .project-flight-card'));
+      const cardMetas = gridCards.map((c) => c.querySelector('.project-card-meta'));
+      const cardStackedState = gridCards.map(() => null);
+      const cardZState = gridCards.map(() => null);
+      const cardMetaVisible = gridCards.map(() => null);
       const fanAngles = [-9, 4, -2];
       const fanZ = [10, 20, 30];
       let cachedDeltas = [];
       let scrollStart = 0;
-      let scrollEnd = 480;
+      let scrollEnd = 540;
+
+      // Cached layout geometry so scroll/rAF frames perform ZERO DOM layout reads
+      const mainNav = document.getElementById('main-nav');
+      const homeSection = document.getElementById('home');
+      const inlineNavLinks = Array.from(document.querySelectorAll('.nav-inline-link[data-nav-section]'));
+      const trackedSections = inlineNavLinks
+        .map((link) => document.getElementById(link.getAttribute('data-nav-section')))
+        .filter(Boolean);
+
+      const sideRail = document.getElementById('side-scroll-rail');
+      const sideRailFill = document.getElementById('side-rail-fill');
+      const sideRailPct = document.getElementById('side-rail-pct');
+      const railLinks = Array.from(document.querySelectorAll('.rail-link[data-rail-section]'));
+      const railSections = railLinks
+        .map((link) => document.getElementById(link.getAttribute('data-rail-section')))
+        .filter(Boolean);
+
+      const timelineEl = document.getElementById('journey-timeline');
+      const timelineFill = document.getElementById('journey-line-fill');
+      const quoteEl = document.getElementById('scroll-reveal-quote');
+      let quoteWords = [];
+      let quoteWordAlpha = [];
+      if (quoteEl) {
+        const text = (quoteEl.getAttribute('data-quote') || quoteEl.textContent || '').trim();
+        quoteEl.textContent = '';
+        quoteWords = text.split(/\s+/).map((word, idx, arr) => {
+          const span = document.createElement('span');
+          span.className = 'reveal-word';
+          span.textContent = idx < arr.length - 1 ? word + ' ' : word;
+          quoteEl.appendChild(span);
+          return span;
+        });
+        quoteWordAlpha = quoteWords.map(() => -1);
+      }
+
+      let layoutCache = {
+        heroBottom: 680,
+        maxScroll: 1,
+        vh: window.innerHeight,
+        trackedTops: [],
+        railTops: [],
+        timelineTop: 0,
+        timelineHeight: 1,
+        quoteTop: 0,
+        quoteHeight: 1,
+      };
+
+      function refreshLayoutCache() {
+        const sy = window.scrollY;
+        layoutCache.vh = window.innerHeight;
+        layoutCache.heroBottom = homeSection ? homeSection.offsetHeight - 68 : 680;
+        layoutCache.maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        layoutCache.trackedTops = trackedSections.map((sec) => sec.offsetTop);
+        layoutCache.railTops = railSections.map((sec) => sec.offsetTop);
+        if (timelineEl) {
+          const r = timelineEl.getBoundingClientRect();
+          layoutCache.timelineTop = r.top + sy;
+          layoutCache.timelineHeight = Math.max(1, r.height);
+        }
+        if (quoteEl) {
+          const r = quoteEl.getBoundingClientRect();
+          layoutCache.quoteTop = r.top + sy;
+          layoutCache.quoteHeight = Math.max(1, r.height);
+        }
+      }
 
       function measureFlightGeometry() {
+        refreshLayoutCache();
+
         if (!fanAnchor || window.innerWidth < 1024 || prefersReducedMotion) {
-          gridCards.forEach((card) => {
+          gridCards.forEach((card, i) => {
             card.style.transform = '';
             card.style.zIndex = '';
             card.classList.remove('is-stacked');
-            const meta = card.querySelector('.project-card-meta');
+            cardStackedState[i] = false;
+            cardZState[i] = '';
+            const meta = cardMetas[i];
             if (meta) {
               meta.style.opacity = '';
               meta.style.transform = '';
+              meta.style.pointerEvents = '';
             }
           });
           cachedDeltas = [];
           return;
         }
 
-        // Clear transforms to measure true natural layout positions
+        // Temporarily clear transforms only during resize/load measurement
         gridCards.forEach((card) => {
           card.style.transform = 'none';
           card.style.zIndex = '';
+          cardZState[gridCards.indexOf(card)] = '';
         });
 
         const slots = fanAnchor.querySelectorAll('[data-fan-slot]');
@@ -2423,185 +2515,194 @@
           };
         });
 
-        // Compute wider, slower scroll range from top of page to when Projects settles
         const projectsSection = document.getElementById('projects');
         if (projectsSection) {
           const rect = projectsSection.getBoundingClientRect();
           const pageTop = rect.top + window.scrollY;
           scrollStart = 0;
-          scrollEnd = Math.max(540, pageTop - window.innerHeight * 0.14);
+          // Generous, unhurried scroll travel so cards glide steadily without dropping too fast
+          scrollEnd = Math.max(580, pageTop - window.innerHeight * 0.10);
         }
       }
 
-      function easeInOutCubic(t) {
-        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      // Balanced gentle ease: responds immediately at pixel 1, steady calm speed, soft cushioned landing
+      function easeCrispOut(x) {
+        if (x <= 0) return 0;
+        if (x >= 1) return 1;
+        const smoothstep = x * x * (3 - 2 * x);
+        return 0.35 * x + 0.65 * smoothstep;
       }
 
-      // Smooth navbar state helpers
-      const mainNav = document.getElementById('main-nav');
-      const homeSection = document.getElementById('home');
-      const inlineNavLinks = Array.from(document.querySelectorAll('.nav-inline-link[data-nav-section]'));
-      const trackedSections = inlineNavLinks
-        .map((link) => document.getElementById(link.getAttribute('data-nav-section')))
-        .filter(Boolean);
+      let lastExpanded = null;
+      let lastOverDark = null;
+      let lastActiveNav = null;
+      let lastRailActive = null;
+      let lastPct = -1;
 
-      // Right-side floating scroll rail refs
-      const sideRail = document.getElementById('side-scroll-rail');
-      const sideRailFill = document.getElementById('side-rail-fill');
-      const sideRailPct = document.getElementById('side-rail-pct');
-      const railLinks = Array.from(document.querySelectorAll('.rail-link[data-rail-section]'));
-      const railSections = railLinks
-        .map((link) => document.getElementById(link.getAttribute('data-rail-section')))
-        .filter(Boolean);
+      function updateChromeOnScroll(y) {
+        // Navbar expand + dark/light glass switch (only touch DOM when state changes)
+        if (mainNav) {
+          const expanded = y > 120;
+          if (expanded !== lastExpanded) {
+            lastExpanded = expanded;
+            mainNav.classList.toggle('is-expanded', expanded);
+          }
+          const overDark = y >= layoutCache.heroBottom;
+          if (overDark !== lastOverDark) {
+            lastOverDark = overDark;
+            mainNav.classList.toggle('is-over-dark', overDark);
+            if (sideRail) sideRail.classList.toggle('is-over-dark', overDark);
+          }
 
-      function updateNavbarState(y) {
-        if (!mainNav) return;
-        const expanded = y > 120;
-        mainNav.classList.toggle('is-expanded', expanded);
+          let activeId = '';
+          const marker = y + layoutCache.vh * 0.28;
+          for (let i = 0; i < layoutCache.trackedTops.length; i++) {
+            if (layoutCache.trackedTops[i] <= marker) activeId = trackedSections[i].id;
+          }
+          if (activeId !== lastActiveNav) {
+            lastActiveNav = activeId;
+            inlineNavLinks.forEach((link) => {
+              link.classList.toggle('is-active', link.getAttribute('data-nav-section') === activeId);
+            });
+          }
+        }
 
-        const heroBottom = homeSection ? homeSection.offsetHeight - 68 : 680;
-        const overDark = y >= heroBottom;
-        // Navbar is light over the bright Hero, and switches to dark-frosted over the dark rest of page!
-        mainNav.classList.toggle('is-over-dark', overDark);
-
-        // Highlight active section inside expanded navbar
-        let activeId = '';
-        const marker = y + window.innerHeight * 0.28;
-        trackedSections.forEach((sec) => {
-          if (sec.offsetTop <= marker) activeId = sec.id;
-        });
-        inlineNavLinks.forEach((link) => {
-          link.classList.toggle('is-active', link.getAttribute('data-nav-section') === activeId);
-        });
-
-        // Update floating right-side scroll progress rail
+        // Right-side floating scroll rail (GPU scaleY, zero layout reads)
         if (sideRail) {
-          sideRail.classList.toggle('is-over-dark', overDark);
-          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          const pct = Math.min(100, Math.max(0, (y / maxScroll) * 100));
-          if (sideRailFill) sideRailFill.style.height = (pct * 0.87).toFixed(1) + '%';
-          if (sideRailPct) sideRailPct.textContent = Math.round(pct) + '%';
+          const ratio = Math.min(1, Math.max(0, y / layoutCache.maxScroll));
+          if (sideRailFill) sideRailFill.style.transform = `scaleY(${ratio.toFixed(4)})`;
+          const pct = Math.round(ratio * 100);
+          if (pct !== lastPct) {
+            lastPct = pct;
+            if (sideRailPct) sideRailPct.textContent = pct + '%';
+          }
 
           let railActive = 'home';
-          const railMarker = y + window.innerHeight * 0.35;
-          railSections.forEach((sec) => {
-            if (sec.offsetTop <= railMarker) railActive = sec.id;
-          });
-          railLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('data-rail-section') === railActive);
-          });
+          const railMarker = y + layoutCache.vh * 0.35;
+          for (let i = 0; i < layoutCache.railTops.length; i++) {
+            if (layoutCache.railTops[i] <= railMarker) railActive = railSections[i].id;
+          }
+          if (railActive !== lastRailActive) {
+            lastRailActive = railActive;
+            railLinks.forEach((link) => {
+              link.classList.toggle('is-active', link.getAttribute('data-rail-section') === railActive);
+            });
+          }
+        }
+
+        // Journey Vertical Timeline Progress Fill (GPU scaleY)
+        if (timelineEl && timelineFill && !prefersReducedMotion) {
+          const topRelative = layoutCache.timelineTop - y;
+          const tProgress = Math.min(1, Math.max(0.14, (layoutCache.vh * 0.68 - topRelative) / layoutCache.timelineHeight));
+          timelineFill.style.transform = `scaleY(${tProgress.toFixed(4)})`;
+        }
+
+        // Quote Word-by-Word Reveal (only update words whose rounded alpha changed)
+        if (quoteEl && quoteWords.length > 0 && !prefersReducedMotion) {
+          const topRelative = layoutCache.quoteTop - y;
+          if (topRelative < layoutCache.vh + 120 && topRelative + layoutCache.quoteHeight > -120) {
+            const progress = Math.min(1, Math.max(0, (layoutCache.vh * 0.84 - topRelative) / (layoutCache.vh * 0.56 + layoutCache.quoteHeight * 0.35)));
+            const scaled = progress * quoteWords.length;
+            const activeCount = Math.round(scaled);
+            for (let i = 0; i < quoteWords.length; i++) {
+              const alpha = i <= activeCount
+                ? Math.round((0.20 + 0.80 * Math.min(1, Math.max(0, scaled - i))) * 50) / 50
+                : 0.18;
+              if (alpha !== quoteWordAlpha[i]) {
+                quoteWordAlpha[i] = alpha;
+                quoteWords[i].style.color = alpha === 0.18
+                  ? 'rgba(226, 232, 240, 0.18)'
+                  : `rgba(248, 250, 252, ${alpha.toFixed(2)})`;
+              }
+            }
+          }
         }
       }
 
-      // ---------------------------------------------------------
-      // 5. Scroll-Linked Word Reveal for Quote Section
-      // ---------------------------------------------------------
-      const quoteEl = document.getElementById('scroll-reveal-quote');
-      let quoteWords = [];
-      if (quoteEl) {
-        const text = (quoteEl.getAttribute('data-quote') || quoteEl.textContent || '').trim();
-        quoteEl.textContent = '';
-        quoteWords = text.split(/\s+/).map((word, idx, arr) => {
-          const span = document.createElement('span');
-          span.className = 'reveal-word';
-          span.textContent = idx < arr.length - 1 ? word + ' ' : word;
-          quoteEl.appendChild(span);
-          return span;
-        });
-      }
-
-      let smoothP = 0;
-      let targetP = 0;
-      let rafId = null;
+      // Direct 1:1 scroll-synced GPU card flight (ZERO damping lag!)
+      const cardFlyingState = gridCards.map(() => null);
+      let scrollRafId = null;
 
       function applyCardFlight(rawProgress) {
         if (cachedDeltas.length !== gridCards.length || window.innerWidth < 1024 || prefersReducedMotion) return;
-        const p = easeInOutCubic(rawProgress);
+        const p = easeCrispOut(rawProgress);
         const inv = 1 - p;
+        const isFlying = rawProgress > 0.001 && rawProgress < 0.999;
+        const stacked = rawProgress < 0.28;
+        const metaP = p <= 0.55 ? 0 : Math.min(1, (p - 0.55) / 0.40);
+        const metaInteractive = metaP > 0.5;
 
-        gridCards.forEach((card, i) => {
+        for (let i = 0; i < gridCards.length; i++) {
+          const card = gridCards[i];
           const d = cachedDeltas[i];
-          const tx = d.dx * inv;
-          const ty = d.dy * inv;
-          const scale = d.sx + (1 - d.sx) * p;
-          const rot = d.rot * inv;
-          card.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-          card.style.zIndex = p < 0.94 ? String(d.z) : '';
-          card.classList.toggle('is-stacked', p < 0.4);
-
-          const meta = card.querySelector('.project-card-meta');
-          if (meta) {
-            const metaP = Math.min(1, Math.max(0, (p - 0.62) / 0.34));
-            meta.style.opacity = metaP.toFixed(3);
-            meta.style.transform = `translateY(${((1 - metaP) * 16).toFixed(1)}px)`;
-            meta.style.pointerEvents = metaP > 0.5 ? 'auto' : 'none';
+          if (rawProgress >= 0.999) {
+            card.style.transform = 'translate3d(0,0,0)';
+          } else {
+            const tx = d.dx * inv;
+            const ty = d.dy * inv;
+            const scale = d.sx + (1 - d.sx) * p;
+            const rot = d.rot * inv;
+            card.style.transform = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
           }
-        });
+
+          if (isFlying !== cardFlyingState[i]) {
+            cardFlyingState[i] = isFlying;
+            card.classList.toggle('is-flying', isFlying);
+          }
+
+          const nextZ = rawProgress < 0.97 ? String(d.z) : '';
+          if (nextZ !== cardZState[i]) {
+            cardZState[i] = nextZ;
+            card.style.zIndex = nextZ;
+          }
+          if (stacked !== cardStackedState[i]) {
+            cardStackedState[i] = stacked;
+            card.classList.toggle('is-stacked', stacked);
+          }
+
+          const meta = cardMetas[i];
+          if (meta) {
+            meta.style.opacity = metaP.toFixed(3);
+            meta.style.transform = `translate3d(0,${((1 - metaP) * 14).toFixed(1)}px,0)`;
+            if (metaInteractive !== cardMetaVisible[i]) {
+              cardMetaVisible[i] = metaInteractive;
+              meta.style.pointerEvents = metaInteractive ? 'auto' : 'none';
+            }
+          }
+        }
       }
 
-      function stepScrollAnimations() {
-        rafId = null;
+      function handleScrollFrame() {
+        scrollRafId = null;
         const y = window.scrollY;
-
-        // Navbar expand + dark/light glass switch + active link
-        updateNavbarState(y);
-
-        // A. Hero Fan -> Grid Unstack with gentle inertia lerp (slower, smoother glide)
+        updateChromeOnScroll(y);
         if (cachedDeltas.length === gridCards.length && window.innerWidth >= 1024 && !prefersReducedMotion) {
-          targetP = Math.min(1, Math.max(0, (y - scrollStart) / Math.max(1, scrollEnd - scrollStart)));
-          const diff = targetP - smoothP;
-          if (Math.abs(diff) < 0.0008) {
-            smoothP = targetP;
-          } else {
-            smoothP += diff * 0.085;
-            rafId = requestAnimationFrame(stepScrollAnimations);
-          }
-          applyCardFlight(smoothP);
-        }
-
-        // B. Journey Vertical Timeline Progress Fill
-        const timelineEl = document.getElementById('journey-timeline');
-        const timelineFill = document.getElementById('journey-line-fill');
-        if (timelineEl && timelineFill && !prefersReducedMotion) {
-          const tRect = timelineEl.getBoundingClientRect();
-          const tProgress = Math.min(1, Math.max(0.14, (window.innerHeight * 0.68 - tRect.top) / Math.max(1, tRect.height)));
-          timelineFill.style.height = Math.round(tProgress * 96) + '%';
-        }
-
-        // C. Quote Word-by-Word Reveal
-        if (quoteEl && quoteWords.length > 0 && !prefersReducedMotion) {
-          const rect = quoteEl.getBoundingClientRect();
-          const vh = window.innerHeight;
-          const progress = Math.min(1, Math.max(0, (vh * 0.84 - rect.top) / (vh * 0.56 + rect.height * 0.35)));
-          const activeCount = Math.round(progress * quoteWords.length);
-          for (let i = 0; i < quoteWords.length; i++) {
-            const wordProgress = Math.min(1, Math.max(0, (progress * quoteWords.length - i)));
-            const alpha = 0.20 + 0.80 * wordProgress;
-            quoteWords[i].style.color = i <= activeCount
-              ? `rgba(248, 250, 252, ${alpha.toFixed(2)})`
-              : 'rgba(226, 232, 240, 0.18)';
-          }
+          const rawP = Math.min(1, Math.max(0, (y - scrollStart) / Math.max(1, scrollEnd - scrollStart)));
+          applyCardFlight(rawP);
         }
       }
 
       function updateScrollAnimations() {
-        targetP = Math.min(1, Math.max(0, (window.scrollY - scrollStart) / Math.max(1, scrollEnd - scrollStart)));
-        smoothP = targetP;
-        updateNavbarState(window.scrollY);
-        applyCardFlight(smoothP);
-        stepScrollAnimations();
+        const y = window.scrollY;
+        updateChromeOnScroll(y);
+        const rawP = Math.min(1, Math.max(0, (y - scrollStart) / Math.max(1, scrollEnd - scrollStart)));
+        applyCardFlight(rawP);
       }
 
       function onScroll() {
-        if (rafId === null) {
-          rafId = requestAnimationFrame(stepScrollAnimations);
+        if (scrollRafId === null) {
+          scrollRafId = requestAnimationFrame(handleScrollFrame);
         }
       }
 
       window.addEventListener('scroll', onScroll, { passive: true });
+      let resizeTimer = null;
       window.addEventListener('resize', () => {
-        measureFlightGeometry();
-        updateScrollAnimations();
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          measureFlightGeometry();
+          updateScrollAnimations();
+        }, 120);
       });
 
       // Measure cleanly after fonts & initial paint settle
