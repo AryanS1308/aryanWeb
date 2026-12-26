@@ -1,25 +1,56 @@
 const path = require('node:path');
 const express = require('express');
+const helmet = require('helmet');
 const db = require('./server/db');
 const auth = require('./server/auth');
 
 const app = express();
 const ROOT_DIR = __dirname;
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const isProd = auth.IS_SERVERLESS || process.env.NODE_ENV === 'production';
 
-// Hide Express fingerprint
-app.disable('x-powered-by');
 if (auth.IS_SERVERLESS) {
   app.set('trust proxy', 1);
 }
 app.use(express.json({ limit: '100kb' }));
 
-// Security headers
+// Security headers via Helmet
+app.use(
+  helmet({
+    frameguard: { action: 'deny' },
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+    hsts: isProd ? { maxAge: 31536000, includeSubDomains: true } : false,
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        baseUri: ["'self'"],
+        connectSrc: ["'self'"],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+        formAction: ["'self'"],
+        frameAncestors: ["'none'"],
+        frameSrc: ["'none'"],
+        imgSrc: ["'self'", 'data:'],
+        objectSrc: ["'none'"],
+        scriptSrc: ["'self'"],
+        scriptSrcAttr: ["'none'"],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+        upgradeInsecureRequests: isProd ? [] : null,
+      },
+    },
+  })
+);
+
+// Additional security, indexing, and cache-control headers
 app.use((req, res, next) => {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (
+    req.path === '/admin' ||
+    req.path.startsWith('/admin/') ||
+    req.path === '/admin.html' ||
+    req.path.startsWith('/api/')
+  ) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
   if (req.path.startsWith('/api/')) {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     res.setHeader('Pragma', 'no-cache');
@@ -554,9 +585,38 @@ app.get('/sitemap.xml', (req, res) => {
   res.type('application/xml').sendFile(path.join(PUBLIC_DIR, 'sitemap.xml'));
 });
 
+app.get('/styles.css', (req, res) => {
+  res.type('text/css').sendFile(path.join(PUBLIC_DIR, 'styles.css'));
+});
+
+app.get('/admin.css', (req, res) => {
+  res.type('text/css').sendFile(path.join(PUBLIC_DIR, 'admin.css'));
+});
+
+app.get('/app.js', (req, res) => {
+  res.type('application/javascript').sendFile(path.join(PUBLIC_DIR, 'app.js'));
+});
+
+app.get('/admin.js', (req, res) => {
+  res.type('application/javascript').sendFile(path.join(PUBLIC_DIR, 'admin.js'));
+});
+
+app.get('/favicon.svg', (req, res) => {
+  res.type('image/svg+xml').sendFile(path.join(PUBLIC_DIR, 'favicon.svg'));
+});
+
+app.get('/apple-touch-icon.png', (req, res) => {
+  res.type('image/png').sendFile(path.join(PUBLIC_DIR, 'apple-touch-icon.png'));
+});
+
+app.get('/site.webmanifest', (req, res) => {
+  res.type('application/manifest+json').sendFile(path.join(PUBLIC_DIR, 'site.webmanifest'));
+});
+
 app.use('/assets', express.static(path.join(PUBLIC_DIR, 'assets')));
 
-app.get(['/admin', '/admin/'], (req, res) => {
+app.get(['/admin', '/admin/', '/admin.html'], (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
 });
 
